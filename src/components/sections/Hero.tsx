@@ -53,11 +53,20 @@ export function Hero({
         springY.set(0);
     }
 
-    function notifyResumeDownload() {
-        fetch("/api/resume-download", {
-            method: "POST",
-            keepalive: true,
-        }).catch(console.error);
+    function notifyResumeDownload(trackName?: string, source?: string) {
+        try {
+            fetch("/api/resume-download", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    track: trackName || "Official Resume",
+                    source: source || "Hero Section",
+                }),
+                keepalive: true,
+            }).catch(console.error);
+        } catch (e) {
+            console.error(e);
+        }
     }
 
     return (
@@ -138,7 +147,6 @@ export function Hero({
                                 <button
                                     type="button"
                                     onClick={() => {
-                                        notifyResumeDownload();
                                         setIsResumeModalOpen(true);
                                     }}
                                     className="px-4 py-3 rounded-xl border border-black/15 dark:border-white/15 bg-[#F6F4EE] dark:bg-[#111412] font-mono font-bold text-xs uppercase tracking-wider text-[#C85A32] hover:border-[#C85A32] transition-colors flex items-center gap-1.5 cursor-pointer"
@@ -378,7 +386,7 @@ export function Hero({
                                         href={r.file}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        onClick={notifyResumeDownload}
+                                        onClick={() => notifyResumeDownload(r.title, "Specialized 4-Tracks Modal")}
                                         className="p-4 rounded-2xl bg-[#F6F4EE] dark:bg-[#111412] border border-black/10 dark:border-white/10 hover:border-[#2D6A4F] transition-all space-y-1.5 group"
                                     >
                                         <div className="font-headline font-bold text-base group-hover:text-[#2D6A4F] dark:group-hover:text-[#74C69D]">
@@ -394,7 +402,12 @@ export function Hero({
                                     href={RESUME_URL}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    onClick={notifyResumeDownload}
+                                    onClick={() =>
+                                        notifyResumeDownload(
+                                            "Primary Official Resume (Google Drive)",
+                                            "Specialized 4-Tracks Modal",
+                                        )
+                                    }
                                     className="px-5 py-3 rounded-xl bg-[#2D6A4F] text-white font-mono text-xs font-bold uppercase tracking-wider"
                                 >
                                     Open Primary Resume on Google Drive ↗

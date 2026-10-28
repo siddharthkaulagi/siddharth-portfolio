@@ -189,6 +189,11 @@ export function Experience() {
                         onClick={() => {
                             fetch("/api/resume-download", {
                                 method: "POST",
+                                headers: { "Content-Type": "application/json" },
+                                body: JSON.stringify({
+                                    track: "Official Resume (Google Drive)",
+                                    source: "Work Experience Section",
+                                }),
                                 keepalive: true,
                             }).catch(console.error);
                         }}

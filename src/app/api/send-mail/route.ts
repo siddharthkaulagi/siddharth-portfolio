@@ -16,12 +16,13 @@ export async function POST(req: Request) {
         }
 
         const resend = new Resend(resendApiKey);
+        const toEmail = process.env.RESEND_TO_EMAIL || "siddarthkaulagi90@gmail.com";
 
         const { data, error } = await resend.emails.send({
             from:
                 process.env.RESEND_FROM_EMAIL ??
                 "Portfolio Contact <onboarding@resend.dev>",
-            to: [process.env.RESEND_TO_EMAIL ?? "siddharthengineer08@gmail.com"],
+            to: [toEmail],
             replyTo: email,
             subject: `New portfolio message from ${name}`,
             react: EmailTemplate({ name, email, message }),
@@ -29,12 +30,18 @@ export async function POST(req: Request) {
 
         if (error) {
             console.error("Resend error:", error);
-            return NextResponse.json({ error }, { status: 400 });
+            return NextResponse.json(
+                { error: (error as any).message || "Resend email transmission failed" },
+                { status: 400 }
+            );
         }
 
         return NextResponse.json({ success: true, data });
-    } catch (error) {
+    } catch (error: any) {
         console.error("API error:", error);
-        return NextResponse.json({ error: "Failed to send email" }, { status: 500 });
+        return NextResponse.json(
+            { error: error?.message || "Failed to send email" },
+            { status: 500 }
+        );
     }
 }

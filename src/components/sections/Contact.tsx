@@ -20,6 +20,7 @@ export function Contact() {
     const [formData, setFormData] = useState({ name: "", email: "", message: "" });
     const [loading, setLoading] = useState(false);
     const [status, setStatus] = useState<null | "success" | "error">(null);
+    const [errorMessage, setErrorMessage] = useState("");
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -29,6 +30,7 @@ export function Contact() {
         e.preventDefault();
         setLoading(true);
         setStatus(null);
+        setErrorMessage("");
 
         try {
             const res = await fetch("/api/send-mail", {
@@ -41,9 +43,14 @@ export function Contact() {
                 setStatus("success");
                 setFormData({ name: "", email: "", message: "" });
             } else {
+                const data = await res.json().catch(() => null);
+                setErrorMessage(
+                    data?.error || "Transmission Failure: Verify RESEND_API_KEY in Vercel settings."
+                );
                 setStatus("error");
             }
-        } catch {
+        } catch (err: any) {
+            setErrorMessage(err?.message || "Transmission Failure: Network error.");
             setStatus("error");
         } finally {
             setLoading(false);
@@ -220,7 +227,7 @@ export function Contact() {
                                             exit={{ opacity: 0 }}
                                             className="p-4 rounded-2xl bg-[#C85A32]/15 border border-[#C85A32]/30 text-[#C85A32] font-mono text-xs uppercase tracking-widest font-bold text-center flex items-center justify-center gap-2"
                                         >
-                                            <XCircle size={16} /> Transmission Failure: Verify RESEND_API_KEY in .env
+                                            <XCircle size={16} /> {errorMessage || "Transmission Failure: Verify RESEND_API_KEY in Vercel settings"}
                                         </motion.div>
                                     )}
                                 </AnimatePresence>
