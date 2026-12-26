@@ -78,7 +78,7 @@ RESEND_FROM_EMAIL=Portfolio Notifications <notifications@your-verified-domain.co
 RESEND_TO_EMAIL=your-email@example.com
 ```
 
-The `RESEND_FROM_EMAIL` address must be verified in Resend. Without Upstash/Vercel KV, the counter still works during the running server process but will reset when the server restarts.
+The `RESEND_FROM_EMAIL` address must be verified in Resend (or use `onboarding@resend.dev` on the free tier, in which case `RESEND_TO_EMAIL` must match your registered Resend account email). Do **not** wrap values in quotes in Vercel Environment Variables. Without Upstash/Vercel KV, the counter still works during the running server process but will reset when the server restarts.
 
 ---
 

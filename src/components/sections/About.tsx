@@ -10,7 +10,7 @@ const educationData = [
     {
         title: "B.E. Industrial Engineering & Management",
         institution: "B.M.S. College of Engineering, Bengaluru",
-        year: "Expected Aug 2026",
+        year: "Graduated 2026",
         score: "CGPA: 8.18",
         icon: GraduationCap,
         color: "text-[#2D6A4F] dark:text-[#74C69D]",
@@ -129,7 +129,7 @@ export function About() {
                             </div>
                             <div className="space-y-4 relative z-10">
                                 <p className="font-body text-muted-foreground leading-relaxed text-base sm:text-lg">
-                                    I am an <strong className="text-foreground">Industrial Engineering &amp; Management</strong> student at{" "}
+                                    I am a 2026 <strong className="text-foreground">B.E. Industrial Engineering &amp; Management</strong> graduate from{" "}
                                     <strong className="text-foreground">B.M.S. College of Engineering, Bengaluru</strong> with a passion for optimizing the physical world through digital intelligence.
                                 </p>
                                 <p className="font-body text-muted-foreground leading-relaxed text-base sm:text-lg">

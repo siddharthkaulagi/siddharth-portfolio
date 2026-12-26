@@ -23,7 +23,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Siddharth R Kaulagi | Industrial Engineering & Supply Chain Systems",
   description:
-    "Portfolio of Siddharth R Kaulagi — Industrial Engineering & Management, Supply Chain Analytics, Inventory Optimization, Procurement, and AI-Assisted Systems.",
+    "Portfolio of Siddharth R Kaulagi — 2026 B.E. Industrial Engineering & Management Graduate, Supply Chain Analytics, Inventory Optimization, Procurement, and AI-Assisted Systems.",
 };
 
 export default function RootLayout({

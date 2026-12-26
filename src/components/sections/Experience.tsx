@@ -195,7 +195,18 @@ export function Experience() {
                                     source: "Work Experience Section",
                                 }),
                                 keepalive: true,
-                            }).catch(console.error);
+                            })
+                                .then(async (res) => {
+                                    if (!res.ok) {
+                                        const data = await res.json().catch(() => null);
+                                        console.error(
+                                            "Resume notification failed:",
+                                            res.status,
+                                            data?.error || "Unknown error"
+                                        );
+                                    }
+                                })
+                                .catch(console.error);
                         }}
                         className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#111412] dark:bg-[#74C69D] text-white dark:text-[#081C15] font-mono font-bold text-xs uppercase tracking-wider hover:opacity-90 transition-opacity shrink-0 shadow-md"
                     >

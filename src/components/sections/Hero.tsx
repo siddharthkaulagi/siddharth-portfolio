@@ -63,7 +63,18 @@ export function Hero({
                     source: source || "Hero Section",
                 }),
                 keepalive: true,
-            }).catch(console.error);
+            })
+                .then(async (res) => {
+                    if (!res.ok) {
+                        const data = await res.json().catch(() => null);
+                        console.error(
+                            "Resume notification failed:",
+                            res.status,
+                            data?.error || "Unknown error"
+                        );
+                    }
+                })
+                .catch(console.error);
         } catch (e) {
             console.error(e);
         }
@@ -261,7 +272,7 @@ export function Hero({
                         <div className="flex items-center justify-between pb-3 mb-3 border-b border-black/10 dark:border-white/10 font-mono text-[10px] uppercase tracking-wider">
                             <span className="font-bold text-[#2D6A4F] dark:text-[#74C69D]">PORTRAIT // SRK-08</span>
                             <span className="px-2.5 py-0.5 rounded bg-[#D8F3DC] dark:bg-[#1B4332] text-[#1B4332] dark:text-[#D8F3DC] font-bold">
-                                BMSCE · CGPA 8.18
+                                BMSCE &apos;26 · CGPA 8.18
                             </span>
                         </div>
                         <div className="relative w-full aspect-[4/5] rounded-3xl overflow-hidden border border-black/10 dark:border-white/10">

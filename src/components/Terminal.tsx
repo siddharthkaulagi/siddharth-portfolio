@@ -264,7 +264,7 @@ export function Terminal({ isOpen, onClose }: { isOpen: boolean; onClose: () => 
             const responses: Record<string, string | React.ReactNode> = {
                 help: <HelpScreen executeCommand={(c: string) => executeCommand(c)} />,
                 about:
-                    "I'm Siddharth R Kaulagi, an Industrial Engineering & Management student at BMSCE Bengaluru (CGPA: 8.18) focused on building data-driven supply chain systems, inventory optimization models, and AI-assisted platforms.",
+                    "I'm Siddharth R Kaulagi, a 2026 B.E. Industrial Engineering & Management graduate from BMSCE Bengaluru (CGPA: 8.18) focused on building data-driven supply chain systems, inventory optimization models, and AI-assisted platforms.",
                 skills: (
                     <div className="space-y-4 py-2">
                         <p className="text-[#74C69D] font-black text-base uppercase tracking-wider">
