@@ -1,43 +1,113 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useSyncExternalStore } from "react";
+import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
+import { useTheme } from "next-themes";
 import {
-    Activity,
-    Cpu,
-    Sun,
-    Droplets,
-    Wifi,
-    Truck,
     Sliders,
+    Truck,
+    Sun,
+    Box,
     Play,
     Pause,
     RotateCcw,
-    Gauge,
-    Zap,
-    Boxes,
+    Wifi,
+    Layers,
+    ExternalLink,
 } from "lucide-react";
+import Image from "next/image";
+
+const subscribeNoop = () => () => {};
+
+const SupplyChain3D = dynamic(
+    () => import("@/components/three/SupplyChain3D").then((m) => m.SupplyChain3D),
+    {
+        ssr: false,
+        loading: () => (
+            <div className="relative w-full h-full">
+                <Image
+                    src="/redesign/scm-network-studio.jpg"
+                    alt="Supply chain logistics hub studio render"
+                    fill
+                    className="object-cover"
+                />
+            </div>
+        ),
+    }
+);
+
+const SolarTracker3D = dynamic(
+    () => import("@/components/three/SolarTracker3D").then((m) => m.SolarTracker3D),
+    {
+        ssr: false,
+        loading: () => (
+            <div className="relative w-full h-full">
+                <Image
+                    src="/redesign/solar-rig-studio.jpg"
+                    alt="Solar tracker engineering prototype studio render"
+                    fill
+                    className="object-cover"
+                />
+            </div>
+        ),
+    }
+);
+
+const KnuckleJoint3D = dynamic(
+    () => import("@/components/three/KnuckleJoint3D").then((m) => m.KnuckleJoint3D),
+    {
+        ssr: false,
+        loading: () => (
+            <div className="relative w-full h-full">
+                <Image
+                    src="/redesign/knuckle-joint-studio.jpg"
+                    alt="CNC-machined mechanical knuckle joint studio render"
+                    fill
+                    className="object-cover"
+                />
+            </div>
+        ),
+    }
+);
+
+export type SimTab = "scm" | "iot" | "cad";
+
+const VENDOR_NODES = [
+    { id: "V1", name: "Bengaluru Precision Hub", region: "South", otd: "97.2%", orders: 54 },
+    { id: "V2", name: "Chennai Port Logistics", region: "South", otd: "95.4%", orders: 46 },
+    { id: "V3", name: "Pune Industrial Tier-1", region: "West", otd: "94.8%", orders: 42 },
+    { id: "V4", name: "Mumbai Freight Corridor", region: "West", otd: "92.6%", orders: 48 },
+    { id: "V5", name: "Delhi NCR Distribution", region: "North", otd: "93.5%", orders: 39 },
+    { id: "V6", name: "Hyderabad Aero Node", region: "South", otd: "96.8%", orders: 38 },
+    { id: "V7", name: "Ahmedabad Bulk Vendor", region: "West", otd: "91.9%", orders: 31 },
+    { id: "V8", name: "Kolkata Eastern Depot", region: "East", otd: "90.8%", orders: 26 },
+];
 
 export function InteractiveSimulations({
     activeSimTab,
     setActiveSimTab,
+    motionPaused,
 }: {
-    activeSimTab?: "scm" | "iot";
-    setActiveSimTab?: (tab: "scm" | "iot") => void;
+    activeSimTab?: SimTab;
+    setActiveSimTab?: (tab: SimTab) => void;
+    motionPaused: boolean;
 }) {
-    const [internalTab, setInternalTab] = useState<"scm" | "iot">("scm");
+    const { resolvedTheme } = useTheme();
+    const mounted = useSyncExternalStore(subscribeNoop, () => true, () => false);
+    const [internalTab, setInternalTab] = useState<SimTab>("scm");
     const currentTab = activeSimTab ?? internalTab;
-    const handleTabChange = (t: "scm" | "iot") => {
+    const handleTabChange = (t: SimTab) => {
         setInternalTab(t);
         setActiveSimTab?.(t);
     };
 
-    // =========================================================
-    // STATE 1: SUPPLY CHAIN WHAT-IF SIMULATOR (8 NODES, 320+ ORDERS)
-    // =========================================================
-    const [demandShock, setDemandShock] = useState<number>(100); // 70% to 160%
-    const [leadTimeTenths, setLeadTimeTenths] = useState<number>(32); // 10 to 90 -> 1.0 to 9.0 days
-    const [safetyPolicy, setSafetyPolicy] = useState<1 | 2 | 3>(2); // 1=90%, 2=95%, 3=99%
+    const isDark = !mounted || resolvedTheme !== "light";
+
+    // Tab 1: Supply Chain Digital Twin state
+    const [demandShock, setDemandShock] = useState<number>(100);
+    const [leadTimeTenths, setLeadTimeTenths] = useState<number>(32);
+    const [safetyPolicy, setSafetyPolicy] = useState<1 | 2 | 3>(2);
     const [forecastModel, setForecastModel] = useState<"ma" | "es" | "ml">("es");
     const [abcClass, setAbcClass] = useState<"ALL" | "AX" | "BY" | "CZ">("ALL");
     const [selectedNode, setSelectedNode] = useState<number>(0);
@@ -49,7 +119,6 @@ export function InteractiveSimulations({
         2: "95% CSL (Z = 1.65σ)",
         3: "99% CSL (Z = 2.33σ)",
     };
-
     const modelBonus = forecastModel === "ml" ? 1.8 : forecastModel === "es" ? 0.8 : 0;
     const classFactor =
         abcClass === "AX" ? 1.05 : abcClass === "BY" ? 0.96 : abcClass === "CZ" ? 0.88 : 1.0;
@@ -111,58 +180,36 @@ export function InteractiveSimulations({
         38 * (leadTimeTenths / 10) * (demandShock / 100) + safetyStockUnits
     );
 
-    const vendorNodes = [
-        { id: "V1", name: "Bengaluru Precision Hub", region: "South", otd: "97.2%", orders: 54 },
-        { id: "V2", name: "Chennai Port Logistics", region: "South", otd: "95.4%", orders: 46 },
-        { id: "V3", name: "Pune Industrial Tier-1", region: "West", otd: "94.8%", orders: 42 },
-        { id: "V4", name: "Mumbai Freight Corridor", region: "West", otd: "92.6%", orders: 48 },
-        { id: "V5", name: "Delhi NCR Distribution", region: "North", otd: "93.5%", orders: 39 },
-        { id: "V6", name: "Hyderabad Aero Node", region: "South", otd: "96.8%", orders: 38 },
-        { id: "V7", name: "Ahmedabad Bulk Vendor", region: "West", otd: "91.9%", orders: 31 },
-        { id: "V8", name: "Kolkata Eastern Depot", region: "East", otd: "90.8%", orders: 26 },
-    ];
-
-    const baselineMonthlyDemand = [28, 31, 29, 34, 32, 36, 35, 39, 37, 41, 38, 42];
-
-    // =========================================================
-    // STATE 2: IOT SOLAR TRACKER & PRECISION AGRICULTURE SIMULATOR
-    // =========================================================
-    const [sunAngle, setSunAngle] = useState<number>(105); // 15 deg (East 06:30) to 165 deg (West 17:30)
+    // Tab 2: IoT Solar Tracker 3D state
+    const [sunAngle, setSunAngle] = useState<number>(105);
     const [autoOrbit, setAutoOrbit] = useState<boolean>(true);
-    const [cloudCover, setCloudCover] = useState<number>(12); // 0% to 80%
-    const [soilMoisture, setSoilMoisture] = useState<number>(32); // 15% to 85%
-    const [ambientTemp, setAmbientTemp] = useState<number>(31); // 18C to 42C
+    const [cloudCover, setCloudCover] = useState<number>(12);
+    const [soilMoisture, setSoilMoisture] = useState<number>(32);
+    const [ambientTemp, setAmbientTemp] = useState<number>(31);
 
     useEffect(() => {
-        if (!autoOrbit || currentTab !== "iot") return;
+        if (!autoOrbit || motionPaused || currentTab !== "iot") return;
         const timer = setInterval(() => {
-            setSunAngle((prev) => (prev >= 162 ? 18 : prev + 1.5));
-        }, 120);
+            setSunAngle((prev) => (prev >= 162 ? 18 : prev + 1.8));
+        }, 280);
         return () => clearInterval(timer);
-    }, [autoOrbit, currentTab]);
+    }, [autoOrbit, motionPaused, currentTab]);
 
-    // Convert sunAngle (15..165) to Time of Day
     const totalMinutes = Math.round(6 * 60 + ((sunAngle - 15) / 150) * (12 * 60));
     const hrs = Math.floor(totalMinutes / 60);
     const mins = totalMinutes % 60;
     const timeFormatted = `${String(hrs).padStart(2, "0")}:${String(mins).padStart(2, "0")}`;
 
-    // Solar physics & Arduino LDR + Servo + MPPT calculations
-    const sunElevationFactor = Math.sin((sunAngle * Math.PI) / 180); // peaks at 90 deg
+    const sunElevationFactor = Math.sin((sunAngle * Math.PI) / 180);
     const cloudAttenuation = 1 - (cloudCover / 100) * 0.72;
     const baseIrradiance = Math.max(80, Math.round(980 * sunElevationFactor * cloudAttenuation));
-
     const ldrEastLux = Math.round(
         baseIrradiance * Math.max(0.2, Math.cos(((sunAngle - 35) * Math.PI) / 180))
     );
     const ldrWestLux = Math.round(
         baseIrradiance * Math.max(0.2, Math.cos(((145 - sunAngle) * Math.PI) / 180))
     );
-
-    // Servo angle tilts panel perpendicular to sunAngle (-65 deg to +65 deg)
     const servoTiltDeg = Math.round(90 - sunAngle);
-
-    // Fixed panel loses cosine efficiency when sun is away from 90 deg; tracked panel stays locked
     const fixedCosine = Math.max(0.28, Math.sin((sunAngle * Math.PI) / 180));
     const fixedWatts = +(18.5 * fixedCosine * cloudAttenuation).toFixed(1);
     const trackedWatts = +(
@@ -174,83 +221,98 @@ export function InteractiveSimulations({
     );
     const mpptVoltage = +(17.4 + sunElevationFactor * 1.4 - cloudCover * 0.01).toFixed(2);
     const mpptCurrent = +(trackedWatts / mpptVoltage).toFixed(2);
-
-    const humidityPct = Math.max(25, Math.min(88, Math.round(72 - (ambientTemp - 25) * 1.6 + cloudCover * 0.2)));
+    const humidityPct = Math.max(
+        25,
+        Math.min(88, Math.round(72 - (ambientTemp - 25) * 1.6 + cloudCover * 0.2))
+    );
     const pumpActive = soilMoisture < 38;
 
-    // Sun position on SVG arc
-    const rad = (sunAngle * Math.PI) / 180;
-    const sunSvgX = 250 - Math.cos(rad) * 175;
-    const sunSvgY = 205 - Math.sin(rad) * 155;
+    // Tab 3: 3D CAD Knuckle Joint state
+    const [cadExplode, setCadExplode] = useState<number>(0.35);
+    const [cadAngle, setCadAngle] = useState<number>(0);
+    const [cadWireframe, setCadWireframe] = useState<boolean>(false);
+
+    const tabs: { id: SimTab; index: string; label: string; icon: React.ComponentType<{ size?: number }> }[] = [
+        { id: "scm", index: "01", label: "Supply Chain", icon: Truck },
+        { id: "iot", index: "02", label: "Solar & Ag", icon: Sun },
+        { id: "cad", index: "03", label: "CAD Joint", icon: Box },
+    ];
 
     return (
         <section
             id="simulations"
-            className="relative py-28 bg-[#ECE8DD]/45 dark:bg-[#141816]/70 border-y border-black/10 dark:border-white/10 overflow-hidden scroll-mt-24"
+            className="relative py-24 sm:py-32 px-4 sm:px-8 lg:px-14 scroll-mt-20 chapter-reveal"
         >
-            <div className="max-w-[1440px] mx-auto px-6 md:px-16 relative z-10">
-                {/* Header & Simulation Switcher */}
-                <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-12 gap-8">
-                    <div>
-                        <label className="font-mono text-[11px] uppercase tracking-[0.25em] font-bold text-[#2D6A4F] dark:text-[#74C69D] mb-3 flex items-center gap-2">
-                            <Sliders size={14} />
-                            Interactive_Engineering_Lab // Live Telemetry
-                        </label>
-                        <h2 className="font-headline text-4xl sm:text-6xl font-black tracking-tight text-foreground uppercase leading-none">
-                            LIVE SYSTEM <span className="text-[#2D6A4F] dark:text-[#74C69D]">SIMULATORS</span>
+            <div className="max-w-[1440px] mx-auto">
+                {/* Section Header + Segmented Switcher */}
+                <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12">
+                    <div className="space-y-4">
+                        <span className="eyebrow-rule">
+                            Interactive 3D Engineering Lab
+                        </span>
+                        <h2 className="font-headline text-4xl sm:text-6xl font-semibold tracking-[-0.03em] leading-[0.98] text-foreground">
+                            Live Digital Twins.
                         </h2>
-                        <p className="font-body text-sm sm:text-base text-muted-foreground mt-3 max-w-2xl">
-                            Interactive digital twins for Siddharth&apos;s flagship systems — test real-time inventory &amp; lead-time trade-offs across 8 vendor nodes or run the Arduino Uno + MPPT + NodeMCU solar tracking &amp; precision irrigation rig.
+                        <p className="font-body text-base text-muted-foreground max-w-2xl leading-relaxed">
+                            Drag to orbit in 3D, click vendor towers, slide the sun across the sky, or explode the machined knuckle joint along its SolidWorks assembly axes.
                         </p>
                     </div>
 
-                    {/* Simulator Tabs */}
-                    <div className="inline-flex p-1.5 rounded-2xl bg-white dark:bg-[#1A1F1C] border border-black/10 dark:border-white/10 shadow-md self-start lg:self-auto">
-                        <button
-                            type="button"
-                            onClick={() => handleTabChange("scm")}
-                            className={`px-5 py-3 rounded-xl font-mono text-xs font-bold uppercase tracking-wider flex items-center gap-2 transition-all cursor-pointer ${
-                                currentTab === "scm"
-                                    ? "bg-[#111412] text-[#F6F4EE] dark:bg-[#74C69D] dark:text-[#081C15] shadow"
-                                    : "text-muted-foreground hover:text-foreground"
-                            }`}
-                        >
-                            <Truck size={15} />
-                            <span>01 // Supply Chain Sim</span>
-                        </button>
-                        <button
-                            type="button"
-                            onClick={() => handleTabChange("iot")}
-                            className={`px-5 py-3 rounded-xl font-mono text-xs font-bold uppercase tracking-wider flex items-center gap-2 transition-all cursor-pointer ${
-                                currentTab === "iot"
-                                    ? "bg-[#2D6A4F] text-white dark:bg-[#74C69D] dark:text-[#081C15] shadow"
-                                    : "text-muted-foreground hover:text-foreground"
-                            }`}
-                        >
-                            <Sun size={15} />
-                            <span>02 // IoT Solar &amp; Ag Sim</span>
-                        </button>
+                    <div
+                        role="tablist"
+                        aria-label="3D simulation selector"
+                        className="inline-flex flex-wrap lg:flex-nowrap shrink-0 gap-1.5 p-1.5 rounded-2xl studio-panel self-start lg:self-auto"
+                    >
+                        {tabs.map((tab) => {
+                            const Icon = tab.icon;
+                            const active = currentTab === tab.id;
+                            return (
+                                <button
+                                    key={tab.id}
+                                    role="tab"
+                                    type="button"
+                                    aria-selected={active}
+                                    onClick={() => handleTabChange(tab.id)}
+                                    className={`relative px-4 py-2.5 rounded-xl font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.12em] font-semibold flex items-center gap-2 whitespace-nowrap transition-colors cursor-pointer ${
+                                        active
+                                            ? "text-[var(--primary-foreground)]"
+                                            : "text-muted-foreground hover:text-foreground"
+                                    }`}
+                                >
+                                    {active && (
+                                        <motion.span
+                                            layoutId="simActiveTab"
+                                            className="absolute inset-0 rounded-xl bg-[var(--primary)]"
+                                            transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                                        />
+                                    )}
+                                    <span className="relative z-10 flex items-center gap-2">
+                                        <Icon size={14} />
+                                        <span className="opacity-70">{tab.index}</span>
+                                        <span>{tab.label}</span>
+                                    </span>
+                                </button>
+                            );
+                        })}
                     </div>
                 </div>
 
                 {/* =========================================================
-                    TAB 1: SUPPLY CHAIN & DISTRIBUTION ANALYTICS SIMULATOR
+                    TAB 01: 3D SUPPLY CHAIN DIGITAL TWIN
                    ========================================================= */}
                 {currentTab === "scm" && (
                     <motion.div
+                        key="scm-panel"
                         initial={{ opacity: 0, y: 12 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.35 }}
-                        className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch"
+                        className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch"
                     >
-                        {/* Left 7 Cols: Interactive 8-Vendor Node Topology & Demand Horizon */}
-                        <div className="lg:col-span-7 bg-white dark:bg-[#1A1F1C] rounded-3xl p-6 sm:p-8 border border-black/10 dark:border-white/10 shadow-xl flex flex-col justify-between crosshair-card">
-                            <div className="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-black/10 dark:border-white/10">
-                                <div className="flex items-center gap-2.5">
-                                    <span className="w-2.5 h-2.5 rounded-full bg-[#2D6A4F] animate-ping" />
-                                    <span className="font-mono text-xs font-bold uppercase tracking-wider">
-                                        8-Vendor Node Distribution Topology · 320+ Orders
-                                    </span>
+                        <div className="lg:col-span-8 studio-panel rounded-[28px] overflow-hidden flex flex-col">
+                            <div className="flex flex-wrap items-center justify-between gap-3 px-6 py-4 border-b border-[var(--border)]">
+                                <div className="flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.14em]">
+                                    <Sliders size={14} className="text-[var(--primary)]" />
+                                    <span className="font-semibold">8-Vendor Node Topology · Drag to Orbit · Click Towers</span>
                                 </div>
                                 <div className="flex flex-wrap gap-1.5 font-mono text-[10px]">
                                     {(["ALL", "AX", "BY", "CZ"] as const).map((cls) => (
@@ -258,164 +320,84 @@ export function InteractiveSimulations({
                                             key={cls}
                                             type="button"
                                             onClick={() => setAbcClass(cls)}
-                                            className={`px-2.5 py-1 rounded-md font-bold uppercase transition-colors cursor-pointer ${
+                                            className={`px-2.5 py-1 rounded-lg uppercase font-semibold transition-colors cursor-pointer ${
                                                 abcClass === cls
-                                                    ? "bg-[#2D6A4F] text-white dark:bg-[#74C69D] dark:text-[#081C15]"
-                                                    : "bg-[#F6F4EE] dark:bg-[#111412] border border-black/10 dark:border-white/10"
+                                                    ? "bg-[var(--primary)] text-[var(--primary-foreground)]"
+                                                    : "bg-[var(--surface)] border border-[var(--border)] text-muted-foreground hover:text-foreground"
                                             }`}
                                         >
-                                            {cls === "ALL" ? "All SKUs" : `Class ${cls}`}
+                                            {cls === "ALL" ? "All SKUs" : cls}
                                         </button>
                                     ))}
                                 </div>
                             </div>
 
-                            {/* Interactive SVG Multi-Node Logistics Map */}
-                            <div className="relative w-full rounded-2xl bg-[#F6F4EE] dark:bg-[#111412] border border-black/10 dark:border-white/10 p-4 overflow-hidden">
-                                <svg viewBox="0 0 680 280" className="w-full h-auto">
-                                    <defs>
-                                        <pattern id="scmGrid" width="24" height="24" patternUnits="userSpaceOnUse">
-                                            <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(45,106,79,0.12)" strokeWidth="0.75" />
-                                        </pattern>
-                                    </defs>
-                                    <rect width="680" height="280" fill="url(#scmGrid)" />
+                            {/* Interactive 3D Viewport */}
+                            <div className="relative h-[420px] sm:h-[470px] w-full bg-[radial-gradient(circle_at_50%_40%,color-mix(in_srgb,var(--primary)_9%,transparent),transparent_70%)]">
+                                <SupplyChain3D
+                                    nodes={VENDOR_NODES}
+                                    selectedNode={selectedNode}
+                                    onSelectNode={setSelectedNode}
+                                    demandShock={demandShock}
+                                    leadTimeTenths={leadTimeTenths}
+                                    safetyPolicy={safetyPolicy}
+                                    reorderPointUnits={reorderPointUnits}
+                                    safetyStockUnits={safetyStockUnits}
+                                    isDark={isDark}
+                                    paused={motionPaused}
+                                />
 
-                                    {/* Central DC Hub */}
-                                    <g transform="translate(340, 140)">
-                                        <circle r="42" fill="rgba(45, 106, 79, 0.12)" stroke="#2D6A4F" strokeWidth="1.5" strokeDasharray="4 3" />
-                                        <rect x="-32" y="-22" width="64" height="44" rx="8" fill="#2D6A4F" stroke="#081C15" strokeWidth="2" />
-                                        <text x="0" y="-3" textAnchor="middle" fill="#FFFFFF" className="font-mono text-[9px] font-bold">
-                                            CENTRAL_DC
-                                        </text>
-                                        <text x="0" y="10" textAnchor="middle" fill="#D8F3DC" className="font-mono text-[8px]">
-                                            ROP: {reorderPointUnits}u
-                                        </text>
-                                    </g>
-
-                                    {/* 8 Vendor Nodes radially connected */}
-                                    {vendorNodes.map((node, idx) => {
-                                        const angle = (idx / 8) * Math.PI * 2 - Math.PI / 2;
-                                        const nx = 340 + Math.cos(angle) * 220;
-                                        const ny = 140 + Math.sin(angle) * 102;
-                                        const isSel = selectedNode === idx;
-
-                                        return (
-                                            <g
-                                                key={node.id}
-                                                onClick={() => setSelectedNode(idx)}
-                                                className="cursor-pointer"
-                                            >
-                                                <line
-                                                    x1={nx}
-                                                    y1={ny}
-                                                    x2={340}
-                                                    y2={140}
-                                                    stroke={isSel ? "#C85A32" : "rgba(45, 106, 79, 0.4)"}
-                                                    strokeWidth={isSel ? "2.5" : "1.5"}
-                                                    strokeDasharray="5 4"
-                                                />
-                                                <circle r="4" fill="#C85A32">
-                                                    <animateMotion
-                                                        path={`M ${nx} ${ny} L 340 140`}
-                                                        dur={`${Math.max(1.2, (leadTimeTenths / 15) - idx * 0.1)}s`}
-                                                        repeatCount="indefinite"
-                                                    />
-                                                </circle>
-                                                <rect
-                                                    x={nx - 34}
-                                                    y={ny - 18}
-                                                    width="68"
-                                                    height="36"
-                                                    rx="7"
-                                                    fill={isSel ? "#C85A32" : "#FFFFFF"}
-                                                    stroke={isSel ? "#111412" : "#2D6A4F"}
-                                                    strokeWidth="1.75"
-                                                />
-                                                <text
-                                                    x={nx}
-                                                    y={ny - 2}
-                                                    textAnchor="middle"
-                                                    fill={isSel ? "#FFFFFF" : "#111412"}
-                                                    className="font-mono text-[9px] font-bold"
-                                                >
-                                                    {node.id} · {node.region}
-                                                </text>
-                                                <text
-                                                    x={nx}
-                                                    y={ny + 10}
-                                                    textAnchor="middle"
-                                                    fill={isSel ? "#F6F4EE" : "#2D6A4F"}
-                                                    className="font-mono text-[8px]"
-                                                >
-                                                    OTD {node.otd}
-                                                </text>
-                                            </g>
-                                        );
-                                    })}
-                                </svg>
-
-                                {/* Selected Vendor Node Telemetry Bar */}
-                                <div className="mt-3 p-3 rounded-xl bg-white dark:bg-[#1A1F1C] border border-black/10 dark:border-white/10 flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
-                                    <div>
-                                        <span className="font-bold text-[#C85A32]">
-                                            ACTIVE NODE [{vendorNodes[selectedNode].id}]:
-                                        </span>{" "}
-                                        <span className="font-semibold">{vendorNodes[selectedNode].name}</span>
-                                    </div>
-                                    <div className="flex items-center gap-4 text-[11px]">
-                                        <span>Orders: <strong>{Math.round(vendorNodes[selectedNode].orders * (demandShock / 100))}</strong></span>
-                                        <span>Node OTD: <strong className="text-[#2D6A4F] dark:text-[#74C69D]">{vendorNodes[selectedNode].otd}</strong></span>
-                                        <span>Safety Buffer: <strong>{SafetyStockPerNode(safetyStockUnits)}u</strong></span>
-                                    </div>
+                                <div className="pointer-events-none absolute top-3.5 left-4 font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+                                    Copper = Demand · Sage = Supply Plan · Rear Skyline = M1–M12
                                 </div>
                             </div>
 
-                            {/* 12-Month Demand vs. Replenishment Bar Telemetry */}
-                            <div className="mt-6 pt-5 border-t border-black/10 dark:border-white/10">
-                                <div className="flex items-center justify-between font-mono text-[11px] mb-3">
-                                    <span className="font-bold uppercase tracking-wider">
-                                        12-Period Demand Signal vs. Smoothed Supply Plan ({forecastModel.toUpperCase()})
+                            {/* Active Selected Node Strip */}
+                            <div className="px-6 py-4 border-t border-[var(--border)] bg-[var(--surface)] flex flex-wrap items-center justify-between gap-4 font-mono text-xs">
+                                <div className="flex flex-wrap items-center gap-2">
+                                    <span className="px-2 py-0.5 rounded bg-[var(--accent)] text-[var(--accent-foreground)] text-[10px] font-bold">
+                                        {VENDOR_NODES[selectedNode].id}
                                     </span>
-                                    <span className="text-[#2D6A4F] dark:text-[#74C69D] font-bold">
-                                        ROP: {reorderPointUnits} Units · SS: {safetyStockUnits} Units
+                                    <span className="font-semibold text-foreground">
+                                        {VENDOR_NODES[selectedNode].name}
+                                    </span>
+                                    <span className="text-muted-foreground">
+                                        ({VENDOR_NODES[selectedNode].region})
                                     </span>
                                 </div>
-                                <div className="grid grid-cols-12 gap-1.5 items-end h-28 pt-4 px-2 bg-[#F6F4EE] dark:bg-[#111412] rounded-xl border border-black/5 dark:border-white/5">
-                                    {baselineMonthlyDemand.map((val, i) => {
-                                        const actual = Math.min(100, Math.round((val * (demandShock / 100)) * 1.4));
-                                        const plan = Math.min(100, Math.round(actual * 0.92 + safetyPolicy * 5));
-                                        return (
-                                            <div key={i} className="flex flex-col items-center gap-1 h-full justify-end">
-                                                <div className="w-full flex items-end justify-center gap-0.5 h-20">
-                                                    <div
-                                                        style={{ height: `${actual}%` }}
-                                                        className="w-2 bg-[#C85A32] rounded-t transition-all duration-300"
-                                                        title={`Demand: ${actual}`}
-                                                    />
-                                                    <div
-                                                        style={{ height: `${plan}%` }}
-                                                        className="w-2 bg-[#2D6A4F] dark:bg-[#74C69D] rounded-t transition-all duration-300"
-                                                        title={`Supply Plan: ${plan}`}
-                                                    />
-                                                </div>
-                                                <span className="font-mono text-[8px] opacity-60">M{i + 1}</span>
-                                            </div>
-                                        );
-                                    })}
+                                <div className="flex flex-wrap items-center gap-5 tabular-nums text-[11px]">
+                                    <span>
+                                        Orders:{" "}
+                                        <strong>
+                                            {Math.round(VENDOR_NODES[selectedNode].orders * (demandShock / 100))}
+                                        </strong>
+                                    </span>
+                                    <span>
+                                        OTD:{" "}
+                                        <strong className="text-[var(--primary)]">
+                                            {VENDOR_NODES[selectedNode].otd}
+                                        </strong>
+                                    </span>
+                                    <span>
+                                        ROP: <strong>{reorderPointUnits}u</strong>
+                                    </span>
+                                    <span>
+                                        SS/Node: <strong>{Math.round(safetyStockUnits / 8)}u</strong>
+                                    </span>
                                 </div>
                             </div>
                         </div>
 
-                        {/* Right 5 Cols: What-If Controls & Live KPI Readouts */}
-                        <div className="lg:col-span-5 bg-white dark:bg-[#1A1F1C] rounded-3xl p-6 sm:p-8 border border-black/10 dark:border-white/10 shadow-xl flex flex-col justify-between space-y-6 crosshair-card">
-                            <div className="space-y-5">
-                                <div className="flex items-center justify-between pb-4 border-b border-black/10 dark:border-white/10">
+                        {/* What-If Controls Panel */}
+                        <div className="lg:col-span-4 studio-panel rounded-[28px] p-6 sm:p-7 flex flex-col justify-between gap-6">
+                            <div className="space-y-6">
+                                <div className="flex items-start justify-between gap-3 pb-4 border-b border-[var(--border)]">
                                     <div>
-                                        <span className="font-mono text-[10px] uppercase tracking-widest text-[#2D6A4F] dark:text-[#74C69D] font-bold block">
-                                            Scenario Parameters
+                                        <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--primary)]">
+                                            Scenario Engine
                                         </span>
-                                        <h3 className="font-headline text-2xl font-black uppercase tracking-tight">
-                                            What-If Optimizer
+                                        <h3 className="font-headline text-2xl font-semibold mt-1">
+                                            What-If Controls
                                         </h3>
                                     </div>
                                     <button
@@ -427,19 +409,18 @@ export function InteractiveSimulations({
                                             setForecastModel("es");
                                             setAbcClass("ALL");
                                         }}
-                                        className="px-3 py-1.5 rounded-lg bg-[#F6F4EE] dark:bg-[#111412] border border-black/10 dark:border-white/10 font-mono text-[10px] font-bold uppercase flex items-center gap-1 hover:border-[#2D6A4F] cursor-pointer"
+                                        className="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] font-mono text-[10px] uppercase font-semibold inline-flex items-center gap-1.5 hover:border-[var(--primary)] cursor-pointer"
                                     >
                                         <RotateCcw size={12} /> Reset
                                     </button>
                                 </div>
 
-                                {/* Sliders */}
-                                <div className="space-y-4 font-mono text-xs">
+                                <div className="space-y-5 font-mono text-xs">
                                     <div>
-                                        <div className="flex justify-between mb-1.5">
-                                            <span className="font-bold">Demand Shock / Surge:</span>
-                                            <span className="text-[#2D6A4F] dark:text-[#74C69D] font-bold">
-                                                {demandShock}% {demandShock === 100 ? "(Baseline)" : demandShock > 100 ? "(Surge)" : "(Contracted)"}
+                                        <div className="flex justify-between mb-2">
+                                            <span>Demand Shock</span>
+                                            <span className="text-[var(--primary)] font-semibold tabular-nums">
+                                                {demandShock}%
                                             </span>
                                         </div>
                                         <input
@@ -448,14 +429,17 @@ export function InteractiveSimulations({
                                             max={160}
                                             value={demandShock}
                                             onChange={(e) => setDemandShock(Number(e.target.value))}
-                                            className="w-full accent-[#2D6A4F] cursor-pointer"
+                                            className="precision-slider"
+                                            aria-label="Demand shock percentage"
                                         />
                                     </div>
 
                                     <div>
-                                        <div className="flex justify-between mb-1.5">
-                                            <span className="font-bold">Avg Supplier Lead Time:</span>
-                                            <span className="text-[#C85A32] font-bold">{leadDays} Days</span>
+                                        <div className="flex justify-between mb-2">
+                                            <span>Avg Lead Time</span>
+                                            <span className="text-[var(--accent)] font-semibold tabular-nums">
+                                                {leadDays} Days
+                                            </span>
                                         </div>
                                         <input
                                             type="range"
@@ -463,14 +447,15 @@ export function InteractiveSimulations({
                                             max={90}
                                             value={leadTimeTenths}
                                             onChange={(e) => setLeadTimeTenths(Number(e.target.value))}
-                                            className="w-full accent-[#2D6A4F] cursor-pointer"
+                                            className="precision-slider"
+                                            aria-label="Average supplier lead time"
                                         />
                                     </div>
 
                                     <div>
-                                        <div className="flex justify-between mb-1.5">
-                                            <span className="font-bold">Safety Stock Service Level:</span>
-                                            <span className="text-[#2D6A4F] dark:text-[#74C69D] font-bold">
+                                        <div className="flex justify-between mb-2">
+                                            <span>Service Level</span>
+                                            <span className="text-[var(--brass)] font-semibold tabular-nums">
                                                 {cslLabels[safetyPolicy]}
                                             </span>
                                         </div>
@@ -480,28 +465,34 @@ export function InteractiveSimulations({
                                             max={3}
                                             step={1}
                                             value={safetyPolicy}
-                                            onChange={(e) => setSafetyPolicy(Number(e.target.value) as 1 | 2 | 3)}
-                                            className="w-full accent-[#2D6A4F] cursor-pointer"
+                                            onChange={(e) =>
+                                                setSafetyPolicy(Number(e.target.value) as 1 | 2 | 3)
+                                            }
+                                            className="precision-slider"
+                                            aria-label="Safety stock service level"
                                         />
                                     </div>
 
-                                    {/* Forecasting Method Selector */}
-                                    <div className="pt-1">
-                                        <span className="font-bold block mb-2">Forecasting Engine:</span>
+                                    <div>
+                                        <span className="block mb-2 text-muted-foreground uppercase text-[10px] tracking-[0.16em]">
+                                            Forecasting Model
+                                        </span>
                                         <div className="grid grid-cols-3 gap-2">
                                             {[
                                                 { id: "ma", label: "Moving Avg" },
-                                                { id: "es", label: "Exp Smoothing" },
-                                                { id: "ml", label: "URIP Prophet ML" },
+                                                { id: "es", label: "Exp Smooth" },
+                                                { id: "ml", label: "Prophet ML" },
                                             ].map((m) => (
                                                 <button
                                                     key={m.id}
                                                     type="button"
-                                                    onClick={() => setForecastModel(m.id as "ma" | "es" | "ml")}
-                                                    className={`py-2 px-2 rounded-xl font-mono text-[10px] font-bold uppercase border transition-all cursor-pointer ${
+                                                    onClick={() =>
+                                                        setForecastModel(m.id as "ma" | "es" | "ml")
+                                                    }
+                                                    className={`py-2 rounded-xl font-mono text-[10px] uppercase font-semibold border transition-colors cursor-pointer ${
                                                         forecastModel === m.id
-                                                            ? "bg-[#2D6A4F] text-white border-transparent dark:bg-[#74C69D] dark:text-[#081C15]"
-                                                            : "bg-[#F6F4EE] dark:bg-[#111412] border-black/10 dark:border-white/10"
+                                                            ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent"
+                                                            : "bg-[var(--surface)] border-[var(--border)] text-foreground hover:border-[var(--primary)]"
                                                     }`}
                                                 >
                                                     {m.label}
@@ -512,38 +503,40 @@ export function InteractiveSimulations({
                                 </div>
                             </div>
 
-                            {/* Live KPI Output Matrix */}
-                            <div className="grid grid-cols-2 gap-3 pt-4 border-t border-black/10 dark:border-white/10">
-                                <div className="p-4 rounded-2xl bg-[#F6F4EE] dark:bg-[#111412] border border-black/10 dark:border-white/10">
-                                    <span className="font-mono text-[10px] uppercase text-muted-foreground block">
+                            {/* Live Tabular KPI Matrix */}
+                            <div className="grid grid-cols-2 gap-3 pt-4 border-t border-[var(--border)] tabular-nums">
+                                <div className="p-3.5 rounded-2xl bg-[var(--surface)] border border-[var(--border)]">
+                                    <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted-foreground block">
                                         Order Fill Rate
                                     </span>
-                                    <span className="font-headline text-2xl sm:text-3xl font-black text-[#2D6A4F] dark:text-[#74C69D]">
+                                    <span className="font-headline text-2xl font-semibold text-[var(--primary)]">
                                         {computedFillRate}%
                                     </span>
                                 </div>
-                                <div className="p-4 rounded-2xl bg-[#F6F4EE] dark:bg-[#111412] border border-black/10 dark:border-white/10">
-                                    <span className="font-mono text-[10px] uppercase text-muted-foreground block">
+                                <div className="p-3.5 rounded-2xl bg-[var(--surface)] border border-[var(--border)]">
+                                    <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted-foreground block">
                                         On-Time Delivery
                                     </span>
-                                    <span className="font-headline text-2xl sm:text-3xl font-black">
+                                    <span className="font-headline text-2xl font-semibold text-foreground">
                                         {computedOTD}%
                                     </span>
                                 </div>
-                                <div className="p-4 rounded-2xl bg-[#F6F4EE] dark:bg-[#111412] border border-black/10 dark:border-white/10">
-                                    <span className="font-mono text-[10px] uppercase text-muted-foreground block">
-                                        Inventory Turnover
+                                <div className="p-3.5 rounded-2xl bg-[var(--surface)] border border-[var(--border)]">
+                                    <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted-foreground block">
+                                        Turnover / DSI
                                     </span>
-                                    <span className="font-headline text-2xl font-black">
+                                    <span className="font-headline text-lg font-semibold text-foreground">
                                         {computedTurnover}x{" "}
-                                        <span className="text-xs font-mono text-muted-foreground">({computedDSI} DSI)</span>
+                                        <span className="font-mono text-[10px] text-muted-foreground">
+                                            ({computedDSI}d)
+                                        </span>
                                     </span>
                                 </div>
-                                <div className="p-4 rounded-2xl bg-[#F6F4EE] dark:bg-[#111412] border border-black/10 dark:border-white/10">
-                                    <span className="font-mono text-[10px] uppercase text-muted-foreground block">
+                                <div className="p-3.5 rounded-2xl bg-[var(--surface)] border border-[var(--border)]">
+                                    <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted-foreground block">
                                         Forecast MAPE
                                     </span>
-                                    <span className="font-headline text-2xl sm:text-3xl font-black text-[#C85A32]">
+                                    <span className="font-headline text-2xl font-semibold text-[var(--accent)]">
                                         {computedMape}%
                                     </span>
                                 </div>
@@ -553,200 +546,103 @@ export function InteractiveSimulations({
                 )}
 
                 {/* =========================================================
-                    TAB 2: IOT SOLAR TRACKER & PRECISION AGRICULTURE SIMULATOR
+                    TAB 02: 3D IOT SOLAR TRACKER & PRECISION AG RIG
                    ========================================================= */}
                 {currentTab === "iot" && (
                     <motion.div
+                        key="iot-panel"
                         initial={{ opacity: 0, y: 12 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.35 }}
-                        className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch"
+                        className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch"
                     >
-                        {/* Left 7 Cols: Interactive Solar Tracker Hardware & Sun Arc Visualizer */}
-                        <div className="lg:col-span-7 bg-white dark:bg-[#1A1F1C] rounded-3xl p-6 sm:p-8 border border-black/10 dark:border-white/10 shadow-xl flex flex-col justify-between crosshair-card">
-                            <div className="flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 border-b border-black/10 dark:border-white/10">
-                                <div className="flex items-center gap-2.5">
-                                    <Cpu size={16} className="text-[#2D6A4F] dark:text-[#74C69D]" />
-                                    <span className="font-mono text-xs font-bold uppercase tracking-wider">
-                                        Arduino Uno + LDR + Servo + MPPT + NodeMCU (ESP8266)
-                                    </span>
-                                </div>
+                        <div className="lg:col-span-8 studio-panel rounded-[28px] overflow-hidden flex flex-col">
+                            <div className="flex flex-wrap items-center justify-between gap-3 px-6 py-4 border-b border-[var(--border)]">
+                                <span className="font-mono text-[11px] uppercase tracking-[0.14em] font-semibold">
+                                    Arduino Uno + LDR + Servo + MPPT + NodeMCU (ESP8266)
+                                </span>
                                 <div className="flex items-center gap-2">
                                     <button
                                         type="button"
-                                        onClick={() => setAutoOrbit(!autoOrbit)}
-                                        className="px-3 py-1.5 rounded-lg bg-[#2D6A4F] text-white dark:bg-[#74C69D] dark:text-[#081C15] font-mono text-[10px] font-bold uppercase flex items-center gap-1.5 cursor-pointer"
+                                        onClick={() => setAutoOrbit((prev) => !prev)}
+                                        className="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-mono text-[10px] font-semibold uppercase inline-flex items-center gap-1.5 cursor-pointer"
                                     >
                                         {autoOrbit ? <Pause size={12} /> : <Play size={12} />}
-                                        <span>{autoOrbit ? "Pause Sun Cycle" : "Auto-Orbit Sun"}</span>
+                                        {autoOrbit ? "Pause Sun Cycle" : "Auto-Orbit Sun"}
                                     </button>
-                                    <span className="px-2.5 py-1 rounded bg-[#F6F4EE] dark:bg-[#111412] border border-black/10 dark:border-white/10 font-mono text-[10px] font-bold">
+                                    <span className="px-2.5 py-1.5 rounded-lg bg-[var(--surface)] border border-[var(--border)] font-mono text-[10px] font-semibold tabular-nums">
                                         {timeFormatted} IST
                                     </span>
                                 </div>
                             </div>
 
-                            {/* Interactive SVG Sun Arc + Tilting Solar Panel + Agricultural Sensors */}
-                            <div className="relative w-full rounded-2xl bg-[#F6F4EE] dark:bg-[#111412] border border-black/10 dark:border-white/10 p-4 overflow-hidden">
-                                <svg viewBox="0 0 500 240" className="w-full h-auto">
-                                    {/* Sky Solar Trajectory Arc */}
-                                    <path
-                                        d="M 75 205 A 175 155 0 0 1 425 205"
-                                        fill="none"
-                                        stroke="rgba(200, 90, 50, 0.35)"
-                                        strokeWidth="1.5"
-                                        strokeDasharray="6 4"
-                                    />
-
-                                    {/* East / West Horizon Labels */}
-                                    <text x="55" y="222" className="font-mono text-[9px] font-bold" fill="#2D6A4F">
-                                        EAST (06:00)
-                                    </text>
-                                    <text x="385" y="222" className="font-mono text-[9px] font-bold" fill="#C85A32">
-                                        WEST (18:00)
-                                    </text>
-
-                                    {/* Ray from Sun to Solar Array */}
-                                    <line
-                                        x1={sunSvgX}
-                                        y1={sunSvgY}
-                                        x2={250}
-                                        y2={175}
-                                        stroke="rgba(217, 119, 6, 0.55)"
-                                        strokeWidth="2"
-                                        strokeDasharray="4 4"
-                                    />
-
-                                    {/* Animated Sun */}
-                                    <g transform={`translate(${sunSvgX}, ${sunSvgY})`}>
-                                        <circle r="22" fill="rgba(217, 119, 6, 0.18)" />
-                                        <circle r="13" fill="#D97706" stroke="#111412" strokeWidth="1.5" />
-                                    </g>
-
-                                    {/* Ground Horizon Line */}
-                                    <line x1="20" y1="205" x2="480" y2="205" stroke="#2D6A4F" strokeWidth="2" />
-
-                                    {/* Pedestal & Servo Mount at (250, 205) */}
-                                    <rect x="244" y="175" width="12" height="30" fill="#111412" />
-                                    <circle cx="250" cy="175" r="6" fill="#C85A32" />
-
-                                    {/* Tilting Solar Panel Group */}
-                                    <g transform={`translate(250, 175) rotate(${-servoTiltDeg})`}>
-                                        <rect
-                                            x="-55"
-                                            y="-8"
-                                            width="110"
-                                            height="10"
-                                            rx="3"
-                                            fill="#1B4332"
-                                            stroke="#74C69D"
-                                            strokeWidth="1.5"
-                                        />
-                                        {/* LDR East & West Sensors on panel edges */}
-                                        <circle cx="-50" cy="-10" r="3.5" fill="#D97706" />
-                                        <circle cx="50" cy="-10" r="3.5" fill="#D97706" />
-                                    </g>
-
-                                    {/* Telemetry Callouts inside SVG */}
-                                    <g transform="translate(16, 18)">
-                                        <rect width="142" height="48" rx="6" fill="rgba(255,255,255,0.85)" stroke="rgba(17,20,18,0.15)" />
-                                        <text x="10" y="18" className="font-mono text-[9px] font-bold" fill="#111412">
-                                            LDR_EAST: {ldrEastLux} lx
-                                        </text>
-                                        <text x="10" y="34" className="font-mono text-[9px] font-bold" fill="#111412">
-                                            LDR_WEST: {ldrWestLux} lx
-                                        </text>
-                                    </g>
-
-                                    <g transform="translate(340, 18)">
-                                        <rect width="144" height="48" rx="6" fill="rgba(255,255,255,0.85)" stroke="rgba(17,20,18,0.15)" />
-                                        <text x="10" y="18" className="font-mono text-[9px] font-bold" fill="#2D6A4F">
-                                            SERVO θ: {servoTiltDeg > 0 ? `+${servoTiltDeg}°` : `${servoTiltDeg}°`}
-                                        </text>
-                                        <text x="10" y="34" className="font-mono text-[9px] font-bold" fill="#C85A32">
-                                            GAIN: +{efficiencyGainPct}% vs Fixed
-                                        </text>
-                                    </g>
-                                </svg>
-
-                                {/* Blynk IoT Serial Telemetry Stream */}
-                                <div className="mt-3 p-3 rounded-xl bg-[#111412] text-[#D8F3DC] font-mono text-[11px] flex flex-wrap items-center justify-between gap-2">
-                                    <div className="flex items-center gap-2">
-                                        <Wifi size={14} className="text-[#74C69D] animate-pulse" />
-                                        <span>ESP8266 → BLYNK_CLOUD:</span>
-                                        <code className="text-amber-300">
-                                            {`{"V_mp":${mpptVoltage},"I_mp":${mpptCurrent},"W":${trackedWatts},"soil":${soilMoisture}%}`}
-                                        </code>
-                                    </div>
-                                    <span
-                                        className={`px-2 py-0.5 rounded text-[10px] font-bold ${
-                                            pumpActive ? "bg-[#C85A32] text-white" : "bg-[#2D6A4F] text-white"
-                                        }`}
-                                    >
-                                        {pumpActive ? "PUMP_RELAY: IRRIGATING" : "PUMP_RELAY: STANDBY"}
+                            <div className="relative h-[420px] sm:h-[470px] w-full">
+                                <SolarTracker3D
+                                    sunAngle={sunAngle}
+                                    cloudCover={cloudCover}
+                                    soilMoisture={soilMoisture}
+                                    pumpActive={pumpActive}
+                                    servoTiltDeg={servoTiltDeg}
+                                    isDark={isDark}
+                                />
+                                <div className="pointer-events-none absolute top-3.5 left-4 flex flex-wrap gap-2 font-mono text-[10px] tabular-nums">
+                                    <span className="px-2.5 py-1 rounded-lg bg-[color-mix(in_srgb,var(--background)_78%,transparent)] backdrop-blur-md border border-[var(--border)]">
+                                        LDR E: {ldrEastLux} lx · W: {ldrWestLux} lx
+                                    </span>
+                                    <span className="px-2.5 py-1 rounded-lg bg-[color-mix(in_srgb,var(--background)_78%,transparent)] backdrop-blur-md border border-[var(--border)] text-[var(--primary)]">
+                                        Servo θ: {servoTiltDeg > 0 ? `+${servoTiltDeg}°` : `${servoTiltDeg}°`}
                                     </span>
                                 </div>
                             </div>
 
-                            {/* Agricultural Sensor Status Strip */}
-                            <div className="grid grid-cols-3 gap-3 mt-5">
-                                <div className="p-3.5 rounded-2xl bg-[#F6F4EE] dark:bg-[#111412] border border-black/10 dark:border-white/10">
-                                    <span className="font-mono text-[9px] uppercase text-muted-foreground block">
-                                        MPPT Tracked Output
-                                    </span>
-                                    <span className="font-headline text-xl font-black text-[#2D6A4F] dark:text-[#74C69D]">
-                                        {trackedWatts} W{" "}
-                                        <span className="text-[10px] font-mono text-muted-foreground">
-                                            (Fixed: {fixedWatts}W)
-                                        </span>
-                                    </span>
+                            <div className="px-6 py-4 border-t border-[var(--border)] bg-[var(--surface)] flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] tabular-nums">
+                                <div className="flex items-center gap-2 min-w-0">
+                                    <Wifi size={14} className="text-[var(--primary)] shrink-0" />
+                                    <span className="text-muted-foreground shrink-0">BLYNK_JSON:</span>
+                                    <code className="text-[var(--brass)] truncate">
+                                        {`{"V_mp":${mpptVoltage},"I_mp":${mpptCurrent},"W":${trackedWatts},"soil":${soilMoisture}%}`}
+                                    </code>
                                 </div>
-                                <div className="p-3.5 rounded-2xl bg-[#F6F4EE] dark:bg-[#111412] border border-black/10 dark:border-white/10">
-                                    <span className="font-mono text-[9px] uppercase text-muted-foreground block">
-                                        Soil Moisture &amp; Temp
-                                    </span>
-                                    <span className="font-headline text-xl font-black">
-                                        {soilMoisture}% · {ambientTemp}°C
-                                    </span>
-                                </div>
-                                <div className="p-3.5 rounded-2xl bg-[#F6F4EE] dark:bg-[#111412] border border-black/10 dark:border-white/10">
-                                    <span className="font-mono text-[9px] uppercase text-muted-foreground block">
-                                        Relative Humidity
-                                    </span>
-                                    <span className="font-headline text-xl font-black text-[#C85A32]">
-                                        {humidityPct}% RH
-                                    </span>
-                                </div>
+                                <span
+                                    className={`px-2.5 py-1 rounded-md text-[10px] font-bold uppercase ${
+                                        pumpActive
+                                            ? "bg-[var(--accent)] text-[var(--accent-foreground)]"
+                                            : "bg-[var(--secondary)] text-[var(--secondary-foreground)]"
+                                    }`}
+                                >
+                                    {pumpActive ? "Pump Relay: Irrigating" : "Pump Relay: Standby"}
+                                </span>
                             </div>
                         </div>
 
-                        {/* Right 5 Cols: IoT Hardware & Agricultural Environment Controls */}
-                        <div className="lg:col-span-5 bg-white dark:bg-[#1A1F1C] rounded-3xl p-6 sm:p-8 border border-black/10 dark:border-white/10 shadow-xl flex flex-col justify-between space-y-6 crosshair-card">
-                            <div className="space-y-5">
-                                <div className="flex items-center justify-between pb-4 border-b border-black/10 dark:border-white/10">
+                        <div className="lg:col-span-4 studio-panel rounded-[28px] p-6 sm:p-7 flex flex-col justify-between gap-6">
+                            <div className="space-y-6">
+                                <div className="flex items-start justify-between gap-3 pb-4 border-b border-[var(--border)]">
                                     <div>
-                                        <span className="font-mono text-[10px] uppercase tracking-widest text-[#2D6A4F] dark:text-[#74C69D] font-bold block">
-                                            Hardware-In-The-Loop Controls
+                                        <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--primary)]">
+                                            Hardware-in-the-Loop
                                         </span>
-                                        <h3 className="font-headline text-2xl font-black uppercase tracking-tight">
-                                            Solar &amp; Irrigation Sim
+                                        <h3 className="font-headline text-2xl font-semibold mt-1">
+                                            Environment Rig
                                         </h3>
                                     </div>
                                     <a
                                         href="https://drive.google.com/drive/folders/1Wwy_tVx-C1vi1b9tsAx7gP8-48jQ7nZ3?usp=drive_link"
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="px-3 py-1.5 rounded-lg bg-[#2D6A4F] text-white font-mono text-[10px] font-bold uppercase"
+                                        className="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] font-mono text-[10px] uppercase font-semibold inline-flex items-center gap-1 hover:border-[var(--primary)]"
                                     >
-                                        Project Drive ↗
+                                        Drive <ExternalLink size={11} />
                                     </a>
                                 </div>
 
-                                <div className="space-y-4 font-mono text-xs">
+                                <div className="space-y-5 font-mono text-xs tabular-nums">
                                     <div>
-                                        <div className="flex justify-between mb-1.5">
-                                            <span className="font-bold">Sun Azimuth Angle ({timeFormatted}):</span>
-                                            <span className="text-[#C85A32] font-bold">{Math.round(sunAngle)}°</span>
+                                        <div className="flex justify-between mb-2">
+                                            <span>Sun Azimuth ({timeFormatted})</span>
+                                            <span className="text-[var(--accent)] font-semibold">
+                                                {Math.round(sunAngle)}°
+                                            </span>
                                         </div>
                                         <input
                                             type="range"
@@ -757,14 +653,16 @@ export function InteractiveSimulations({
                                                 setAutoOrbit(false);
                                                 setSunAngle(Number(e.target.value));
                                             }}
-                                            className="w-full accent-[#C85A32] cursor-pointer"
+                                            className="precision-slider"
+                                            aria-label="Sun azimuth angle"
                                         />
                                     </div>
-
                                     <div>
-                                        <div className="flex justify-between mb-1.5">
-                                            <span className="font-bold">Cloud Cover Attenuation:</span>
-                                            <span className="text-[#2D6A4F] dark:text-[#74C69D] font-bold">{cloudCover}%</span>
+                                        <div className="flex justify-between mb-2">
+                                            <span>Cloud Cover</span>
+                                            <span className="text-[var(--primary)] font-semibold">
+                                                {cloudCover}%
+                                            </span>
                                         </div>
                                         <input
                                             type="range"
@@ -772,15 +670,19 @@ export function InteractiveSimulations({
                                             max={80}
                                             value={cloudCover}
                                             onChange={(e) => setCloudCover(Number(e.target.value))}
-                                            className="w-full accent-[#2D6A4F] cursor-pointer"
+                                            className="precision-slider"
+                                            aria-label="Cloud cover attenuation"
                                         />
                                     </div>
-
                                     <div>
-                                        <div className="flex justify-between mb-1.5">
-                                            <span className="font-bold">Soil Moisture Sensor ( Threshold 38% ):</span>
-                                            <span className={`font-bold ${pumpActive ? "text-[#C85A32]" : "text-[#2D6A4F] dark:text-[#74C69D]"}`}>
-                                                {soilMoisture}% {pumpActive ? "(Dry → Pump ON)" : "(Optimal)"}
+                                        <div className="flex justify-between mb-2">
+                                            <span>Soil Moisture (38% threshold)</span>
+                                            <span
+                                                className={`font-semibold ${
+                                                    pumpActive ? "text-[var(--accent)]" : "text-[var(--primary)]"
+                                                }`}
+                                            >
+                                                {soilMoisture}%
                                             </span>
                                         </div>
                                         <input
@@ -789,14 +691,14 @@ export function InteractiveSimulations({
                                             max={85}
                                             value={soilMoisture}
                                             onChange={(e) => setSoilMoisture(Number(e.target.value))}
-                                            className="w-full accent-[#2D6A4F] cursor-pointer"
+                                            className="precision-slider"
+                                            aria-label="Soil moisture percentage"
                                         />
                                     </div>
-
                                     <div>
-                                        <div className="flex justify-between mb-1.5">
-                                            <span className="font-bold">Field Temperature Sensor (DHT11):</span>
-                                            <span className="font-bold">{ambientTemp}°C</span>
+                                        <div className="flex justify-between mb-2">
+                                            <span>Ambient Temp (DHT11)</span>
+                                            <span className="font-semibold">{ambientTemp}°C</span>
                                         </div>
                                         <input
                                             type="range"
@@ -804,32 +706,180 @@ export function InteractiveSimulations({
                                             max={42}
                                             value={ambientTemp}
                                             onChange={(e) => setAmbientTemp(Number(e.target.value))}
-                                            className="w-full accent-[#2D6A4F] cursor-pointer"
+                                            className="precision-slider"
+                                            aria-label="Ambient temperature"
                                         />
                                     </div>
                                 </div>
                             </div>
 
-                            {/* Hardware Stack Breakdown */}
-                            <div className="p-4 rounded-2xl bg-[#F6F4EE] dark:bg-[#111412] border border-black/10 dark:border-white/10 space-y-2.5 font-mono text-xs">
-                                <div className="font-bold uppercase text-[#2D6A4F] dark:text-[#74C69D] flex items-center gap-2">
-                                    <Zap size={14} /> Active Hardware Telemetry
+                            <div className="grid grid-cols-2 gap-3 pt-4 border-t border-[var(--border)] tabular-nums">
+                                <div className="p-3.5 rounded-2xl bg-[var(--surface)] border border-[var(--border)]">
+                                    <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted-foreground block">
+                                        Tracked Output
+                                    </span>
+                                    <span className="font-headline text-xl font-semibold text-[var(--primary)]">
+                                        {trackedWatts} W
+                                    </span>
+                                    <span className="block font-mono text-[9px] text-muted-foreground">
+                                        Fixed: {fixedWatts} W
+                                    </span>
                                 </div>
-                                <div className="grid grid-cols-2 gap-2 text-[11px]">
-                                    <div>MPPT Bus: <strong>{mpptVoltage}V @ {mpptCurrent}A</strong></div>
-                                    <div>Efficiency Gain: <strong className="text-[#2D6A4F] dark:text-[#74C69D]">+{efficiencyGainPct}%</strong></div>
-                                    <div>Servo PWM: <strong>{1500 + servoTiltDeg * 8} µs</strong></div>
-                                    <div>Irrigation: <strong className={pumpActive ? "text-[#C85A32]" : "text-[#2D6A4F]"}>{pumpActive ? "ACTIVE" : "IDLE"}</strong></div>
+                                <div className="p-3.5 rounded-2xl bg-[var(--surface)] border border-[var(--border)]">
+                                    <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted-foreground block">
+                                        Efficiency Gain
+                                    </span>
+                                    <span className="font-headline text-xl font-semibold text-[var(--accent)]">
+                                        +{efficiencyGainPct}%
+                                    </span>
+                                    <span className="block font-mono text-[9px] text-muted-foreground">
+                                        RH: {humidityPct}%
+                                    </span>
                                 </div>
                             </div>
+                        </div>
+                    </motion.div>
+                )}
+
+                {/* =========================================================
+                    TAB 03: INTERACTIVE 3D CAD KNUCKLE JOINT VIEWER
+                   ========================================================= */}
+                {currentTab === "cad" && (
+                    <motion.div
+                        key="cad-panel"
+                        initial={{ opacity: 0, y: 12 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.35 }}
+                        className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch"
+                    >
+                        <div className="lg:col-span-8 studio-panel rounded-[28px] overflow-hidden flex flex-col">
+                            <div className="flex flex-wrap items-center justify-between gap-3 px-6 py-4 border-b border-[var(--border)]">
+                                <span className="font-mono text-[11px] uppercase tracking-[0.14em] font-semibold">
+                                    SolidWorks CAD Assembly · Mechanical Knuckle Joint · 5 Parts
+                                </span>
+                                <button
+                                    type="button"
+                                    onClick={() => setCadWireframe((prev) => !prev)}
+                                    className={`px-3 py-1.5 rounded-lg font-mono text-[10px] font-semibold uppercase inline-flex items-center gap-1.5 border cursor-pointer transition-colors ${
+                                        cadWireframe
+                                            ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent"
+                                            : "bg-[var(--surface)] border-[var(--border)] text-foreground"
+                                    }`}
+                                >
+                                    <Layers size={12} />
+                                    {cadWireframe ? "Wireframe On" : "PBR Shaded"}
+                                </button>
+                            </div>
+
+                            <div className="relative h-[420px] sm:h-[470px] w-full">
+                                <KnuckleJoint3D
+                                    explode={cadExplode}
+                                    angleDeg={cadAngle}
+                                    wireframe={cadWireframe}
+                                    isDark={isDark}
+                                />
+                                <div className="pointer-events-none absolute top-3.5 left-4 font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+                                    Drag to orbit 360° · Scroll to zoom · Explode to inspect tolerances
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className="lg:col-span-4 studio-panel rounded-[28px] p-6 sm:p-7 flex flex-col justify-between gap-6">
+                            <div className="space-y-6">
+                                <div className="pb-4 border-b border-[var(--border)] flex items-start justify-between gap-2">
+                                    <div>
+                                        <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--primary)]">
+                                            CAD Inspector
+                                        </span>
+                                        <h3 className="font-headline text-2xl font-semibold mt-1">
+                                            Assembly Controls
+                                        </h3>
+                                    </div>
+                                    <button
+                                        type="button"
+                                        onClick={() => {
+                                            setCadExplode(0);
+                                            setCadAngle(0);
+                                            setCadWireframe(false);
+                                        }}
+                                        className="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] font-mono text-[10px] uppercase font-semibold inline-flex items-center gap-1 hover:border-[var(--primary)] cursor-pointer"
+                                    >
+                                        <RotateCcw size={12} /> Reset
+                                    </button>
+                                </div>
+
+                                <div className="space-y-5 font-mono text-xs tabular-nums">
+                                    <div>
+                                        <div className="flex justify-between mb-2">
+                                            <span>Exploded View</span>
+                                            <span className="text-[var(--primary)] font-semibold">
+                                                {Math.round(cadExplode * 100)}%
+                                            </span>
+                                        </div>
+                                        <input
+                                            type="range"
+                                            min={0}
+                                            max={100}
+                                            value={Math.round(cadExplode * 100)}
+                                            onChange={(e) => setCadExplode(Number(e.target.value) / 100)}
+                                            className="precision-slider"
+                                            aria-label="Exploded assembly view percentage"
+                                        />
+                                    </div>
+
+                                    <div>
+                                        <div className="flex justify-between mb-2">
+                                            <span>Articulation Angle</span>
+                                            <span className="text-[var(--accent)] font-semibold">
+                                                {cadAngle > 0 ? `+${cadAngle}°` : `${cadAngle}°`}
+                                            </span>
+                                        </div>
+                                        <input
+                                            type="range"
+                                            min={-35}
+                                            max={35}
+                                            value={cadAngle}
+                                            onChange={(e) => setCadAngle(Number(e.target.value))}
+                                            className="precision-slider"
+                                            aria-label="Joint articulation angle"
+                                        />
+                                    </div>
+                                </div>
+
+                                <div className="space-y-2 pt-2">
+                                    <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground block mb-2">
+                                        Bill of Materials (BOM)
+                                    </span>
+                                    {[
+                                        { part: "01 · Fork End (Clevis)", mat: "Brushed Titanium" },
+                                        { part: "02 · Eye End (Threaded)", mat: "Anodized Copper" },
+                                        { part: "03 · Knuckle Pin", mat: "Stainless Steel" },
+                                        { part: "04 · Retaining Collar", mat: "Brushed Brass" },
+                                        { part: "05 · Taper Lock Pin", mat: "Hardened Steel" },
+                                    ].map((item) => (
+                                        <div
+                                            key={item.part}
+                                            className="flex items-center justify-between px-3 py-2 rounded-xl bg-[var(--surface)] border border-[var(--border)] font-mono text-[10px]"
+                                        >
+                                            <span className="text-foreground font-medium">{item.part}</span>
+                                            <span className="text-muted-foreground">{item.mat}</span>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+
+                            <a
+                                href="https://github.com/siddharthkaulagi/my-project-files"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[var(--surface)] border border-[var(--border-strong)] font-mono text-[11px] font-semibold uppercase tracking-[0.14em] hover:border-[var(--primary)] transition-colors"
+                            >
+                                Inspect CAD Source Files <ExternalLink size={13} />
+                            </a>
                         </div>
                     </motion.div>
                 )}
             </div>
         </section>
     );
-}
-
-function SafetyStockPerNode(totalSS: number) {
-    return Math.round(totalSS / 8);
 }

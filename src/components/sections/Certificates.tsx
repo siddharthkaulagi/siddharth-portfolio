@@ -71,49 +71,47 @@ const certificates = [
 
 export function Certificates() {
     return (
-        <section id="certificates" className="relative py-32 bg-transparent overflow-hidden scroll-mt-24">
-            <div className="max-w-[1440px] mx-auto px-6 md:px-16 relative z-10">
-                <div className="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-8">
-                    <motion.div
-                        initial={{ opacity: 0, x: -24 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                    >
-                        <label className="font-mono text-[11px] uppercase tracking-[0.25em] font-bold text-[#2D6A4F] dark:text-[#74C69D] mb-3 block">
-                            Official_Accreditation // 06 Verified
-                        </label>
-                        <h2 className="font-headline text-5xl md:text-7xl font-black tracking-tight text-foreground uppercase leading-none">
-                            CERTIFI<span className="text-[#C85A32]">CATIONS</span>
+        <section
+            id="certificates"
+            className="relative py-24 sm:py-32 px-4 sm:px-8 lg:px-14 scroll-mt-20 chapter-reveal"
+        >
+            <div className="max-w-[1440px] mx-auto">
+                <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+                    <div className="space-y-4">
+                        <span className="eyebrow-rule">Verified Accreditations · 06 Total</span>
+                        <h2 className="font-headline text-4xl sm:text-6xl font-semibold tracking-[-0.03em] leading-[0.98] text-foreground">
+                            Credentials Archive.
                         </h2>
-                    </motion.div>
+                    </div>
 
                     <a
                         href={MASTER_CERTIFICATES_FOLDER}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#111412] dark:bg-[#74C69D] text-white dark:text-[#081C15] font-mono text-xs font-bold uppercase tracking-wider shadow-md"
+                        className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[var(--surface)] border border-[var(--border-strong)] font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-foreground hover:border-[var(--primary)] transition-colors self-start md:self-auto"
                     >
-                        <FolderOpen size={16} />
-                        View All in Google Drive ↗
+                        <FolderOpen size={15} className="text-[var(--primary)]" />
+                        Open Drive Folder
+                        <ArrowUpRight size={13} />
                     </a>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     {certificates.map((cert, index) => (
-                        <motion.div
+                        <motion.article
                             key={cert.title}
-                            initial={{ opacity: 0, y: 20 }}
+                            initial={{ opacity: 0, y: 18 }}
                             whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.45, delay: index * 0.05 }}
-                            className="group relative flex flex-col justify-between p-7 rounded-[32px] bg-white dark:bg-[#171B18] border border-black/12 dark:border-white/12 shadow-xl hover:border-[#2D6A4F] transition-all crosshair-card"
+                            viewport={{ once: true, amount: 0.15 }}
+                            transition={{ duration: 0.45, delay: Math.min(index * 0.05, 0.2) }}
+                            className="group studio-panel rounded-[24px] p-5 flex flex-col justify-between gap-5 hover:border-[var(--border-strong)] transition-colors"
                         >
-                            <div>
+                            <div className="space-y-4">
                                 <a
                                     href={cert.link}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="relative block h-52 w-full mb-6 rounded-2xl overflow-hidden border border-black/10 dark:border-white/10 bg-[#F6F4EE] dark:bg-[#111412]"
+                                    className="relative block aspect-[16/10] w-full rounded-xl overflow-hidden border border-[var(--border)] bg-[var(--surface)]"
                                 >
                                     <Image
                                         src={cert.image}
@@ -121,48 +119,47 @@ export function Certificates() {
                                         fill
                                         sizes="(max-width: 768px) 100vw, 33vw"
                                         quality={95}
-                                        className="object-cover group-hover:scale-105 transition-transform duration-500"
+                                        className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                                     />
-                                    <div className="absolute bottom-3 right-3 p-2.5 rounded-xl bg-[#111412] text-white shadow-lg">
-                                        <ArrowUpRight size={18} />
-                                    </div>
+                                    <span className="absolute bottom-2.5 right-2.5 p-2 rounded-lg bg-black/65 backdrop-blur-md text-white">
+                                        <ArrowUpRight size={15} />
+                                    </span>
                                 </a>
 
-                                <div className="space-y-3">
-                                    <div className="flex items-center justify-between">
-                                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#D8F3DC] dark:bg-[#1B4332] text-[#1B4332] dark:text-[#D8F3DC] font-mono text-[9px] uppercase tracking-widest font-bold">
-                                            <ShieldCheck size={12} /> Verified
-                                        </span>
-                                        <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground font-bold">
-                                            {cert.date}
-                                        </span>
-                                    </div>
+                                <div className="flex items-center justify-between gap-2">
+                                    <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--primary)] font-semibold">
+                                        <ShieldCheck size={13} /> Verified
+                                    </span>
+                                    <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground tabular-nums">
+                                        {cert.date}
+                                    </span>
+                                </div>
 
-                                    <h3 className="font-headline text-2xl font-black text-foreground uppercase tracking-tight">
+                                <div className="space-y-1.5">
+                                    <h3 className="font-headline text-xl font-semibold tracking-tight text-foreground leading-snug">
                                         {cert.title}
                                     </h3>
-
-                                    <p className="font-mono text-[10px] uppercase tracking-wider font-bold text-[#C85A32]">
+                                    <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--accent)]">
                                         {cert.issuer}
                                     </p>
-
-                                    <p className="font-body text-muted-foreground leading-relaxed text-sm">
-                                        {cert.description}
-                                    </p>
                                 </div>
+
+                                <p className="font-body text-sm text-muted-foreground leading-relaxed">
+                                    {cert.description}
+                                </p>
                             </div>
 
-                            <div className="flex flex-wrap gap-2 mt-6 pt-4 border-t border-black/10 dark:border-white/10">
+                            <div className="flex flex-wrap gap-1.5 pt-4 border-t border-[var(--border)]">
                                 {cert.tags.map((tag) => (
                                     <span
                                         key={tag}
-                                        className="font-mono text-[9px] uppercase tracking-widest font-bold px-3 py-1.5 bg-[#F6F4EE] dark:bg-[#111412] rounded-lg border border-black/10 dark:border-white/10"
+                                        className="font-mono text-[9px] uppercase tracking-[0.14em] px-2.5 py-1 rounded-md bg-[var(--surface)] border border-[var(--border)] text-muted-foreground"
                                     >
                                         {tag}
                                     </span>
                                 ))}
                             </div>
-                        </motion.div>
+                        </motion.article>
                     ))}
                 </div>
             </div>

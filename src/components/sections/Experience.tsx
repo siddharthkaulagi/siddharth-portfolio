@@ -3,22 +3,18 @@
 import React, { useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-    Briefcase,
     Building2,
     Calendar,
-    ExternalLink,
     ArrowUpRight,
     FileText,
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { cn } from "@/lib/utils";
 import {
     experiences,
     experienceSummary,
     RESUME_URL,
     type ExperienceCategory,
-    type ExperienceItem,
 } from "@/lib/portfolio-data";
 
 type FilterKey = "all" | ExperienceCategory;
@@ -29,130 +25,6 @@ const filters: { key: FilterKey; label: string }[] = [
     { key: "learning", label: "AI Internship (1)" },
 ];
 
-function ExperienceCard({
-    exp,
-    index,
-    isLast,
-}: {
-    exp: ExperienceItem;
-    index: number;
-    isLast: boolean;
-}) {
-    return (
-        <motion.article
-            layout
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.4, delay: index * 0.05 }}
-            className="group relative pl-7 md:pl-11"
-        >
-            <div
-                className={cn(
-                    "absolute left-0 top-10 w-4 h-4 rounded-full border-2 bg-[#F6F4EE] dark:bg-[#111412] z-10",
-                    exp.category === "learning"
-                        ? "border-[#C85A32]"
-                        : "border-[#2D6A4F] dark:border-[#74C69D]"
-                )}
-            />
-            {!isLast && (
-                <div className="absolute left-[7px] top-[3.25rem] w-px h-[calc(100%+2rem)] bg-gradient-to-b from-[#2D6A4F]/40 via-[#C85A32]/25 to-transparent" />
-            )}
-
-            <div className="relative p-7 md:p-9 rounded-[36px] bg-white dark:bg-[#171B18] border border-black/12 dark:border-white/12 shadow-xl transition-all duration-300 hover:border-[#2D6A4F] crosshair-card">
-                <div className="flex flex-col lg:flex-row gap-8 lg:gap-10 relative z-10">
-                    <div className="relative h-48 lg:h-auto lg:min-h-[220px] lg:w-72 shrink-0 overflow-hidden rounded-2xl border border-black/10 dark:border-white/10 bg-[#F6F4EE] dark:bg-[#111412]">
-                        <Image
-                            src={exp.image}
-                            alt={`${exp.role} credential`}
-                            fill
-                            sizes="(max-width: 1024px) 100vw, 288px"
-                            quality={95}
-                            className="object-cover group-hover:scale-105 transition-transform duration-500"
-                        />
-                        <a
-                            href={exp.certificateLink}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="absolute bottom-3 right-3 p-2.5 rounded-xl bg-[#111412] text-white shadow-lg"
-                            aria-label="View credential"
-                        >
-                            <ArrowUpRight size={18} />
-                        </a>
-                    </div>
-
-                    <div className="flex-1 space-y-4">
-                        <div className="flex flex-wrap items-start justify-between gap-4">
-                            <div className="flex items-start gap-4">
-                                <div className="p-3.5 rounded-2xl bg-[#F6F4EE] dark:bg-[#111412] border border-black/10 dark:border-white/10">
-                                    <exp.icon className={exp.color} size={24} />
-                                </div>
-                                <div>
-                                    <h3 className="font-headline text-2xl md:text-3xl font-black text-foreground uppercase tracking-tight leading-tight">
-                                        {exp.role}
-                                    </h3>
-                                    <p className="font-mono text-[11px] uppercase tracking-wider font-bold text-[#C85A32] mt-1 flex items-center gap-2">
-                                        <Building2 size={13} />
-                                        {exp.organization}
-                                    </p>
-                                </div>
-                            </div>
-                            <span className="font-mono text-[10px] uppercase tracking-widest font-bold px-3.5 py-1.5 rounded-full bg-[#D8F3DC] dark:bg-[#1B4332] text-[#1B4332] dark:text-[#D8F3DC] border border-[#2D6A4F]/25">
-                                {exp.type}
-                            </span>
-                        </div>
-
-                        <p className="font-mono text-xs sm:text-sm text-muted-foreground italic border-l-2 border-[#2D6A4F] pl-4">
-                            {exp.focus}
-                        </p>
-
-                        <div className="flex flex-wrap gap-2">
-                            {exp.stack.map((tag) => (
-                                <span
-                                    key={tag}
-                                    className="font-mono text-[10px] uppercase tracking-wider font-bold px-3 py-1 rounded-lg bg-[#F6F4EE] dark:bg-[#111412] text-foreground/80 border border-black/10 dark:border-white/10"
-                                >
-                                    {tag}
-                                </span>
-                            ))}
-                        </div>
-
-                        <div className="flex flex-wrap items-center gap-4 text-muted-foreground">
-                            <span className="font-mono text-[11px] uppercase tracking-wider font-bold flex items-center gap-1.5">
-                                <Calendar size={14} className={exp.color} />
-                                {exp.period}
-                            </span>
-                            <a
-                                href={exp.certificateLink}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="font-mono text-[11px] uppercase tracking-wider font-bold flex items-center gap-1.5 text-[#2D6A4F] dark:text-[#74C69D] underline"
-                            >
-                                <ExternalLink size={13} />
-                                Verify Credential
-                            </a>
-                        </div>
-
-                        <ul className="space-y-2.5 pt-1">
-                            {exp.highlights.map((item, idx) => (
-                                <li
-                                    key={idx}
-                                    className="font-body text-foreground/85 leading-relaxed text-sm md:text-base flex gap-3"
-                                >
-                                    <span className="text-[#2D6A4F] dark:text-[#74C69D] font-bold shrink-0">
-                                        ›
-                                    </span>
-                                    <span>{item}</span>
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </motion.article>
-    );
-}
-
 export function Experience() {
     const [filter, setFilter] = useState<FilterKey>("all");
 
@@ -161,118 +33,193 @@ export function Experience() {
         return experiences.filter((e) => e.category === filter);
     }, [filter]);
 
+    const handleResumeClick = () => {
+        fetch("/api/resume-download", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                track: "Official Resume (Google Drive)",
+                source: "Work Experience Section",
+            }),
+            keepalive: true,
+        })
+            .then(async (res) => {
+                if (!res.ok) {
+                    const data = await res.json().catch(() => null);
+                    console.error(
+                        "Resume notification failed:",
+                        res.status,
+                        data?.error || "Unknown error"
+                    );
+                }
+            })
+            .catch(console.error);
+    };
+
     return (
         <section
             id="experience"
-            className="relative py-32 bg-transparent overflow-hidden scroll-mt-24"
+            className="relative py-24 sm:py-32 px-4 sm:px-8 lg:px-14 scroll-mt-20 chapter-reveal"
         >
-            <div className="max-w-[1440px] mx-auto px-6 md:px-16 relative z-10">
-                <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-12 gap-8">
-                    <motion.div
-                        initial={{ opacity: 0, x: -20 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                    >
-                        <label className="font-mono text-[11px] uppercase tracking-[0.25em] font-bold text-[#2D6A4F] dark:text-[#74C69D] mb-3 flex items-center gap-2">
-                            <Briefcase size={14} />
-                            Field_Deployment // Industry Simulations &amp; Internships
-                        </label>
-                        <h2 className="font-headline text-5xl md:text-7xl font-black tracking-tight text-foreground uppercase leading-none">
-                            WORK <span className="text-[#2D6A4F] dark:text-[#74C69D]">EXPERIENCE</span>
+            <div className="max-w-[1440px] mx-auto">
+                <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12">
+                    <div className="space-y-4">
+                        <span className="eyebrow-rule">Field Experience &amp; Simulations</span>
+                        <h2 className="font-headline text-4xl sm:text-6xl font-semibold tracking-[-0.03em] leading-[0.98] text-foreground">
+                            Applied Track Record.
                         </h2>
-                    </motion.div>
+                    </div>
 
                     <a
                         href={RESUME_URL}
                         target="_blank"
                         rel="noopener noreferrer"
-                        onClick={() => {
-                            fetch("/api/resume-download", {
-                                method: "POST",
-                                headers: { "Content-Type": "application/json" },
-                                body: JSON.stringify({
-                                    track: "Official Resume (Google Drive)",
-                                    source: "Work Experience Section",
-                                }),
-                                keepalive: true,
-                            })
-                                .then(async (res) => {
-                                    if (!res.ok) {
-                                        const data = await res.json().catch(() => null);
-                                        console.error(
-                                            "Resume notification failed:",
-                                            res.status,
-                                            data?.error || "Unknown error"
-                                        );
-                                    }
-                                })
-                                .catch(console.error);
-                        }}
-                        className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#111412] dark:bg-[#74C69D] text-white dark:text-[#081C15] font-mono font-bold text-xs uppercase tracking-wider hover:opacity-90 transition-opacity shrink-0 shadow-md"
+                        onClick={handleResumeClick}
+                        className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[var(--foreground)] text-[var(--background)] font-mono text-[11px] font-semibold uppercase tracking-[0.14em] hover:opacity-88 transition-opacity self-start lg:self-auto"
                     >
-                        <FileText size={16} />
+                        <FileText size={15} />
                         Download Official Resume
                     </a>
                 </div>
 
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
+                {/* Compact KPI Rail */}
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10 tabular-nums">
                     {[
-                        { value: experienceSummary.learningPrograms, label: "AI Internship Track" },
-                        { value: experienceSummary.virtualSimulations, label: "Industry Simulations" },
-                        { value: experienceSummary.certifications, label: "Verified Credentials" },
+                        { value: `0${experienceSummary.learningPrograms}`, label: "AI Internship Track" },
+                        { value: `0${experienceSummary.virtualSimulations}`, label: "Industry Simulations" },
+                        { value: `0${experienceSummary.certifications}`, label: "Verified Credentials" },
                         { value: "2026", label: "Graduation Year" },
                     ].map((stat) => (
                         <div
                             key={stat.label}
-                            className="p-5 rounded-2xl bg-white dark:bg-[#171B18] border border-black/10 dark:border-white/10 text-center shadow-sm"
+                            className="studio-panel rounded-2xl px-6 py-5 flex flex-col gap-1"
                         >
-                            <p className="font-headline text-3xl font-black text-[#2D6A4F] dark:text-[#74C69D]">
+                            <span className="font-headline text-3xl sm:text-4xl font-semibold text-foreground tracking-tight">
                                 {stat.value}
-                            </p>
-                            <p className="font-mono text-[10px] uppercase tracking-widest font-bold text-muted-foreground mt-1">
+                            </span>
+                            <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
                                 {stat.label}
-                            </p>
+                            </span>
                         </div>
                     ))}
                 </div>
 
-                <div className="flex flex-wrap gap-2.5 mb-10">
-                    {filters.map((f) => (
-                        <button
-                            key={f.key}
-                            type="button"
-                            onClick={() => setFilter(f.key)}
-                            className={cn(
-                                "font-mono text-xs uppercase tracking-wider font-bold px-5 py-2.5 rounded-xl border transition-all cursor-pointer",
-                                filter === f.key
-                                    ? "bg-[#2D6A4F] dark:bg-[#74C69D] text-white dark:text-[#081C15] border-transparent shadow"
-                                    : "bg-white dark:bg-[#171B18] text-muted-foreground border-black/10 dark:border-white/10 hover:border-[#2D6A4F]"
-                            )}
-                        >
-                            {f.label}
-                        </button>
-                    ))}
+                {/* Animated Filter Tabs */}
+                <div className="inline-flex flex-wrap gap-1.5 p-1.5 rounded-2xl studio-panel mb-10">
+                    {filters.map((f) => {
+                        const active = filter === f.key;
+                        return (
+                            <button
+                                key={f.key}
+                                type="button"
+                                onClick={() => setFilter(f.key)}
+                                className={`relative px-4 py-2 rounded-xl font-mono text-[11px] uppercase tracking-[0.12em] font-semibold cursor-pointer transition-colors ${
+                                    active ? "text-[var(--primary-foreground)]" : "text-muted-foreground hover:text-foreground"
+                                }`}
+                            >
+                                {active && (
+                                    <motion.span
+                                        layoutId="expFilterPill"
+                                        className="absolute inset-0 rounded-xl bg-[var(--primary)]"
+                                        transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                                    />
+                                )}
+                                <span className="relative z-10">{f.label}</span>
+                            </button>
+                        );
+                    })}
                 </div>
 
-                <div className="relative">
+                {/* Vertical Architectural Timeline */}
+                <div className="space-y-6">
                     <AnimatePresence mode="popLayout">
-                        <div className="grid grid-cols-1 gap-8">
-                            {filtered.map((exp, index) => (
-                                <ExperienceCard
-                                    key={exp.id}
-                                    exp={exp}
-                                    index={index}
-                                    isLast={index === filtered.length - 1}
-                                />
-                            ))}
-                        </div>
+                        {filtered.map((exp, index) => (
+                            <motion.article
+                                key={exp.id}
+                                layout
+                                initial={{ opacity: 0, y: 18 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                exit={{ opacity: 0, y: -12 }}
+                                transition={{ duration: 0.35, delay: index * 0.04 }}
+                                className="studio-panel rounded-[28px] p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-7 items-center"
+                            >
+                                {/* Credential Preview */}
+                                <a
+                                    href={exp.certificateLink}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="group relative lg:col-span-4 aspect-[16/10] rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--surface)] block"
+                                >
+                                    <Image
+                                        src={exp.image}
+                                        alt={`${exp.role} credential`}
+                                        fill
+                                        sizes="(max-width: 1024px) 100vw, 32vw"
+                                        quality={95}
+                                        className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                                    />
+                                    <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-black/65 backdrop-blur-md text-white font-mono text-[10px] uppercase tracking-[0.12em]">
+                                        Verify <ArrowUpRight size={12} />
+                                    </span>
+                                </a>
+
+                                {/* Narrative */}
+                                <div className="lg:col-span-8 space-y-4">
+                                    <div className="flex flex-wrap items-start justify-between gap-3">
+                                        <div>
+                                            <div className="flex flex-wrap items-center gap-3 font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--accent)] font-semibold mb-1.5">
+                                                <span className="inline-flex items-center gap-1.5">
+                                                    <Building2 size={12} />
+                                                    {exp.organization}
+                                                </span>
+                                                <span className="text-muted-foreground">·</span>
+                                                <span className="inline-flex items-center gap-1.5 text-muted-foreground">
+                                                    <Calendar size={12} />
+                                                    {exp.period}
+                                                </span>
+                                            </div>
+                                            <h3 className="font-headline text-2xl sm:text-3xl font-semibold tracking-tight text-foreground">
+                                                {exp.role}
+                                            </h3>
+                                        </div>
+                                        <span className="px-3 py-1 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] font-mono text-[10px] uppercase tracking-[0.14em] font-semibold">
+                                            {exp.type}
+                                        </span>
+                                    </div>
+
+                                    <p className="font-body text-sm text-muted-foreground italic border-l-2 border-[var(--primary)] pl-4">
+                                        {exp.focus}
+                                    </p>
+
+                                    <ul className="space-y-2 text-sm text-foreground/85">
+                                        {exp.highlights.map((item, idx) => (
+                                            <li key={idx} className="flex gap-2.5 leading-relaxed">
+                                                <span className="text-[var(--primary)] font-bold shrink-0">›</span>
+                                                <span>{item}</span>
+                                            </li>
+                                        ))}
+                                    </ul>
+
+                                    <div className="flex flex-wrap gap-2 pt-2">
+                                        {exp.stack.map((tag) => (
+                                            <span
+                                                key={tag}
+                                                className="font-mono text-[10px] uppercase tracking-[0.12em] px-2.5 py-1 rounded-md bg-[var(--surface)] border border-[var(--border)] text-muted-foreground"
+                                            >
+                                                {tag}
+                                            </span>
+                                        ))}
+                                    </div>
+                                </div>
+                            </motion.article>
+                        ))}
                     </AnimatePresence>
                 </div>
 
-                <p className="mt-10 text-center font-mono text-xs uppercase tracking-widest text-muted-foreground">
+                <p className="mt-10 font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground text-center">
                     All credentials verified ·{" "}
-                    <Link href="#certificates" className="text-[#2D6A4F] dark:text-[#74C69D] font-bold underline">
-                        Inspect all 6 certificates below
+                    <Link href="#certificates" className="text-[var(--primary)] hover:underline font-semibold">
+                        Inspect all 6 certificates ↓
                     </Link>
                 </p>
             </div>

@@ -5,6 +5,8 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
 
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
@@ -15,6 +17,8 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
 
+  --color-brass: var(--brass);
+
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
 
@@ -22,244 +26,368 @@
   --color-card-foreground: var(--card-foreground);
 
   --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
   --color-input: var(--input);
   --color-ring: var(--ring);
 
   --font-sans: var(--font-inter);
-  --font-heading: var(--font-outfit);
-  --font-headline: var(--font-outfit);
+  --font-heading: var(--font-space-grotesk);
+  --font-headline: var(--font-space-grotesk);
   --font-label: var(--font-inter);
   --font-body: var(--font-inter);
-
-  --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-  --animate-float: float 6s ease-in-out infinite;
-  --animate-shimmer: shimmer 2s linear infinite;
+  --font-mono: var(--font-mono);
 }
 
-@keyframes shimmer {
-  from { transform: translateX(-100%); }
-  to { transform: translateX(100%); }
-}
-
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-16px); }
-}
-
+/* Warm Tungsten Cream Light Mode */
 :root {
-  /* Editorial Warm Cream, Crisp White, Architectural Black & Light Sage Green */
-  --background: #F6F4EE;
-  --foreground: #111412;
+  color-scheme: light;
 
-  --primary: #2D6A4F;
-  --primary-foreground: #FDFCF9;
+  --background: #F2EFE8;
+  --foreground: #0E110F;
+  --surface: #EAE6DC;
+  --surface-elevated: #FFFFFF;
 
-  --secondary: #D8F3DC;
-  --secondary-foreground: #1B4332;
+  --primary: #1F5B42;
+  --primary-foreground: #F8F7F3;
 
-  --accent: #C85A32;
-  --accent-foreground: #FDFCF9;
+  --secondary: #DCEEE3;
+  --secondary-foreground: #143B2A;
 
-  --muted: #ECE8DD;
-  --muted-foreground: #4A524D;
+  --accent: #B84C27;
+  --accent-foreground: #FDFBF8;
 
-  --card: #FFFFFF;
-  --card-foreground: #111412;
+  --brass: #9C7632;
 
-  --border: rgba(17, 20, 18, 0.14);
-  --input: rgba(17, 20, 18, 0.16);
-  --ring: #2D6A4F;
+  --muted: #E5E0D5;
+  --muted-foreground: #4C534E;
 
-  --grid-line: rgba(17, 20, 18, 0.08);
-  --grid-line-strong: rgba(17, 20, 18, 0.16);
+  --card: #FAF8F4;
+  --card-foreground: #0E110F;
+
+  --border: rgba(14, 17, 15, 0.11);
+  --border-strong: rgba(14, 17, 15, 0.22);
+  --input: rgba(14, 17, 15, 0.14);
+  --ring: #1F5B42;
+
+  --studio-spotlight: radial-gradient(ellipse 80% 55% at 50% -8%, rgba(31, 91, 66, 0.08), transparent 65%);
+  --studio-warm: radial-gradient(circle at 82% 18%, rgba(184, 76, 39, 0.06), transparent 48%);
+  --scrollbar-track: #E8E4DA;
+  --scrollbar-thumb: #7B857E;
+
+  accent-color: var(--primary);
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
 }
 
+/* Brushed Obsidian Titanium Dark Mode (Default Studio Theme) */
 .dark {
-  /* Obsidian Carbon, Warm Alabaster Cream & Light Sage Mint */
-  --background: #111412;
-  --foreground: #F6F4EE;
+  color-scheme: dark;
 
-  --primary: #74C69D;
-  --primary-foreground: #081C15;
+  --background: #0B0D0C;
+  --foreground: #F2EFE8;
+  --surface: #111413;
+  --surface-elevated: #171B19;
 
-  --secondary: #1B4332;
-  --secondary-foreground: #D8F3DC;
+  --primary: #6BD4A2;
+  --primary-foreground: #081811;
 
-  --accent: #E07A5F;
-  --accent-foreground: #111412;
+  --secondary: #163024;
+  --secondary-foreground: #D3F0E0;
 
-  --muted: #1A1F1C;
-  --muted-foreground: #A3ADA6;
+  --accent: #E27A54;
+  --accent-foreground: #120B08;
 
-  --card: #171B18;
-  --card-foreground: #F6F4EE;
+  --brass: #DFBB74;
 
-  --border: rgba(246, 244, 238, 0.12);
-  --input: rgba(246, 244, 238, 0.14);
-  --ring: #74C69D;
+  --muted: #161A18;
+  --muted-foreground: #9FA8A2;
 
-  --grid-line: rgba(246, 244, 238, 0.06);
-  --grid-line-strong: rgba(246, 244, 238, 0.14);
+  --card: #121614;
+  --card-foreground: #F2EFE8;
+
+  --border: rgba(242, 239, 232, 0.09);
+  --border-strong: rgba(242, 239, 232, 0.19);
+  --input: rgba(242, 239, 232, 0.13);
+  --ring: #6BD4A2;
+
+  --studio-spotlight: radial-gradient(ellipse 85% 58% at 50% -10%, rgba(107, 212, 162, 0.11), transparent 65%);
+  --studio-warm: radial-gradient(circle at 84% 16%, rgba(226, 122, 84, 0.08), transparent 45%);
+  --scrollbar-track: #0E1110;
+  --scrollbar-thumb: #59635D;
+
+  accent-color: var(--primary);
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+html {
+  background-color: var(--background);
+  scroll-padding-top: 96px;
 }
 
 body {
   background-color: var(--background);
+  background-image: var(--studio-spotlight), var(--studio-warm);
+  background-attachment: fixed;
   color: var(--foreground);
   font-family: var(--font-sans);
   overflow-x: hidden;
-  transition: background-color 0.3s ease, color 0.3s ease;
-  background-size: 48px 48px;
-  background-image:
-    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  transition: background-color 0.35s ease, color 0.35s ease;
 }
 
-/* Architectural Blueprint Grid & Crosshair Helpers */
-.arch-grid {
-  background-size: 48px 48px;
-  background-image:
-    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-}
-
-.crosshair-card {
-  position: relative;
-}
-
-.crosshair-card::before,
-.crosshair-card::after {
-  content: "+";
-  position: absolute;
-  font-family: monospace;
-  font-size: 13px;
-  font-weight: 700;
-  line-height: 1;
-  color: var(--primary);
+/* Tactile Architectural Film-Grain Overlay (non-grid micro texture) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
   pointer-events: none;
-  z-index: 20;
+  z-index: 60;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
 }
 
-.crosshair-card::before {
-  top: -7px;
-  left: -5px;
+.dark body::before,
+.dark::before {
+  opacity: 0.04;
 }
 
-.crosshair-card::after {
-  bottom: -7px;
-  right: -5px;
+/* Typography & Precision Numerals */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
 }
 
-/* Custom Architectural Scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
-::-webkit-scrollbar-track {
-  background: var(--background);
+/* Studio Matte Surface Panels */
+.studio-panel {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--surface-elevated) 94%, transparent) 0%,
+    color-mix(in srgb, var(--card) 96%, transparent) 100%
+  );
+  border: 1px solid var(--border);
+  box-shadow:
+    0 1px 0 0 rgba(255, 255, 255, 0.05) inset,
+    0 24px 60px -30px rgba(0, 0, 0, 0.45);
 }
 
-::-webkit-scrollbar-thumb {
-  background: rgba(45, 106, 79, 0.35);
-  border-radius: 4px;
+:root:not(.dark) .studio-panel {
+  box-shadow:
+    0 1px 0 0 rgba(255, 255, 255, 0.9) inset,
+    0 20px 50px -30px rgba(14, 17, 15, 0.16);
+}
+
+/* Architectural Eyebrow Rule */
+.eyebrow-rule {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.eyebrow-rule::before {
+  content: "";
+  width: 2rem;
+  height: 1px;
+  background-color: var(--primary);
+  opacity: 0.85;
+}
+
+/* Subtle Specular Card Hover Edge */
+.specular-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.specular-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    520px circle at var(--spot-x, 50%) var(--spot-y, 0%),
+    color-mix(in srgb, var(--primary) 10%, transparent),
+    transparent 55%
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.specular-card:hover::after {
+  opacity: 1;
+}
+
+/* Scroll Progress Rail (CSS Scroll-Driven Animation) */
+.scroll-progress-rail {
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+    @keyframes rail-grow {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+    .scroll-progress-rail {
+      animation: rail-grow auto linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0% 100%;
+    }
+  }
+}
+
+/* Scroll Entry Reveal (Progressive Enhancement via view()) */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes chapter-rise {
+      from {
+        opacity: 0.01;
+        transform: translateY(28px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .chapter-reveal {
+      animation: chapter-rise auto linear both;
+      animation-timeline: view(block);
+      animation-range: entry 0% entry 32%;
+    }
+  }
+}
+
+/* Kinetic Telemetry Marquee (pauseable for WCAG 2.2.2) */
+@keyframes marquee-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.telemetry-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .telemetry-marquee-track {
+    animation: marquee-scroll 34s linear infinite;
+  }
+}
+
+.telemetry-marquee-track[data-paused="true"] {
+  animation-play-state: paused;
+}
+
+/* Native Modal <dialog> Styling & Scroll Containment */
+dialog.studio-dialog {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--foreground);
+  max-width: min(960px, calc(100vw - 2rem));
+  width: 100%;
+  max-height: min(90dvh, 900px);
+  margin: auto;
+  overflow: visible;
+}
+
+dialog.studio-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.studio-dialog::backdrop {
+  background: rgba(6, 8, 7, 0.78);
+  backdrop-filter: blur(10px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Legacy scrollbar fallback for older WebKit/Blink */
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 999px;
+  }
+}
+
+/* Custom Range Input Precision Slider */
+input[type="range"].precision-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--foreground) 14%, transparent);
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].precision-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--primary);
   border: 2px solid var(--background);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  transition: transform 0.15s ease;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(45, 106, 79, 0.65);
+input[type="range"].precision-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.18);
+}
+
+input[type="range"].precision-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--primary);
+  border: 2px solid var(--background);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
 }
 
 /* Lenis Smooth Scroll CSS */
 html.lenis, html.lenis body {
   height: auto;
 }
-
 .lenis.lenis-smooth {
   scroll-behavior: auto !important;
 }
-
 .lenis.lenis-smooth [data-lenis-prevent] {
   overscroll-behavior: contain;
 }
-
 .lenis.lenis-stopped {
   overflow: hidden;
 }
-
 .lenis.lenis-scrolling iframe {
   pointer-events: none;
 }
 
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-heading);
+/* Focus Ring Accessibility */
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
 }
 
-/* Industrial Supply Chain Motion Animations */
-@keyframes conveyor-move {
-  0% { transform: translateX(-100%); }
-  100% { transform: translateX(100vw); }
-}
-
-.conveyor-line {
-  background: repeating-linear-gradient(
-    90deg,
-    transparent,
-    transparent 12px,
-    rgba(45, 106, 79, 0.28) 12px,
-    rgba(45, 106, 79, 0.28) 15px
-  );
-  animation: conveyor-belt 2s linear infinite;
-}
-
-@keyframes conveyor-belt {
-  0% { background-position: 0 0; }
-  100% { background-position: 24px 0; }
-}
-
-.robot-arm {
-  animation: robot-arm-rotate 6s ease-in-out infinite;
-  transform-origin: left center;
-}
-
-@keyframes robot-arm-rotate {
-  0%, 100% { transform: rotate(0deg); }
-  25% { transform: rotate(-22deg); }
-  50% { transform: rotate(0deg); }
-  75% { transform: rotate(14deg); }
-}
-
-.robot-arm-2 {
-  animation: robot-arm-2-rotate 6s ease-in-out infinite;
-  transform-origin: left center;
-}
-
-@keyframes robot-arm-2-rotate {
-  0%, 100% { transform: rotate(0deg); }
-  25% { transform: rotate(28deg); }
-  50% { transform: rotate(0deg); }
-  75% { transform: rotate(-18deg); }
-}
-
-.gear-spin {
-  animation: gear-rotate 24s linear infinite;
-}
-
-.gear-spin-reverse {
-  animation: gear-rotate 18s linear infinite reverse;
-}
-
-@keyframes gear-rotate {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-@keyframes spark-blue {
-  0%, 100% {
-    opacity: 0;
-    transform: translate(0, 0) scale(0);
-  }
-  50% {
-    opacity: 1;
-    transform: translate(var(--spark-x), var(--spark-y)) scale(1);
-  }
+/* Pause-all motion helper */
+[data-motion="paused"] .telemetry-marquee-track,
+[data-motion="paused"] .scroll-progress-rail {
+  animation-play-state: paused !important;
 }

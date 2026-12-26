@@ -1,212 +1,162 @@
 "use client";
 
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState } from "react";
 import { motion } from "framer-motion";
-import {
-    Factory,
-    LineChart,
-    Terminal,
-    Truck,
-    Settings,
-    Activity,
-    Layers,
-    BarChart3,
-    Database,
-    Code,
-    Cpu,
-    Boxes,
-    Layout,
-    Binary,
-    Globe,
-    Workflow,
-    ShieldCheck,
-    Box,
-    ClipboardList,
-    Zap,
-    Clock,
-    Users,
-    Search,
-    Package,
-    Ship,
-    FileText,
-    UserPlus,
-} from "lucide-react";
-import { SkillsBackground } from "@/components/SkillsBackground";
 
 const skillCategories = [
     {
+        id: "scm",
+        code: "01",
         title: "Supply Chain & Industrial Eng",
-        icon: Factory,
         description: "Optimizing physical networks, inventory policies, and lean manufacturing workflows.",
         skills: [
-            { name: "Demand & Supply Planning", icon: Workflow },
-            { name: "Inventory Optimization", icon: Boxes },
-            { name: "ABC / XYZ / FSN Classification", icon: Layers },
-            { name: "Plan for Every Part (PFEP)", icon: Package },
-            { name: "Lean Mfg (5S & Kaizen)", icon: Activity },
-            { name: "Six Sigma White Belt", icon: ShieldCheck },
-            { name: "Root Cause Analysis (RCA)", icon: Search },
-            { name: "Production Planning", icon: Factory },
-            { name: "Value Engineering", icon: Zap },
-            { name: "Operations Management", icon: Settings },
+            "Demand & Supply Planning",
+            "Inventory Optimization",
+            "ABC / XYZ / FSN Classification",
+            "Plan for Every Part (PFEP)",
+            "Lean Mfg (5S & Kaizen)",
+            "Six Sigma White Belt",
+            "Root Cause Analysis (RCA)",
+            "Production Planning",
+            "Value Engineering",
+            "Operations Management",
         ],
-        iconColor: "text-[#2D6A4F] dark:text-[#74C69D]",
     },
     {
+        id: "analytics",
+        code: "02",
         title: "Decision Support & Analytics",
-        icon: LineChart,
         description: "Turning operational telemetry into forecasts, KPI dashboards, and what-if models.",
         skills: [
-            { name: "Advanced Excel (Pivot, XLOOKUP)", icon: FileText },
-            { name: "Power BI & DAX Measures", icon: BarChart3 },
-            { name: "Moving Avg & Exp Smoothing", icon: LineChart },
-            { name: "MAPE Forecast Tracking", icon: Activity },
-            { name: "What-If Scenario Modeling", icon: Settings },
-            { name: "Pareto & Statistical Analysis", icon: Binary },
-            { name: "Operations Research", icon: Database },
-            { name: "KPI Dashboarding", icon: Layout },
+            "Advanced Excel (Pivot, XLOOKUP)",
+            "Power BI & DAX Measures",
+            "Moving Avg & Exp Smoothing",
+            "MAPE Forecast Tracking",
+            "What-If Scenario Modeling",
+            "Pareto & Statistical Analysis",
+            "Operations Research",
+            "KPI Dashboarding",
         ],
-        iconColor: "text-[#C85A32] dark:text-[#E07A5F]",
     },
     {
+        id: "procurement",
+        code: "03",
         title: "Procurement & Logistics Ops",
-        icon: Truck,
         description: "Managing sourcing, vendor performance, BOM/GD&T inspection, and distribution.",
         skills: [
-            { name: "Sourcing & Procurement", icon: Clock },
-            { name: "Supplier Coordination", icon: UserPlus },
-            { name: "BOM & GD&T Review", icon: ClipboardList },
-            { name: "Vendor Performance Tracking", icon: Activity },
-            { name: "Stakeholder Communication", icon: Users },
-            { name: "Supplier Onboarding", icon: Ship },
-            { name: "Distribution Operations", icon: Truck },
-            { name: "Logistics Optimization", icon: Workflow },
+            "Sourcing & Procurement",
+            "Supplier Coordination",
+            "BOM & GD&T Review",
+            "Vendor Performance Tracking",
+            "Stakeholder Communication",
+            "Supplier Onboarding",
+            "Distribution Operations",
+            "Logistics Optimization",
         ],
-        iconColor: "text-[#2D6A4F] dark:text-[#74C69D]",
     },
     {
+        id: "stack",
+        code: "04",
         title: "ERP, CAD & AI Build Stack",
-        icon: Terminal,
         description: "Enterprise software, CAD modeling, project management, and AI-assisted development.",
         skills: [
-            { name: "SAP S/4HANA Supply Chain", icon: Globe },
-            { name: "SAP MM (Basic) & Optimizer ERP", icon: Database },
-            { name: "SolidWorks 3D CAD", icon: Box },
-            { name: "Arena Simulation", icon: Cpu },
-            { name: "SQL & Python / FastAPI", icon: Code },
-            { name: "CPM, Kanban & Scope Mgmt", icon: ClipboardList },
-            { name: "Claude, Gemini, GPT-5 & Kimi", icon: Terminal },
-            { name: "Antigravity, MCP & LangChain", icon: Layers },
+            "SAP S/4HANA Supply Chain",
+            "SAP MM (Basic) & Optimizer ERP",
+            "SolidWorks 3D CAD",
+            "Arena Simulation",
+            "SQL & Python / FastAPI",
+            "CPM, Kanban & Scope Mgmt",
+            "Claude, Gemini, GPT-5 & Kimi",
+            "Antigravity, MCP & LangChain",
         ],
-        iconColor: "text-[#C85A32] dark:text-[#E07A5F]",
     },
 ];
 
-function DecryptText({ text, isHovered }: { text: string; isHovered: boolean }) {
-    const [displayText, setDisplayText] = useState(text);
-    const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890@#$%&";
-
-    useEffect(() => {
-        if (!isHovered) {
-            setDisplayText(text);
-            return;
-        }
-
-        let iteration = 0;
-        const interval = setInterval(() => {
-            setDisplayText(
-                text
-                    .split("")
-                    .map((char, index) => {
-                        if (index < iteration || char === " ") return text[index];
-                        return chars[Math.floor(Math.random() * chars.length)];
-                    })
-                    .join("")
-            );
-
-            if (iteration >= text.length) clearInterval(interval);
-            iteration += 1;
-        }, 25);
-
-        return () => clearInterval(interval);
-    }, [isHovered, text]);
-
-    return <span>{displayText}</span>;
-}
-
-function SkillPill({ skill }: { skill: { name: string; icon: any } }) {
-    const [hovered, setHovered] = useState(false);
-    const Icon = skill.icon;
-    return (
-        <div
-            onMouseEnter={() => setHovered(true)}
-            onMouseLeave={() => setHovered(false)}
-            className="flex items-center gap-3 p-3.5 rounded-2xl bg-[#F6F4EE] dark:bg-[#111412] border border-black/10 dark:border-white/10 hover:border-[#2D6A4F] transition-colors cursor-default"
-        >
-            <div className="p-2 rounded-xl bg-white dark:bg-[#171B18] text-[#2D6A4F] dark:text-[#74C69D]">
-                <Icon size={16} />
-            </div>
-            <span className="font-mono font-bold text-xs text-foreground">
-                <DecryptText text={skill.name} isHovered={hovered} />
-            </span>
-        </div>
-    );
-}
-
 export function Skills() {
-    return (
-        <section id="skills" className="relative py-32 bg-transparent overflow-hidden scroll-mt-24">
-            <SkillsBackground />
+    const [activeCategory, setActiveCategory] = useState<string>("all");
 
-            <div className="max-w-[1440px] mx-auto px-6 md:px-16 relative z-10">
-                <div className="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-8">
-                    <motion.div
-                        initial={{ opacity: 0, x: -24 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                    >
-                        <label className="font-mono text-[11px] uppercase tracking-[0.25em] font-bold text-[#2D6A4F] dark:text-[#74C69D] mb-3 block">
-                            Industrial_Intelligence // Capabilities
-                        </label>
-                        <h2 className="font-headline text-5xl md:text-7xl font-black tracking-tight text-foreground uppercase leading-none">
-                            CORE <span className="text-[#2D6A4F] dark:text-[#74C69D]">MATRIX</span>
+    const visible =
+        activeCategory === "all"
+            ? skillCategories
+            : skillCategories.filter((c) => c.id === activeCategory);
+
+    return (
+        <section
+            id="skills"
+            className="relative py-24 sm:py-32 px-4 sm:px-8 lg:px-14 scroll-mt-20 chapter-reveal"
+        >
+            <div className="max-w-[1440px] mx-auto">
+                <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12">
+                    <div className="space-y-4">
+                        <span className="eyebrow-rule">Core Capabilities</span>
+                        <h2 className="font-headline text-4xl sm:text-6xl font-semibold tracking-[-0.03em] leading-[0.98] text-foreground">
+                            Technical Matrix.
                         </h2>
-                    </motion.div>
+                    </div>
+
+                    <div className="inline-flex flex-wrap gap-1.5 p-1.5 rounded-2xl studio-panel self-start lg:self-auto">
+                        {[
+                            { id: "all", label: "All Domains" },
+                            { id: "scm", label: "SCM & IE" },
+                            { id: "analytics", label: "Analytics" },
+                            { id: "procurement", label: "Procurement" },
+                            { id: "stack", label: "ERP & AI" },
+                        ].map((tab) => {
+                            const active = activeCategory === tab.id;
+                            return (
+                                <button
+                                    key={tab.id}
+                                    type="button"
+                                    onClick={() => setActiveCategory(tab.id)}
+                                    className={`relative px-3.5 py-2 rounded-xl font-mono text-[10px] uppercase tracking-[0.14em] font-semibold cursor-pointer transition-colors ${
+                                        active
+                                            ? "text-[var(--primary-foreground)]"
+                                            : "text-muted-foreground hover:text-foreground"
+                                    }`}
+                                >
+                                    {active && (
+                                        <motion.span
+                                            layoutId="skillFilterPill"
+                                            className="absolute inset-0 rounded-xl bg-[var(--primary)]"
+                                            transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                                        />
+                                    )}
+                                    <span className="relative z-10">{tab.label}</span>
+                                </button>
+                            );
+                        })}
+                    </div>
                 </div>
 
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                    {skillCategories.map((category, index) => (
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    {visible.map((cat) => (
                         <motion.div
-                            key={category.title}
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.45, delay: index * 0.06 }}
-                            className="p-8 sm:p-9 rounded-[36px] bg-white dark:bg-[#171B18] border border-black/12 dark:border-white/12 shadow-xl flex flex-col justify-between crosshair-card"
+                            key={cat.id}
+                            layout
+                            initial={{ opacity: 0, y: 16 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            className="studio-panel rounded-[28px] p-7 sm:p-8 flex flex-col justify-between gap-6"
                         >
-                            <div>
-                                <div className="flex items-center gap-4 mb-4">
-                                    <div className="p-4 rounded-2xl bg-[#F6F4EE] dark:bg-[#111412] border border-black/10 dark:border-white/10">
-                                        <category.icon className={category.iconColor} size={28} />
-                                    </div>
-                                    <div>
-                                        <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground font-bold">
-                                            Module_0{index + 1} // Active
-                                        </span>
-                                        <h3 className="font-headline text-2xl sm:text-3xl font-black text-foreground uppercase tracking-tight">
-                                            {category.title}
-                                        </h3>
-                                    </div>
-                                </div>
-
-                                <p className="font-body text-muted-foreground text-sm sm:text-base mb-6">
-                                    {category.description}
+                            <div className="space-y-2.5">
+                                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--primary)] font-semibold">
+                                    Domain {cat.code}
+                                </span>
+                                <h3 className="font-headline text-2xl sm:text-3xl font-semibold tracking-tight text-foreground">
+                                    {cat.title}
+                                </h3>
+                                <p className="font-body text-sm text-muted-foreground leading-relaxed">
+                                    {cat.description}
                                 </p>
                             </div>
 
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                {category.skills.map((skill, idx) => (
-                                    <SkillPill key={idx} skill={skill} />
+                            <div className="flex flex-wrap gap-2 pt-5 border-t border-[var(--border)]">
+                                {cat.skills.map((skill) => (
+                                    <span
+                                        key={skill}
+                                        className="px-3.5 py-2 rounded-xl bg-[var(--surface)] border border-[var(--border)] font-mono text-[11px] text-foreground hover:border-[var(--primary)] hover:text-[var(--primary)] transition-colors cursor-default"
+                                    >
+                                        {skill}
+                                    </span>
                                 ))}
                             </div>
                         </motion.div>

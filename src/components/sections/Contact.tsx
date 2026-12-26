@@ -12,9 +12,7 @@ import {
     CheckCircle2,
     XCircle,
     ArrowUpRight,
-    Terminal,
 } from "lucide-react";
-import { ContactBackground } from "@/components/ContactBackground";
 
 export function Contact() {
     const [formData, setFormData] = useState({ name: "", email: "", message: "" });
@@ -22,7 +20,9 @@ export function Contact() {
     const [status, setStatus] = useState<null | "success" | "error">(null);
     const [errorMessage, setErrorMessage] = useState("");
 
-    const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const handleChange = (
+        e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+    ) => {
         setFormData({ ...formData, [e.target.name]: e.target.value });
     };
 
@@ -45,12 +45,17 @@ export function Contact() {
             } else {
                 const data = await res.json().catch(() => null);
                 setErrorMessage(
-                    data?.error || "Transmission Failure: Verify RESEND_API_KEY in Vercel settings."
+                    data?.error ||
+                        "Transmission Failure: Verify RESEND_API_KEY in Vercel settings."
                 );
                 setStatus("error");
             }
-        } catch (err: any) {
-            setErrorMessage(err?.message || "Transmission Failure: Network error.");
+        } catch (err: unknown) {
+            setErrorMessage(
+                err instanceof Error
+                    ? err.message
+                    : "Transmission Failure: Network error."
+            );
             setStatus("error");
         } finally {
             setLoading(false);
@@ -58,181 +63,190 @@ export function Contact() {
     };
 
     return (
-        <section id="contact" className="relative py-32 px-6 md:px-16 bg-transparent overflow-hidden scroll-mt-24">
-            <ContactBackground />
-
-            <div className="max-w-[1280px] mx-auto relative z-10">
-                <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-8">
-                    <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                    >
-                        <label className="font-mono text-[11px] uppercase tracking-[0.25em] font-bold text-[#2D6A4F] dark:text-[#74C69D] mb-3 block">
-                            COMMS_ID_TX // Resend Email Uplink
-                        </label>
-                        <h2 className="font-headline text-5xl md:text-7xl font-black tracking-tight text-foreground uppercase">
-                            CONNECT <span className="text-[#2D6A4F] dark:text-[#74C69D]">NODE</span>
-                        </h2>
-                    </motion.div>
+        <section
+            id="contact"
+            className="relative py-24 sm:py-32 px-4 sm:px-8 lg:px-14 scroll-mt-20 chapter-reveal"
+        >
+            <div className="max-w-[1440px] mx-auto">
+                <div className="space-y-4 mb-14">
+                    <span className="eyebrow-rule">Direct Uplink · Resend Powered</span>
+                    <h2 className="font-headline text-4xl sm:text-6xl font-semibold tracking-[-0.03em] leading-[0.98] text-foreground">
+                        Let&apos;s Engineer Something Useful.
+                    </h2>
                 </div>
 
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-                    {/* Left Column: Contact Methods */}
-                    <div className="lg:col-span-5 space-y-6">
-                        <div className="bg-white dark:bg-[#171B18] p-8 rounded-[32px] border border-black/12 dark:border-white/12 shadow-xl space-y-5 crosshair-card">
-                            <div className="flex items-center gap-3 pb-3 border-b border-black/10 dark:border-white/10">
-                                <Terminal className="text-[#2D6A4F] dark:text-[#74C69D]" size={22} />
-                                <span className="font-mono text-xs uppercase tracking-[0.25em] font-bold text-foreground">
-                                    System_Endpoints
-                                </span>
-                            </div>
-
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
+                    {/* Direct Contact Endpoints */}
+                    <div className="lg:col-span-5 space-y-5">
+                        <div className="studio-panel rounded-[28px] p-6 sm:p-8 space-y-3.5">
                             <a
                                 href="mailto:siddharthengineer08@gmail.com"
-                                className="group flex items-center gap-4 p-4 rounded-2xl bg-[#F6F4EE] dark:bg-[#111412] border border-black/10 dark:border-white/10 hover:border-[#2D6A4F] transition-all"
+                                className="group flex items-center gap-4 p-4 rounded-2xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--primary)] transition-colors"
                             >
-                                <div className="p-3 rounded-xl bg-white dark:bg-[#171B18] border border-black/10 dark:border-white/10">
-                                    <Mail size={20} className="text-[#2D6A4F] dark:text-[#74C69D]" />
-                                </div>
-                                <div className="flex-1 overflow-hidden">
-                                    <h4 className="font-headline font-bold text-foreground text-sm">Primary Email</h4>
-                                    <p className="font-mono text-[11px] text-muted-foreground truncate">
+                                <Mail size={18} className="text-[var(--primary)] shrink-0" />
+                                <div className="flex-1 min-w-0">
+                                    <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+                                        Primary Email
+                                    </div>
+                                    <div className="font-mono text-xs text-foreground truncate mt-0.5">
                                         siddharthengineer08@gmail.com
-                                    </p>
+                                    </div>
                                 </div>
-                                <ArrowUpRight size={18} className="text-muted-foreground" />
+                                <ArrowUpRight
+                                    size={16}
+                                    className="text-muted-foreground group-hover:text-[var(--primary)] shrink-0"
+                                />
                             </a>
 
                             <a
                                 href="mailto:siddharthkaulagi08@gmail.com"
-                                className="group flex items-center gap-4 p-4 rounded-2xl bg-[#F6F4EE] dark:bg-[#111412] border border-black/10 dark:border-white/10 hover:border-[#C85A32] transition-all"
+                                className="group flex items-center gap-4 p-4 rounded-2xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)] transition-colors"
                             >
-                                <div className="p-3 rounded-xl bg-white dark:bg-[#171B18] border border-black/10 dark:border-white/10">
-                                    <Mail size={20} className="text-[#C85A32]" />
-                                </div>
-                                <div className="flex-1 overflow-hidden">
-                                    <h4 className="font-headline font-bold text-foreground text-sm">Secondary SCM Email</h4>
-                                    <p className="font-mono text-[11px] text-muted-foreground truncate">
+                                <Mail size={18} className="text-[var(--accent)] shrink-0" />
+                                <div className="flex-1 min-w-0">
+                                    <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+                                        Secondary SCM Email
+                                    </div>
+                                    <div className="font-mono text-xs text-foreground truncate mt-0.5">
                                         siddharthkaulagi08@gmail.com
-                                    </p>
+                                    </div>
                                 </div>
-                                <ArrowUpRight size={18} className="text-muted-foreground" />
+                                <ArrowUpRight
+                                    size={16}
+                                    className="text-muted-foreground group-hover:text-[var(--accent)] shrink-0"
+                                />
                             </a>
 
                             <a
                                 href="tel:+918050463960"
-                                className="flex items-center gap-4 p-4 rounded-2xl bg-[#F6F4EE] dark:bg-[#111412] border border-black/10 dark:border-white/10"
+                                className="flex items-center gap-4 p-4 rounded-2xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--primary)] transition-colors"
                             >
-                                <div className="p-3 rounded-xl bg-white dark:bg-[#171B18] border border-black/10 dark:border-white/10">
-                                    <Phone size={20} className="text-[#2D6A4F] dark:text-[#74C69D]" />
-                                </div>
-                                <div>
-                                    <h4 className="font-headline font-bold text-foreground text-sm">Direct Phone</h4>
-                                    <p className="font-mono text-[11px] text-muted-foreground">+91 8050463960</p>
+                                <Phone size={18} className="text-[var(--brass)] shrink-0" />
+                                <div className="flex-1">
+                                    <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+                                        Direct Phone
+                                    </div>
+                                    <div className="font-mono text-xs text-foreground tabular-nums mt-0.5">
+                                        +91 8050463960
+                                    </div>
                                 </div>
                             </a>
 
-                            <div className="flex items-center gap-4 p-4 rounded-2xl bg-[#F6F4EE] dark:bg-[#111412] border border-black/10 dark:border-white/10">
-                                <div className="p-3 rounded-xl bg-white dark:bg-[#171B18] border border-black/10 dark:border-white/10">
-                                    <MapPin size={20} className="text-[#C85A32]" />
-                                </div>
+                            <div className="flex items-center gap-4 p-4 rounded-2xl bg-[var(--surface)] border border-[var(--border)]">
+                                <MapPin size={18} className="text-[var(--accent)] shrink-0" />
                                 <div>
-                                    <h4 className="font-headline font-bold text-foreground text-sm">Base Location</h4>
-                                    <p className="font-mono text-[11px] text-muted-foreground">Bengaluru, KA, India</p>
+                                    <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+                                        Base Location
+                                    </div>
+                                    <div className="font-mono text-xs text-foreground mt-0.5">
+                                        Bengaluru, Karnataka, India
+                                    </div>
                                 </div>
                             </div>
                         </div>
 
-                        <div className="p-7 rounded-[28px] bg-[#1B4332] dark:bg-[#2D6A4F] text-[#F6F4EE] shadow-lg">
-                            <p className="font-headline text-lg font-bold italic leading-snug">
+                        <div className="studio-panel rounded-[24px] p-6 border-l-2 border-l-[var(--primary)]">
+                            <p className="font-headline text-lg font-medium leading-snug text-foreground">
                                 &ldquo;The best way to predict the future is to engineer it.&rdquo;
                             </p>
                         </div>
                     </div>
 
-                    {/* Right Column: Resend API Contact Form */}
-                    <div className="lg:col-span-7">
-                        <div className="bg-white dark:bg-[#171B18] p-8 md:p-12 rounded-[36px] border border-black/12 dark:border-white/12 shadow-xl relative crosshair-card">
-                            <form onSubmit={handleSubmit} className="space-y-6">
-                                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                    <div className="space-y-2.5">
-                                        <label className="font-mono text-[11px] uppercase tracking-[0.2em] font-bold text-muted-foreground flex items-center gap-2">
-                                            <User size={13} /> User_Name
-                                        </label>
-                                        <input
-                                            name="name"
-                                            value={formData.name}
-                                            onChange={handleChange}
-                                            required
-                                            className="w-full bg-[#F6F4EE] dark:bg-[#111412] border border-black/12 dark:border-white/12 rounded-2xl px-5 py-4 font-body font-medium text-foreground focus:border-[#2D6A4F] outline-none transition-all"
-                                            placeholder="Enter Name..."
-                                        />
-                                    </div>
-                                    <div className="space-y-2.5">
-                                        <label className="font-mono text-[11px] uppercase tracking-[0.2em] font-bold text-muted-foreground flex items-center gap-2">
-                                            <Mail size={13} /> Protocol_Address
-                                        </label>
-                                        <input
-                                            name="email"
-                                            type="email"
-                                            value={formData.email}
-                                            onChange={handleChange}
-                                            required
-                                            className="w-full bg-[#F6F4EE] dark:bg-[#111412] border border-black/12 dark:border-white/12 rounded-2xl px-5 py-4 font-body font-medium text-foreground focus:border-[#2D6A4F] outline-none transition-all"
-                                            placeholder="Enter Email..."
-                                        />
-                                    </div>
-                                </div>
-
-                                <div className="space-y-2.5">
-                                    <label className="font-mono text-[11px] uppercase tracking-[0.2em] font-bold text-muted-foreground flex items-center gap-2">
-                                        <MessageSquare size={13} /> Message_Payload
+                    {/* Resend Contact Form */}
+                    <div className="lg:col-span-7 studio-panel rounded-[28px] p-7 sm:p-10">
+                        <form onSubmit={handleSubmit} className="space-y-5">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div className="space-y-2">
+                                    <label
+                                        htmlFor="contact-name"
+                                        className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground flex items-center gap-2"
+                                    >
+                                        <User size={12} /> Name
                                     </label>
-                                    <textarea
-                                        name="message"
-                                        rows={6}
-                                        value={formData.message}
+                                    <input
+                                        id="contact-name"
+                                        name="name"
+                                        value={formData.name}
                                         onChange={handleChange}
                                         required
-                                        className="w-full bg-[#F6F4EE] dark:bg-[#111412] border border-black/12 dark:border-white/12 rounded-2xl px-5 py-4 font-body font-medium text-foreground focus:border-[#2D6A4F] outline-none transition-all resize-none"
-                                        placeholder="Transmit Project or Role Details..."
+                                        placeholder="Your name"
+                                        className="w-full rounded-xl bg-[var(--surface)] border border-[var(--border)] px-4 py-3.5 font-body text-sm text-foreground placeholder:text-muted-foreground/70 focus:border-[var(--primary)] outline-none transition-colors"
                                     />
                                 </div>
 
-                                <button
-                                    type="submit"
-                                    disabled={loading}
-                                    className="w-full py-5 rounded-2xl bg-[#111412] dark:bg-[#74C69D] text-[#F6F4EE] dark:text-[#081C15] font-headline font-black text-base uppercase tracking-[0.2em] hover:bg-[#2D6A4F] dark:hover:bg-[#95D5B2] transition-all flex items-center justify-center gap-3 disabled:opacity-50 cursor-pointer shadow-lg"
-                                >
-                                    {loading ? "Transmitting via Resend..." : "Send Transmission"}
-                                    <Send size={18} />
-                                </button>
+                                <div className="space-y-2">
+                                    <label
+                                        htmlFor="contact-email"
+                                        className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground flex items-center gap-2"
+                                    >
+                                        <Mail size={12} /> Email
+                                    </label>
+                                    <input
+                                        id="contact-email"
+                                        name="email"
+                                        type="email"
+                                        value={formData.email}
+                                        onChange={handleChange}
+                                        required
+                                        placeholder="you@company.com"
+                                        className="w-full rounded-xl bg-[var(--surface)] border border-[var(--border)] px-4 py-3.5 font-body text-sm text-foreground placeholder:text-muted-foreground/70 focus:border-[var(--primary)] outline-none transition-colors"
+                                    />
+                                </div>
+                            </div>
 
-                                <AnimatePresence>
-                                    {status === "success" && (
-                                        <motion.div
-                                            initial={{ opacity: 0, y: 8 }}
-                                            animate={{ opacity: 1, y: 0 }}
-                                            exit={{ opacity: 0 }}
-                                            className="p-4 rounded-2xl bg-[#D8F3DC] dark:bg-[#1B4332] border border-[#2D6A4F]/30 text-[#1B4332] dark:text-[#D8F3DC] font-mono text-xs uppercase tracking-widest font-bold text-center flex items-center justify-center gap-2"
-                                        >
-                                            <CheckCircle2 size={16} /> Data Transmitted Successfully via Resend
-                                        </motion.div>
-                                    )}
-                                    {status === "error" && (
-                                        <motion.div
-                                            initial={{ opacity: 0, y: 8 }}
-                                            animate={{ opacity: 1, y: 0 }}
-                                            exit={{ opacity: 0 }}
-                                            className="p-4 rounded-2xl bg-[#C85A32]/15 border border-[#C85A32]/30 text-[#C85A32] font-mono text-xs uppercase tracking-widest font-bold text-center flex items-center justify-center gap-2"
-                                        >
-                                            <XCircle size={16} /> {errorMessage || "Transmission Failure: Verify RESEND_API_KEY in Vercel settings"}
-                                        </motion.div>
-                                    )}
-                                </AnimatePresence>
-                            </form>
-                        </div>
+                            <div className="space-y-2">
+                                <label
+                                    htmlFor="contact-message"
+                                    className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground flex items-center gap-2"
+                                >
+                                    <MessageSquare size={12} /> Message
+                                </label>
+                                <textarea
+                                    id="contact-message"
+                                    name="message"
+                                    rows={6}
+                                    value={formData.message}
+                                    onChange={handleChange}
+                                    required
+                                    placeholder="Share role, project, or collaboration details..."
+                                    className="w-full rounded-xl bg-[var(--surface)] border border-[var(--border)] px-4 py-3.5 font-body text-sm text-foreground placeholder:text-muted-foreground/70 focus:border-[var(--primary)] outline-none transition-colors resize-none"
+                                />
+                            </div>
+
+                            <button
+                                type="submit"
+                                disabled={loading}
+                                className="w-full py-4 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-mono text-xs font-semibold uppercase tracking-[0.18em] hover:opacity-92 transition-opacity flex items-center justify-center gap-2.5 disabled:opacity-50 cursor-pointer"
+                            >
+                                {loading ? "Transmitting via Resend..." : "Send Message"}
+                                <Send size={15} />
+                            </button>
+
+                            <AnimatePresence>
+                                {status === "success" && (
+                                    <motion.div
+                                        initial={{ opacity: 0, y: 6 }}
+                                        animate={{ opacity: 1, y: 0 }}
+                                        exit={{ opacity: 0 }}
+                                        className="p-4 rounded-xl bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--primary)]/30 font-mono text-[11px] uppercase tracking-[0.14em] font-semibold flex items-center justify-center gap-2"
+                                    >
+                                        <CheckCircle2 size={15} />
+                                        Message sent successfully via Resend
+                                    </motion.div>
+                                )}
+                                {status === "error" && (
+                                    <motion.div
+                                        initial={{ opacity: 0, y: 6 }}
+                                        animate={{ opacity: 1, y: 0 }}
+                                        exit={{ opacity: 0 }}
+                                        className="p-4 rounded-xl bg-[var(--accent)]/15 text-[var(--accent)] border border-[var(--accent)]/30 font-mono text-[11px] tracking-[0.04em] font-semibold flex items-center justify-center gap-2 text-center"
+                                    >
+                                        <XCircle size={15} className="shrink-0" />
+                                        <span>{errorMessage}</span>
+                                    </motion.div>
+                                )}
+                            </AnimatePresence>
+                        </form>
                     </div>
                 </div>
             </div>

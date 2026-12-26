@@ -6,7 +6,7 @@ import { Eye } from "lucide-react";
 const VISITOR_SESSION_KEY = "portfolio-visitor-counted";
 
 export function VisitorCounter() {
-    const [count, setCount] = useState<number | null>(1428);
+    const [count, setCount] = useState<number>(1428);
 
     useEffect(() => {
         if (sessionStorage.getItem(VISITOR_SESSION_KEY)) return;
@@ -29,12 +29,10 @@ export function VisitorCounter() {
             });
     }, []);
 
-    if (count === null) return null;
-
     return (
-        <div className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/85 px-3.5 py-1.5 font-mono text-[10px] font-bold uppercase tracking-widest text-[#111412] dark:border-white/10 dark:bg-[#1A1F1C] dark:text-[#F6F4EE]/80 shadow-xs">
-            <Eye size={13} className="text-[#2D6A4F] dark:text-[#74C69D]" />
-            <span>{count.toLocaleString()} profile visits</span>
-        </div>
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground tabular-nums">
+            <Eye size={12} className="text-[var(--primary)]" />
+            <span>{count.toLocaleString()} visits</span>
+        </span>
     );
 }
