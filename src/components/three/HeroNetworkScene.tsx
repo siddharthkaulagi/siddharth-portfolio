@@ -37,7 +37,7 @@ function SupplyTwinSculpture({ isDark, paused }: HeroSceneProps) {
             nodeList.push({
                 pos,
                 phase: i / NODE_COUNT,
-                color: i % 2 === 0 ? "#6BD4A2" : "#E27A54",
+                color: i % 2 === 0 ? "#38BDF8" : "#F8FAFC",
             });
 
             const mid = pos.clone().multiplyScalar(0.5);
@@ -119,11 +119,11 @@ function SupplyTwinSculpture({ isDark, paused }: HeroSceneProps) {
         }
     });
 
-    const titaniumColor = isDark ? "#3B433E" : "#434B46";
-    const aluminumColor = isDark ? "#D7DDD9" : "#BCC4BF";
-    const sageColor = isDark ? "#6BD4A2" : "#1F5B42";
-    const copperColor = isDark ? "#E27A54" : "#B84C27";
-    const brassColor = isDark ? "#E5C178" : "#A67C33";
+    const titaniumColor = isDark ? "#232A36" : "#1C2129";
+    const aluminumColor = isDark ? "#E2E8F0" : "#CBD5E1";
+    const sageColor = isDark ? "#38BDF8" : "#0071E3";
+    const copperColor = isDark ? "#F8FAFC" : "#0F172A";
+    const brassColor = isDark ? "#7DD3FC" : "#0EA5E9";
 
     return (
         <Float speed={paused ? 0 : 1.0} rotationIntensity={paused ? 0 : 0.06} floatIntensity={paused ? 0 : 0.2}>
@@ -134,62 +134,62 @@ function SupplyTwinSculpture({ isDark, paused }: HeroSceneProps) {
                     <meshStandardMaterial
                         color={titaniumColor}
                         metalness={0.72}
-                        roughness={0.3}
+                        roughness={0.28}
                     />
                 </mesh>
 
-                {/* Inner Precision Core */}
+                {/* Inner Sky-Blue Core */}
                 <mesh ref={coreRef}>
                     <octahedronGeometry args={[0.56, 0]} />
                     <meshStandardMaterial
                         color={sageColor}
                         emissive={sageColor}
-                        emissiveIntensity={isDark ? 1.5 : 0.85}
-                        metalness={0.32}
-                        roughness={0.22}
+                        emissiveIntensity={isDark ? 1.65 : 0.95}
+                        metalness={0.3}
+                        roughness={0.18}
                     />
                 </mesh>
 
                 {/* Equatorial Machined Collar */}
                 <mesh rotation={[Math.PI / 2, 0, 0]}>
                     <torusGeometry args={[1.08, 0.045, 20, 64]} />
-                    <meshStandardMaterial color={brassColor} metalness={0.82} roughness={0.26} />
+                    <meshStandardMaterial color={brassColor} metalness={0.82} roughness={0.22} />
                 </mesh>
 
                 {/* Counter-rotating Gyroscope Rings */}
                 <mesh ref={outerRingRef} rotation={[Math.PI / 2, 0, 0]}>
                     <torusGeometry args={[1.72, 0.024, 16, 96]} />
-                    <meshStandardMaterial color={aluminumColor} metalness={0.78} roughness={0.28} />
+                    <meshStandardMaterial color={aluminumColor} metalness={0.82} roughness={0.22} />
                 </mesh>
 
                 <mesh ref={innerRingRef}>
                     <torusGeometry args={[1.42, 0.02, 16, 80]} />
-                    <meshStandardMaterial color={copperColor} metalness={0.76} roughness={0.28} />
+                    <meshStandardMaterial color={sageColor} metalness={0.76} roughness={0.24} />
                 </mesh>
 
-                {/* Outer Orbital Fiber Ring */}
+                {/* Outer Orbital Glass Ring */}
                 <mesh geometry={fiberRingGeo}>
                     <meshPhysicalMaterial
                         color={sageColor}
                         emissive={sageColor}
-                        emissiveIntensity={isDark ? 0.55 : 0.25}
-                        metalness={0.2}
-                        roughness={0.2}
+                        emissiveIntensity={isDark ? 0.6 : 0.3}
+                        metalness={0.15}
+                        roughness={0.18}
                         transparent
                         opacity={0.75}
                     />
                 </mesh>
 
-                {/* 8 Orbiting Vendor Nodes & Curved Fiber Routing Arcs */}
+                {/* 8 Orbiting Vendor Nodes & Curved Optical Arcs */}
                 {nodes.map((node, i) => (
                     <group key={i}>
                         <mesh geometry={tubeGeos[i]}>
                             <meshStandardMaterial
-                                color={i % 2 === 0 ? copperColor : sageColor}
+                                color={i % 2 === 0 ? sageColor : copperColor}
                                 metalness={0.72}
-                                roughness={0.26}
-                                emissive={i % 2 === 0 ? copperColor : sageColor}
-                                emissiveIntensity={isDark ? 0.35 : 0.14}
+                                roughness={0.24}
+                                emissive={i % 2 === 0 ? sageColor : "#94A3B8"}
+                                emissiveIntensity={isDark ? 0.42 : 0.14}
                             />
                         </mesh>
 
@@ -207,10 +207,10 @@ function SupplyTwinSculpture({ isDark, paused }: HeroSceneProps) {
                         >
                             <sphereGeometry args={[0.072, 14, 14]} />
                             <meshStandardMaterial
-                                color={i % 2 === 0 ? "#F7E1AD" : "#B8F5D8"}
-                                emissive={i % 2 === 0 ? copperColor : sageColor}
-                                emissiveIntensity={2.0}
-                                roughness={0.12}
+                                color="#FFFFFF"
+                                emissive={i % 2 === 0 ? "#38BDF8" : "#7DD3FC"}
+                                emissiveIntensity={2.1}
+                                roughness={0.1}
                             />
                         </mesh>
 
@@ -219,26 +219,26 @@ function SupplyTwinSculpture({ isDark, paused }: HeroSceneProps) {
                                 <cylinderGeometry args={[0.26, 0.3, 0.34, 24]} />
                                 <meshStandardMaterial
                                     color={aluminumColor}
-                                    metalness={0.72}
-                                    roughness={0.28}
+                                    metalness={0.74}
+                                    roughness={0.24}
                                 />
                             </mesh>
                             <mesh position={[0, 0.19, 0]}>
                                 <cylinderGeometry args={[0.17, 0.17, 0.08, 24]} />
                                 <meshStandardMaterial
                                     color={titaniumColor}
-                                    metalness={0.68}
-                                    roughness={0.34}
+                                    metalness={0.7}
+                                    roughness={0.3}
                                 />
                             </mesh>
                             <mesh rotation={[Math.PI / 2, 0, 0]}>
                                 <torusGeometry args={[0.29, 0.02, 12, 32]} />
                                 <meshStandardMaterial
-                                    color={i % 2 === 0 ? sageColor : copperColor}
-                                    emissive={i % 2 === 0 ? sageColor : copperColor}
-                                    emissiveIntensity={isDark ? 0.85 : 0.4}
+                                    color={i % 2 === 0 ? sageColor : "#E2E8F0"}
+                                    emissive={sageColor}
+                                    emissiveIntensity={i % 2 === 0 ? (isDark ? 0.9 : 0.45) : 0.2}
                                     metalness={0.55}
-                                    roughness={0.24}
+                                    roughness={0.2}
                                 />
                             </mesh>
                         </group>
@@ -314,28 +314,28 @@ export function HeroNetworkScene({ isDark, paused }: HeroSceneProps) {
                     />
                     <directionalLight
                         position={[-7, 4, -5]}
-                        intensity={isDark ? 1.5 : 1.1}
-                        color={isDark ? "#6BD4A2" : "#7CB89B"}
+                        intensity={isDark ? 1.7 : 1.2}
+                        color={isDark ? "#38BDF8" : "#7DD3FC"}
                     />
                     <pointLight
                         position={[0, -2, 4]}
                         intensity={isDark ? 1.2 : 0.6}
-                        color="#E27A54"
+                        color="#7DD3FC"
                     />
 
-                    {/* Full 360-degree studio softbox dome for authentic metallic PBR reflections */}
+                    {/* Full 360-degree crisp Apple studio softbox dome */}
                     <Environment resolution={256} frames={1}>
                         <Lightformer
                             form="ring"
-                            intensity={2.6}
-                            color="#FFF8EC"
+                            intensity={2.8}
+                            color="#FFFFFF"
                             position={[0, 8, 0]}
                             rotation={[Math.PI / 2, 0, 0]}
                             scale={20}
                         />
                         <Lightformer
                             form="rect"
-                            intensity={2.4}
+                            intensity={2.5}
                             color="#FFFFFF"
                             position={[0, 2, 10]}
                             rotation={[0, Math.PI, 0]}
@@ -343,24 +343,24 @@ export function HeroNetworkScene({ isDark, paused }: HeroSceneProps) {
                         />
                         <Lightformer
                             form="rect"
-                            intensity={2.2}
-                            color="#A5E5C6"
+                            intensity={2.4}
+                            color="#7DD3FC"
                             position={[-10, 3, 0]}
                             rotation={[0, Math.PI / 2, 0]}
                             scale={[16, 10, 1]}
                         />
                         <Lightformer
                             form="rect"
-                            intensity={2.0}
-                            color="#F4B293"
+                            intensity={2.1}
+                            color="#BAE6FD"
                             position={[10, 2, -2]}
                             rotation={[0, -Math.PI / 2, 0]}
                             scale={[16, 10, 1]}
                         />
                         <Lightformer
                             form="rect"
-                            intensity={1.5}
-                            color="#E4E0D5"
+                            intensity={1.6}
+                            color="#E2E8F0"
                             position={[0, -6, 0]}
                             rotation={[-Math.PI / 2, 0, 0]}
                             scale={[24, 24, 1]}
