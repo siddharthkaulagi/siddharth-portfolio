@@ -19,7 +19,7 @@ export function TelemetryMarquee({ paused }: { paused: boolean }) {
     return (
         <div
             aria-label="Key engineering metrics"
-            className="relative overflow-hidden border-y border-[var(--border)] bg-[var(--card)] backdrop-blur-xl py-5"
+            className="relative overflow-hidden border-y border-[var(--border)] bg-[var(--surface)] py-5"
         >
             <div
                 className="telemetry-marquee-track flex items-center gap-10 sm:gap-14"
@@ -35,7 +35,7 @@ export function TelemetryMarquee({ paused }: { paused: boolean }) {
                         </span>
                         <span
                             aria-hidden="true"
-                            className="ml-7 sm:ml-10 w-1.5 h-1.5 rounded-full bg-[var(--primary)] shadow-[0_0_8px_var(--primary)]"
+                            className="ml-7 sm:ml-10 w-1 h-1 rounded-full bg-[var(--accent)] opacity-70"
                         />
                     </div>
                 ))}

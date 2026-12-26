@@ -17,7 +17,7 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
 
-  --color-brass: var(--highlight);
+  --color-brass: var(--brass);
 
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
@@ -38,115 +38,81 @@
   --font-mono: var(--font-mono);
 }
 
-/* =========================================================
-   APPLE LIQUID GLASS — PEARL WHITE / JET BLACK / SKY BLUE
-   ========================================================= */
+/* Warm Tungsten Cream Light Mode */
 :root {
   color-scheme: light;
 
-  --background: #F4F7FC;
-  --foreground: #090B0E;
-  --surface: rgba(255, 255, 255, 0.52);
-  --surface-elevated: rgba(255, 255, 255, 0.72);
+  --background: #F2EFE8;
+  --foreground: #0E110F;
+  --surface: #EAE6DC;
+  --surface-elevated: #FFFFFF;
 
-  --primary: #0071E3;
-  --primary-soft: #38BDF8;
-  --primary-foreground: #FFFFFF;
+  --primary: #1F5B42;
+  --primary-foreground: #F8F7F3;
 
-  --secondary: rgba(0, 113, 227, 0.11);
-  --secondary-foreground: #0055B3;
+  --secondary: #DCEEE3;
+  --secondary-foreground: #143B2A;
 
-  --accent: #0EA5E9;
-  --accent-foreground: #FFFFFF;
+  --accent: #B84C27;
+  --accent-foreground: #FDFBF8;
 
-  --highlight: #0284C7;
+  --brass: #9C7632;
 
-  --muted: rgba(9, 11, 14, 0.055);
-  --muted-foreground: #4B5563;
+  --muted: #E5E0D5;
+  --muted-foreground: #4C534E;
 
-  --card: rgba(255, 255, 255, 0.58);
-  --card-foreground: #090B0E;
+  --card: #FAF8F4;
+  --card-foreground: #0E110F;
 
-  --border: rgba(9, 11, 14, 0.09);
-  --border-strong: rgba(0, 113, 227, 0.28);
-  --input: rgba(9, 11, 14, 0.12);
-  --ring: #0071E3;
+  --border: rgba(14, 17, 15, 0.11);
+  --border-strong: rgba(14, 17, 15, 0.22);
+  --input: rgba(14, 17, 15, 0.14);
+  --ring: #1F5B42;
 
-  --glass-bg: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.74) 0%,
-    rgba(244, 248, 255, 0.46) 100%
-  );
-  --glass-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.95),
-    inset 0 -1px 0 0 rgba(255, 255, 255, 0.4),
-    0 20px 55px -24px rgba(15, 23, 42, 0.14),
-    0 4px 16px -6px rgba(0, 113, 227, 0.08);
-
-  --grid-minor: rgba(9, 11, 14, 0.05);
-  --grid-major: rgba(0, 113, 227, 0.1);
-  --studio-spotlight: radial-gradient(ellipse 75% 50% at 50% 0%, rgba(56, 189, 248, 0.14), transparent 70%);
-  --studio-warm: radial-gradient(circle at 86% 24%, rgba(0, 113, 227, 0.09), transparent 52%);
-
-  --scrollbar-track: #EAEFF7;
-  --scrollbar-thumb: #8A98AD;
+  --studio-spotlight: radial-gradient(ellipse 80% 55% at 50% -8%, rgba(31, 91, 66, 0.08), transparent 65%);
+  --studio-warm: radial-gradient(circle at 82% 18%, rgba(184, 76, 39, 0.06), transparent 48%);
+  --scrollbar-track: #E8E4DA;
+  --scrollbar-thumb: #7B857E;
 
   accent-color: var(--primary);
   scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
 }
 
-/* =========================================================
-   APPLE LIQUID GLASS — OBSIDIAN BLACK / PURE WHITE / SKY BLUE
-   ========================================================= */
+/* Brushed Obsidian Titanium Dark Mode (Default Studio Theme) */
 .dark {
   color-scheme: dark;
 
-  --background: #05070B;
-  --foreground: #F8FAFC;
-  --surface: rgba(255, 255, 255, 0.05);
-  --surface-elevated: rgba(20, 26, 38, 0.56);
+  --background: #0B0D0C;
+  --foreground: #F2EFE8;
+  --surface: #111413;
+  --surface-elevated: #171B19;
 
-  --primary: #38BDF8;
-  --primary-soft: #7DD3FC;
-  --primary-foreground: #030A14;
+  --primary: #6BD4A2;
+  --primary-foreground: #081811;
 
-  --secondary: rgba(56, 189, 248, 0.14);
-  --secondary-foreground: #BAE6FD;
+  --secondary: #163024;
+  --secondary-foreground: #D3F0E0;
 
-  --accent: #0A84FF;
-  --accent-foreground: #FFFFFF;
+  --accent: #E27A54;
+  --accent-foreground: #120B08;
 
-  --highlight: #7DD3FC;
+  --brass: #DFBB74;
 
-  --muted: rgba(255, 255, 255, 0.06);
-  --muted-foreground: #A1AAB8;
+  --muted: #161A18;
+  --muted-foreground: #9FA8A2;
 
-  --card: rgba(12, 16, 24, 0.48);
-  --card-foreground: #F8FAFC;
+  --card: #121614;
+  --card-foreground: #F2EFE8;
 
-  --border: rgba(255, 255, 255, 0.12);
-  --border-strong: rgba(56, 189, 248, 0.34);
-  --input: rgba(255, 255, 255, 0.14);
-  --ring: #38BDF8;
+  --border: rgba(242, 239, 232, 0.09);
+  --border-strong: rgba(242, 239, 232, 0.19);
+  --input: rgba(242, 239, 232, 0.13);
+  --ring: #6BD4A2;
 
-  --glass-bg: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.085) 0%,
-    rgba(10, 14, 22, 0.52) 100%
-  );
-  --glass-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.22),
-    inset 0 -1px 0 0 rgba(56, 189, 248, 0.08),
-    0 24px 64px -26px rgba(0, 0, 0, 0.72),
-    0 4px 20px -8px rgba(56, 189, 248, 0.14);
-
-  --grid-minor: rgba(255, 255, 255, 0.045);
-  --grid-major: rgba(56, 189, 248, 0.11);
-  --studio-spotlight: radial-gradient(ellipse 80% 54% at 50% -6%, rgba(56, 189, 248, 0.15), transparent 68%);
-  --studio-warm: radial-gradient(circle at 86% 22%, rgba(10, 132, 255, 0.11), transparent 50%);
-
-  --scrollbar-track: #080B12;
-  --scrollbar-thumb: #4B5B73;
+  --studio-spotlight: radial-gradient(ellipse 85% 58% at 50% -10%, rgba(107, 212, 162, 0.11), transparent 65%);
+  --studio-warm: radial-gradient(circle at 84% 16%, rgba(226, 122, 84, 0.08), transparent 45%);
+  --scrollbar-track: #0E1110;
+  --scrollbar-thumb: #59635D;
 
   accent-color: var(--primary);
   scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
@@ -157,28 +123,31 @@ html {
   scroll-padding-top: 96px;
 }
 
-/* Crisp Dual-Layer Architectural Blueprint Grid + Soft Sky-Blue Lighting */
 body {
   background-color: var(--background);
-  background-image:
-    var(--studio-spotlight),
-    var(--studio-warm),
-    linear-gradient(to right, var(--grid-major) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-major) 1px, transparent 1px),
-    linear-gradient(to right, var(--grid-minor) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-minor) 1px, transparent 1px);
-  background-size:
-    100% 100%,
-    100% 100%,
-    192px 192px,
-    192px 192px,
-    48px 48px,
-    48px 48px;
+  background-image: var(--studio-spotlight), var(--studio-warm);
   background-attachment: fixed;
   color: var(--foreground);
   font-family: var(--font-sans);
   overflow-x: hidden;
   transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+/* Tactile Architectural Film-Grain Overlay (non-grid micro texture) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+.dark body::before,
+.dark::before {
+  opacity: 0.04;
 }
 
 /* Typography & Precision Numerals */
@@ -190,16 +159,26 @@ h1, h2, h3, h4, h5, h6 {
   font-variant-numeric: tabular-nums;
 }
 
-/* Apple Liquid Glass Panel (frosted translucency letting SCM flow shine through) */
+/* Studio Matte Surface Panels */
 .studio-panel {
-  background: var(--glass-bg);
-  backdrop-filter: blur(22px) saturate(180%);
-  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--surface-elevated) 94%, transparent) 0%,
+    color-mix(in srgb, var(--card) 96%, transparent) 100%
+  );
   border: 1px solid var(--border);
-  box-shadow: var(--glass-shadow);
+  box-shadow:
+    0 1px 0 0 rgba(255, 255, 255, 0.05) inset,
+    0 24px 60px -30px rgba(0, 0, 0, 0.45);
 }
 
-/* Refined Apple Eyebrow Rule */
+:root:not(.dark) .studio-panel {
+  box-shadow:
+    0 1px 0 0 rgba(255, 255, 255, 0.9) inset,
+    0 20px 50px -30px rgba(14, 17, 15, 0.16);
+}
+
+/* Architectural Eyebrow Rule */
 .eyebrow-rule {
   display: inline-flex;
   align-items: center;
@@ -207,7 +186,7 @@ h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-mono);
   font-size: 0.6875rem;
   line-height: 1;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
   font-weight: 600;
   color: var(--primary);
@@ -215,14 +194,13 @@ h1, h2, h3, h4, h5, h6 {
 
 .eyebrow-rule::before {
   content: "";
-  width: 1.75rem;
-  height: 1.5px;
-  border-radius: 999px;
+  width: 2rem;
+  height: 1px;
   background-color: var(--primary);
-  box-shadow: 0 0 10px color-mix(in srgb, var(--primary) 65%, transparent);
+  opacity: 0.85;
 }
 
-/* Cursor-reactive Glass Specular Highlight */
+/* Subtle Specular Card Hover Edge */
 .specular-card {
   position: relative;
   overflow: hidden;
@@ -235,7 +213,7 @@ h1, h2, h3, h4, h5, h6 {
   pointer-events: none;
   background: radial-gradient(
     520px circle at var(--spot-x, 50%) var(--spot-y, 0%),
-    color-mix(in srgb, var(--primary) 13%, transparent),
+    color-mix(in srgb, var(--primary) 10%, transparent),
     transparent 55%
   );
   opacity: 0;
@@ -246,11 +224,10 @@ h1, h2, h3, h4, h5, h6 {
   opacity: 1;
 }
 
-/* Scroll Progress Hairline Rail */
+/* Scroll Progress Rail (CSS Scroll-Driven Animation) */
 .scroll-progress-rail {
   transform-origin: 0 50%;
   transform: scaleX(0);
-  box-shadow: 0 0 12px color-mix(in srgb, var(--primary) 75%, transparent);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -267,13 +244,13 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
-/* Scroll Entry Reveal */
+/* Scroll Entry Reveal (Progressive Enhancement via view()) */
 @media (prefers-reduced-motion: no-preference) {
   @supports ((animation-timeline: view()) and (animation-range: entry)) {
     @keyframes chapter-rise {
       from {
         opacity: 0.01;
-        transform: translateY(24px);
+        transform: translateY(28px);
       }
       to {
         opacity: 1;
@@ -283,12 +260,12 @@ h1, h2, h3, h4, h5, h6 {
     .chapter-reveal {
       animation: chapter-rise auto linear both;
       animation-timeline: view(block);
-      animation-range: entry 0% entry 28%;
+      animation-range: entry 0% entry 32%;
     }
   }
 }
 
-/* Kinetic Telemetry Marquee (pauseable) */
+/* Kinetic Telemetry Marquee (pauseable for WCAG 2.2.2) */
 @keyframes marquee-scroll {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
@@ -328,13 +305,13 @@ dialog.studio-dialog:modal {
 }
 
 dialog.studio-dialog::backdrop {
-  background: rgba(3, 6, 12, 0.72);
-  backdrop-filter: blur(14px);
+  background: rgba(6, 8, 7, 0.78);
+  backdrop-filter: blur(10px);
   overflow: hidden;
   overscroll-behavior: contain;
 }
 
-/* Legacy scrollbar fallback */
+/* Legacy scrollbar fallback for older WebKit/Blink */
 @supports not (scrollbar-color: auto) {
   ::-webkit-scrollbar {
     width: 8px;
@@ -349,14 +326,14 @@ dialog.studio-dialog::backdrop {
   }
 }
 
-/* Precision Sky-Blue Range Sliders */
+/* Custom Range Input Precision Slider */
 input[type="range"].precision-slider {
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
   height: 4px;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--foreground) 16%, transparent);
+  background: color-mix(in srgb, var(--foreground) 14%, transparent);
   outline: none;
   cursor: pointer;
 }
@@ -368,8 +345,8 @@ input[type="range"].precision-slider::-webkit-slider-thumb {
   height: 16px;
   border-radius: 999px;
   background: var(--primary);
-  border: 2px solid #FFFFFF;
-  box-shadow: 0 2px 10px color-mix(in srgb, var(--primary) 55%, transparent);
+  border: 2px solid var(--background);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
   transition: transform 0.15s ease;
 }
 
@@ -382,8 +359,8 @@ input[type="range"].precision-slider::-moz-range-thumb {
   height: 16px;
   border-radius: 999px;
   background: var(--primary);
-  border: 2px solid #FFFFFF;
-  box-shadow: 0 2px 10px color-mix(in srgb, var(--primary) 55%, transparent);
+  border: 2px solid var(--background);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
 }
 
 /* Lenis Smooth Scroll CSS */
@@ -403,11 +380,13 @@ html.lenis, html.lenis body {
   pointer-events: none;
 }
 
+/* Focus Ring Accessibility */
 :focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: 2px;
 }
 
+/* Pause-all motion helper */
 [data-motion="paused"] .telemetry-marquee-track,
 [data-motion="paused"] .scroll-progress-rail {
   animation-play-state: paused !important;

@@ -13,7 +13,7 @@ export function ThemeToggle() {
     }, []);
 
     if (!mounted) {
-        return <div className="w-[34px] h-[34px] rounded-full border border-[var(--border)] bg-[var(--surface)]" />;
+        return <div className="w-[34px] h-[34px] rounded-lg border border-[var(--border)] bg-[var(--surface)]" />;
     }
 
     const isDark = resolvedTheme !== "light";
@@ -22,14 +22,14 @@ export function ThemeToggle() {
         <button
             type="button"
             onClick={() => setTheme(isDark ? "light" : "dark")}
-            className="p-2 rounded-full border border-[var(--border)] bg-[var(--surface)] text-foreground hover:border-[var(--primary)] transition-colors cursor-pointer"
+            className="p-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] text-foreground hover:border-[var(--primary)] transition-colors cursor-pointer"
             aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
-            title={isDark ? "Switch to Pearl White Glass" : "Switch to Obsidian Black Glass"}
+            title={isDark ? "Switch to Warm Tungsten Light" : "Switch to Obsidian Titanium Dark"}
         >
             {isDark ? (
-                <Sun size={14} className="text-[var(--primary)]" />
+                <Sun size={15} className="text-[var(--brass)]" />
             ) : (
-                <Moon size={14} className="text-[var(--primary)]" />
+                <Moon size={15} className="text-[var(--primary)]" />
             )}
         </button>
     );

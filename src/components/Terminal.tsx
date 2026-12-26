@@ -15,87 +15,87 @@ export const ONE_PIECE_QUOTES = [
     {
         text: "If you don’t take risks, you can’t create a future!",
         author: "Monkey D. Luffy",
-        color: "text-[#7DD3FC]",
+        color: "text-[#C85A32]",
     },
     {
         text: "As long as I’m still alive, I have infinite chances.",
         author: "Monkey D. Luffy",
-        color: "text-[#7DD3FC]",
+        color: "text-[#C85A32]",
     },
     {
         text: "People can say whatever they want about me, but I’ve never done a single thing in my life that I regret.",
         author: "Roronoa Zoro",
-        color: "text-[#38BDF8]",
+        color: "text-[#74C69D]",
     },
     {
         text: "No matter how hard or impossible it is, never lose sight of your goal!",
         author: "Monkey D. Luffy",
-        color: "text-[#7DD3FC]",
+        color: "text-[#C85A32]",
     },
     {
         text: "I am truly glad to be alive!",
         author: "Brook",
-        color: "text-sky-300",
+        color: "text-amber-300",
     },
     {
         text: "Everyone has things that they can do and things that they can’t.",
         author: "Sanji",
-        color: "text-sky-300",
+        color: "text-amber-300",
     },
     {
         text: "What you do is your choice, but there’s no right or wrong in who you are.",
         author: "Franky",
-        color: "text-[#38BDF8]",
+        color: "text-[#74C69D]",
     },
     {
         text: "I guess, as long as I have life, all I can do is fight with all my might!",
         author: "Subaru Natsuki, Re:Zero",
-        color: "text-[#7DD3FC]",
+        color: "text-[#C85A32]",
     },
     {
         text: "The important thing is not how long you live. It’s what you accomplish with your life!",
         author: "Grovyle, Pokémon",
-        color: "text-[#38BDF8]",
+        color: "text-[#74C69D]",
     },
     {
         text: "It’s not about if I can. I’m doing this because I want to.",
         author: "Monkey D. Luffy",
-        color: "text-[#7DD3FC]",
+        color: "text-[#C85A32]",
     },
     {
         text: "When you give up, that’s when the game ends!",
         author: "Mitsuyoshi Anzai, Slam Dunk",
-        color: "text-sky-300",
+        color: "text-amber-300",
     },
     {
         text: "I’ve set myself to become the King of the Pirates… and if I die trying… then at least I tried!",
         author: "Monkey D. Luffy",
-        color: "text-[#7DD3FC]",
+        color: "text-[#C85A32]",
     },
     {
         text: "If I die here, then I’m a man that could only make it this far.",
         author: "Roronoa Zoro",
-        color: "text-[#38BDF8]",
+        color: "text-[#74C69D]",
     },
     {
         text: "It’s okay to cry. There’s no shame in crying.",
         author: "Akagami no Shanks",
-        color: "text-[#7DD3FC]",
+        color: "text-[#C85A32]",
     },
     {
         text: "I’m not interested in living a thousand years. I just need to live today.",
         author: "Portgas D. Ace",
-        color: "text-sky-300",
+        color: "text-amber-300",
     },
     {
         text: "If you never listen to anyone, you can't give proper advice!",
         author: "Monk Momoaki, The Boy and the Beast",
-        color: "text-sky-300",
+        color: "text-amber-300",
     },
     {
         text: "I'm going to be the world's greatest swordsman! All I have left is my destiny... my name may be infamous, but it's going to shake the world!",
         author: "Roronoa Zoro",
-        color: "text-[#38BDF8]",
+        color: "text-[#74C69D]",
     },
 ];
 
@@ -107,7 +107,7 @@ export const JOURNEY_VIGNETTES = [
         message:
             "Even Gear 5 Luffy needs a pat when the 100th 'No' hits the inbox. It's not a bug, it's just a temporary system stall. I am currently in this phase of optimization.",
         status: "REJECTION_COUNT: 100+",
-        color: "text-[#7DD3FC]",
+        color: "text-[#C85A32]",
     },
     {
         image: "/hustle.png",
@@ -116,7 +116,7 @@ export const JOURNEY_VIGNETTES = [
         message:
             "Recruiter: 'You're too industrial.' Me: 'That's because I'm built for scale.' Resilience is my primary kernel version.",
         status: "HUSTLE_MODE: OVERDRIVE",
-        color: "text-[#38BDF8]",
+        color: "text-[#74C69D]",
     },
     {
         image: "/optimize.png",
@@ -125,7 +125,7 @@ export const JOURNEY_VIGNETTES = [
         message:
             "Recruiter: 'We'll keep your profile on file.' Me: 'Great, I already indexed your database.' Just kidding, I'm just over-featured.",
         status: "EFFICIENCY: 99.9%",
-        color: "text-sky-300",
+        color: "text-amber-300",
     },
 ];
 
@@ -150,9 +150,9 @@ const COMMANDS_CONFIG = [
 function HelpScreen({ executeCommand }: { executeCommand: (cmd: string) => void }) {
     return (
         <div className="space-y-6 pt-2">
-            <p className="text-[#38BDF8] font-bold text-lg">System Identity: Active (SID_OS v9.0)</p>
+            <p className="text-[#74C69D] font-bold text-lg">System Identity: Active (SID_OS v9.0)</p>
             <div className="space-y-4">
-                <p className="text-sky-300 font-black text-xl uppercase tracking-wider underline decoration-sky-300/30 underline-offset-8">
+                <p className="text-amber-300 font-black text-xl uppercase tracking-wider underline decoration-amber-300/30 underline-offset-8">
                     Available commands:
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-12 gap-y-3 pl-2">
@@ -218,7 +218,7 @@ export function Terminal({ isOpen, onClose }: { isOpen: boolean; onClose: () => 
                     ...prev,
                     {
                         command: cmdText,
-                        output: <p className="text-[#38BDF8]">Opening GitHub profile...</p>,
+                        output: <p className="text-[#74C69D]">Opening GitHub profile...</p>,
                         timestamp: new Date().toLocaleTimeString(),
                     },
                 ]);
@@ -236,7 +236,7 @@ export function Terminal({ isOpen, onClose }: { isOpen: boolean; onClose: () => 
                             {
                                 command: cmdText,
                                 output: (
-                                    <p className="text-[#38BDF8]">
+                                    <p className="text-[#74C69D]">
                                         Opening credential: {entry.label}...
                                     </p>
                                 ),
@@ -249,7 +249,7 @@ export function Terminal({ isOpen, onClose }: { isOpen: boolean; onClose: () => 
                             {
                                 command: cmdText,
                                 output: (
-                                    <p className="text-[#7DD3FC]">
+                                    <p className="text-[#C85A32]">
                                         Unknown slug. Type &apos;certificates&apos; to see available names (e.g. certificates ge).
                                     </p>
                                 ),
@@ -267,12 +267,12 @@ export function Terminal({ isOpen, onClose }: { isOpen: boolean; onClose: () => 
                     "I'm Siddharth R Kaulagi, a 2026 B.E. Industrial Engineering & Management graduate from BMSCE Bengaluru (CGPA: 8.18) focused on building data-driven supply chain systems, inventory optimization models, and AI-assisted platforms.",
                 skills: (
                     <div className="space-y-4 py-2">
-                        <p className="text-[#38BDF8] font-black text-base uppercase tracking-wider">
+                        <p className="text-[#74C69D] font-black text-base uppercase tracking-wider">
                             CORE CAPABILITIES
                         </p>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
                             <div>
-                                <p className="text-sky-300 font-bold mb-1">Supply Chain &amp; Operations</p>
+                                <p className="text-amber-300 font-bold mb-1">Supply Chain &amp; Operations</p>
                                 <ul className="space-y-1 text-white/80">
                                     <li>- Demand &amp; Supply Planning</li>
                                     <li>- Inventory Optimization (ABC/XYZ/FSN)</li>
@@ -281,7 +281,7 @@ export function Terminal({ isOpen, onClose }: { isOpen: boolean; onClose: () => 
                                 </ul>
                             </div>
                             <div>
-                                <p className="text-sky-300 font-bold mb-1">Analytics, ERP &amp; AI Stack</p>
+                                <p className="text-amber-300 font-bold mb-1">Analytics, ERP &amp; AI Stack</p>
                                 <ul className="space-y-1 text-white/80">
                                     <li>- Advanced Excel (10-Module Simulators)</li>
                                     <li>- Power BI &amp; Custom DAX Measures</li>
@@ -294,13 +294,13 @@ export function Terminal({ isOpen, onClose }: { isOpen: boolean; onClose: () => 
                 ),
                 experience: (
                     <div className="space-y-4 py-2">
-                        <p className="text-[#38BDF8] font-black text-base uppercase tracking-wider">
+                        <p className="text-[#74C69D] font-black text-base uppercase tracking-wider">
                             Field Deployment Log
                         </p>
-                        <div className="space-y-3 border-l-2 border-[#38BDF8]/40 pl-4">
+                        <div className="space-y-3 border-l-2 border-[#74C69D]/40 pl-4">
                             {experiences.map((exp) => (
                                 <div key={exp.id}>
-                                    <p className="text-sky-300 font-bold">
+                                    <p className="text-amber-300 font-bold">
                                         {exp.role} — {exp.organization}
                                     </p>
                                     <p className="text-white/60 text-xs uppercase tracking-widest">
@@ -314,17 +314,17 @@ export function Terminal({ isOpen, onClose }: { isOpen: boolean; onClose: () => 
                 ),
                 certificates: (
                     <div className="space-y-3 py-2">
-                        <p className="text-[#38BDF8] font-black text-base uppercase tracking-wider">
+                        <p className="text-[#74C69D] font-black text-base uppercase tracking-wider">
                             Verified Credentials
                         </p>
                         <ul className="space-y-2 text-sm">
                             {Object.entries(certificateLinks).map(([slug, { label }]) => (
                                 <li key={slug} className="flex flex-wrap items-baseline gap-x-2">
-                                    <span className="text-[#38BDF8] font-bold">{label}</span>
+                                    <span className="text-[#74C69D] font-bold">{label}</span>
                                     <button
                                         type="button"
                                         onClick={() => executeCommand(`certificates ${slug}`)}
-                                        className="text-sky-300 font-bold hover:underline text-left cursor-pointer"
+                                        className="text-amber-300 font-bold hover:underline text-left cursor-pointer"
                                     >
                                         [open: certificates {slug}]
                                     </button>
@@ -336,35 +336,35 @@ export function Terminal({ isOpen, onClose }: { isOpen: boolean; onClose: () => 
                 projects: (
                     <div className="space-y-2 font-mono text-sm">
                         <p>
-                            <span className="text-[#38BDF8] font-bold">01. SC Analytics System</span> — 10-Module Excel planning &amp; what-if simulator (8 nodes, 320+ orders)
+                            <span className="text-[#74C69D] font-bold">01. SC Analytics System</span> — 10-Module Excel planning &amp; what-if simulator (8 nodes, 320+ orders)
                         </p>
                         <p>
-                            <span className="text-sky-300 font-bold">02. URIP Platform</span> — ML Demand Forecasting, ABC/XYZ/FSN &amp; GIS Store Layout
+                            <span className="text-amber-300 font-bold">02. URIP Platform</span> — ML Demand Forecasting, ABC/XYZ/FSN &amp; GIS Store Layout
                         </p>
                         <p>
-                            <span className="text-[#38BDF8] font-bold">03. Power BI Inventory Suite</span> — 8-node DAX performance &amp; warehouse utilization
+                            <span className="text-[#74C69D] font-bold">03. Power BI Inventory Suite</span> — 8-node DAX performance &amp; warehouse utilization
                         </p>
                         <p>
-                            <span className="text-[#7DD3FC] font-bold">04. IoT Solar Tracker</span> — Arduino Uno + LDR + MPPT + ESP8266 Blynk Ag-Tech (+35% efficiency)
+                            <span className="text-[#C85A32] font-bold">04. IoT Solar Tracker</span> — Arduino Uno + LDR + MPPT + ESP8266 Blynk Ag-Tech (+35% efficiency)
                         </p>
                         <p>
-                            <span className="text-sky-300 font-bold">05. 3D Knuckle Joint</span> — SolidWorks CAD &amp; PLA Additive Manufacturing
+                            <span className="text-amber-300 font-bold">05. 3D Knuckle Joint</span> — SolidWorks CAD &amp; PLA Additive Manufacturing
                         </p>
                     </div>
                 ),
                 contact: (
                     <div className="space-y-1.5 text-sm">
                         <p>
-                            <span className="text-[#38BDF8] font-bold">Primary Email:</span> siddharthengineer08@gmail.com
+                            <span className="text-[#74C69D] font-bold">Primary Email:</span> siddharthengineer08@gmail.com
                         </p>
                         <p>
-                            <span className="text-[#38BDF8] font-bold">Secondary Email:</span> siddharthkaulagi08@gmail.com
+                            <span className="text-[#74C69D] font-bold">Secondary Email:</span> siddharthkaulagi08@gmail.com
                         </p>
                         <p>
-                            <span className="text-[#38BDF8] font-bold">Location:</span> Bengaluru, Karnataka, India
+                            <span className="text-[#74C69D] font-bold">Location:</span> Bengaluru, Karnataka, India
                         </p>
                         <p>
-                            <span className="text-[#38BDF8] font-bold">Mobile:</span> +91 8050463960
+                            <span className="text-[#74C69D] font-bold">Mobile:</span> +91 8050463960
                         </p>
                     </div>
                 ),
@@ -377,7 +377,7 @@ export function Terminal({ isOpen, onClose }: { isOpen: boolean; onClose: () => 
                         href="https://www.linkedin.com/in/siddharth-kaulagi-041ba4220/"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-[#38BDF8] underline underline-offset-4 hover:text-white font-bold"
+                        className="text-[#74C69D] underline underline-offset-4 hover:text-white font-bold"
                     >
                         &gt; VIEW_LINKEDIN_PROFILE
                     </a>
@@ -510,16 +510,16 @@ export function Terminal({ isOpen, onClose }: { isOpen: boolean; onClose: () => 
                             maxWidth: isMaximized ? "100vw" : "980px",
                         }}
                         exit={{ opacity: 0, scale: 0.92, y: 15 }}
-                        className={`bg-[#070A11] rounded-3xl border border-white/15 shadow-2xl overflow-hidden flex flex-col pointer-events-auto relative ${
+                        className={`bg-[#111412] rounded-3xl border border-white/15 shadow-2xl overflow-hidden flex flex-col pointer-events-auto relative ${
                             isMaximized ? "rounded-none border-none" : ""
                         }`}
                         onClick={(e) => e.stopPropagation()}
                     >
                         {/* Header */}
-                        <div className="flex items-center justify-between px-5 py-3.5 bg-[#0E1420] border-b border-white/10 select-none">
+                        <div className="flex items-center justify-between px-5 py-3.5 bg-[#171B18] border-b border-white/10 select-none">
                             <div className="flex items-center gap-2.5">
-                                <TerminalIcon size={15} className="text-[#38BDF8]" />
-                                <span className="text-[10px] uppercase tracking-widest font-mono text-white font-bold bg-[#0071E3] px-3 py-1 rounded-md">
+                                <TerminalIcon size={15} className="text-[#74C69D]" />
+                                <span className="text-[10px] uppercase tracking-widest font-mono text-white font-bold bg-[#2D6A4F] px-3 py-1 rounded-md">
                                     SID_OS [CMD-Terminal]
                                 </span>
                             </div>
@@ -528,9 +528,9 @@ export function Terminal({ isOpen, onClose }: { isOpen: boolean; onClose: () => 
                                     type="button"
                                     onClick={() => setIsMinimized(!isMinimized)}
                                     title="Minimize"
-                                    className="w-4 h-4 rounded-full bg-sky-400/25 flex items-center justify-center cursor-pointer"
+                                    className="w-4 h-4 rounded-full bg-amber-400/25 flex items-center justify-center cursor-pointer"
                                 >
-                                    <Minus size={10} className="text-sky-300" />
+                                    <Minus size={10} className="text-amber-300" />
                                 </button>
                                 <button
                                     type="button"
@@ -539,21 +539,21 @@ export function Terminal({ isOpen, onClose }: { isOpen: boolean; onClose: () => 
                                         setIsMinimized(false);
                                     }}
                                     title="Maximize"
-                                    className="w-4 h-4 rounded-full bg-[#38BDF8]/25 flex items-center justify-center cursor-pointer"
+                                    className="w-4 h-4 rounded-full bg-[#74C69D]/25 flex items-center justify-center cursor-pointer"
                                 >
                                     {isMaximized ? (
-                                        <Minimize2 size={10} className="text-[#38BDF8]" />
+                                        <Minimize2 size={10} className="text-[#74C69D]" />
                                     ) : (
-                                        <Maximize2 size={10} className="text-[#38BDF8]" />
+                                        <Maximize2 size={10} className="text-[#74C69D]" />
                                     )}
                                 </button>
                                 <button
                                     type="button"
                                     onClick={onClose}
                                     title="Close"
-                                    className="w-4 h-4 rounded-full bg-[#7DD3FC]/30 flex items-center justify-center cursor-pointer"
+                                    className="w-4 h-4 rounded-full bg-[#C85A32]/30 flex items-center justify-center cursor-pointer"
                                 >
-                                    <X size={10} className="text-[#BAE6FD]" />
+                                    <X size={10} className="text-[#E07A5F]" />
                                 </button>
                             </div>
                         </div>
@@ -568,17 +568,17 @@ export function Terminal({ isOpen, onClose }: { isOpen: boolean; onClose: () => 
                                     {history.map((item, idx) => (
                                         <div key={idx} className="space-y-3">
                                             <div className="flex items-center gap-2.5">
-                                                <span className="text-[#38BDF8] font-bold">
+                                                <span className="text-[#74C69D] font-bold">
                                                     siddharth@portfolio
                                                 </span>
                                                 <span className="text-white">:</span>
-                                                <span className="text-sky-300 font-bold">~</span>
+                                                <span className="text-amber-300 font-bold">~</span>
                                                 <span className="text-white">$</span>
                                                 <span className="text-white font-semibold">
                                                     {item.command}
                                                 </span>
                                             </div>
-                                            <div className="text-white/90 pl-5 py-1 border-l-2 border-[#0071E3]/50 ml-2">
+                                            <div className="text-white/90 pl-5 py-1 border-l-2 border-[#2D6A4F]/50 ml-2">
                                                 {item.output}
                                             </div>
                                         </div>
@@ -590,11 +590,11 @@ export function Terminal({ isOpen, onClose }: { isOpen: boolean; onClose: () => 
                                     onSubmit={handleCommandSubmit}
                                     className="flex items-center gap-2.5 mt-6 pb-6"
                                 >
-                                    <span className="text-[#38BDF8] font-bold shrink-0">
+                                    <span className="text-[#74C69D] font-bold shrink-0">
                                         siddharth@portfolio
                                     </span>
                                     <span className="text-white shrink-0">:</span>
-                                    <span className="text-sky-300 font-bold shrink-0">~</span>
+                                    <span className="text-amber-300 font-bold shrink-0">~</span>
                                     <span className="text-white shrink-0">$</span>
                                     <input
                                         ref={inputRef}
@@ -604,7 +604,7 @@ export function Terminal({ isOpen, onClose }: { isOpen: boolean; onClose: () => 
                                         onKeyDown={handleKeyDown}
                                         placeholder="Type help, projects, simulate, hustle, motivate..."
                                         autoFocus
-                                        className="flex-1 bg-transparent border-none outline-none text-white font-mono caret-[#38BDF8]"
+                                        className="flex-1 bg-transparent border-none outline-none text-white font-mono caret-[#74C69D]"
                                         spellCheck="false"
                                         autoComplete="off"
                                     />
@@ -641,10 +641,10 @@ function CommandLink({
             }}
             className="flex items-center gap-3 group cursor-pointer text-left hover:translate-x-1 transition-transform"
         >
-            <span className="text-sky-300 font-bold min-w-[95px] group-hover:text-white">
+            <span className="text-amber-300 font-bold min-w-[95px] group-hover:text-white">
                 &gt; {cmd}
             </span>
-            <span className="text-white/60 group-hover:text-[#38BDF8] uppercase text-[11px] font-bold tracking-wider">
+            <span className="text-white/60 group-hover:text-[#74C69D] uppercase text-[11px] font-bold tracking-wider">
                 → {desc}
             </span>
         </button>

@@ -157,9 +157,9 @@ function SolarRig({
         );
     });
 
-    const aluColor = isDark ? "#DCE3EC" : "#CBD5E1";
-    const brassColor = isDark ? "#38BDF8" : "#0071E3";
-    const plinthColor = isDark ? "#0E131D" : "#E5ECF6";
+    const aluColor = isDark ? "#C4C9C5" : "#9FA7A2";
+    const brassColor = isDark ? "#DFBB74" : "#B0893D";
+    const plinthColor = isDark ? "#171B19" : "#DCD7CC";
 
     // Arc geometry for sun trajectory
     const arcGeo = useMemo(() => {
@@ -184,7 +184,7 @@ function SolarRig({
 
             {/* Sun Trajectory Arc */}
             <mesh geometry={arcGeo}>
-                <meshStandardMaterial color="#38BDF8" transparent opacity={0.48} roughness={0.4} />
+                <meshStandardMaterial color="#E27A54" transparent opacity={0.4} roughness={0.5} />
             </mesh>
 
             {/* Sun Sphere */}
@@ -214,21 +214,21 @@ function SolarRig({
             <group position={[-1.05, 0.02, 0.85]}>
                 <mesh castShadow receiveShadow>
                     <boxGeometry args={[1.18, 0.08, 0.84]} />
-                    <meshStandardMaterial color="#0C2D48" roughness={0.38} metalness={0.38} />
+                    <meshStandardMaterial color="#184734" roughness={0.42} metalness={0.3} />
                 </mesh>
                 <mesh position={[-0.15, 0.07, 0]}>
                     <boxGeometry args={[0.36, 0.06, 0.24]} />
-                    <meshStandardMaterial color="#111827" roughness={0.35} metalness={0.6} />
+                    <meshStandardMaterial color="#1A1D1B" roughness={0.35} metalness={0.6} />
                 </mesh>
                 <mesh position={[0.46, 0.1, -0.18]}>
                     <boxGeometry args={[0.22, 0.14, 0.26]} />
-                    <meshStandardMaterial color="#E2E8F0" metalness={0.9} roughness={0.2} />
+                    <meshStandardMaterial color="#C5CBD0" metalness={0.9} roughness={0.22} />
                 </mesh>
                 <mesh position={[0.32, 0.07, 0.2]}>
                     <cylinderGeometry args={[0.04, 0.04, 0.06, 12]} />
                     <meshStandardMaterial
-                        color={pumpActive ? "#38BDF8" : "#F8FAFC"}
-                        emissive={pumpActive ? "#0EA5E9" : "#7DD3FC"}
+                        color={pumpActive ? "#E27A54" : "#6BD4A2"}
+                        emissive={pumpActive ? "#E27A54" : "#6BD4A2"}
                         emissiveIntensity={1.6}
                     />
                 </mesh>
@@ -302,17 +302,17 @@ function SolarRig({
                             <mesh key={x} position={[x, 0.45, z]} castShadow>
                                 <coneGeometry args={[0.09, 0.22, 6]} />
                                 <meshStandardMaterial
-                                    color={soilMoisture < 38 ? "#94A3B8" : "#38BDF8"}
-                                    roughness={0.55}
+                                    color={soilMoisture < 38 ? "#B38A42" : "#4EA875"}
+                                    roughness={0.7}
                                 />
                             </mesh>
                         ))}
                     </group>
                 ))}
-                {/* Anodized Chrome Irrigation Manifold Pipe */}
+                {/* Copper Irrigation Manifold Pipe */}
                 <mesh position={[-0.95, 0.62, 0]} rotation={[Math.PI / 2, 0, 0]} castShadow>
                     <cylinderGeometry args={[0.045, 0.045, 1.9, 16]} />
-                    <meshStandardMaterial color="#E2E8F0" metalness={0.9} roughness={0.22} />
+                    <meshStandardMaterial color="#C87551" metalness={0.88} roughness={0.26} />
                 </mesh>
             </group>
 
@@ -335,21 +335,21 @@ export function SolarTracker3D(props: SolarTracker3DProps) {
                     camera={{ position: [1.4, 3.4, 7.2], fov: 37 }}
                     gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
                 >
-                    <ambientLight intensity={props.isDark ? 0.58 : 0.84} />
-                    <hemisphereLight args={["#F8FAFC", "#1E293B", 0.88]} />
+                    <ambientLight intensity={props.isDark ? 0.55 : 0.8} />
+                    <hemisphereLight args={["#EEF3F6", "#2E2720", 0.85]} />
 
                     <Environment resolution={256} frames={1}>
                         <Lightformer
                             form="rect"
-                            intensity={2.4}
-                            color="#FFFFFF"
+                            intensity={2.2}
+                            color="#FFF6E5"
                             position={[0, 8, 2]}
                             rotation={[Math.PI / 2, 0, 0]}
                             scale={[18, 18, 1]}
                         />
                         <Lightformer
                             form="rect"
-                            intensity={2.1}
+                            intensity={1.9}
                             color="#FFFFFF"
                             position={[0, 2, 10]}
                             rotation={[0, Math.PI, 0]}
@@ -357,8 +357,8 @@ export function SolarTracker3D(props: SolarTracker3DProps) {
                         />
                         <Lightformer
                             form="rect"
-                            intensity={1.9}
-                            color="#7DD3FC"
+                            intensity={1.5}
+                            color="#9FE2C0"
                             position={[-8, 2, 0]}
                             rotation={[0, Math.PI / 2, 0]}
                             scale={[12, 6, 1]}

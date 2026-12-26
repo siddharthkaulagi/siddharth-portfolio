@@ -5,20 +5,13 @@ import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
 import { useTheme } from "next-themes";
 import {
-    Sliders,
-    FileText,
     ArrowUpRight,
+    FileText,
+    Sliders,
     Terminal,
     Quote,
-    GraduationCap,
-    School,
-    Award,
-    Users,
-    Medal,
-    PenTool,
-    Mail,
-    Box,
-    User,
+    Github,
+    Linkedin,
 } from "lucide-react";
 import Image from "next/image";
 import { ONE_PIECE_QUOTES } from "@/components/Terminal";
@@ -33,36 +26,19 @@ const HeroNetworkScene = dynamic(
     {
         ssr: false,
         loading: () => (
-            <div className="relative w-full h-full flex items-center justify-center font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
-                Initializing 3D Twin...
+            <div className="relative w-full h-full overflow-hidden">
+                <Image
+                    src="/redesign/hero-supply-twin.jpg"
+                    alt="3D Supply Chain Digital Twin sculpture"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 60vw"
+                    className="object-cover opacity-90"
+                    priority
+                />
             </div>
         ),
     }
 );
-
-const educationData = [
-    {
-        title: "B.E. Industrial Engineering & Management",
-        institution: "B.M.S. College of Engineering, Bengaluru",
-        year: "Graduated 2026",
-        score: "CGPA 8.18",
-        icon: GraduationCap,
-    },
-    {
-        title: "Pre-University (Class XII / PUC)",
-        institution: "PRISM PU Science College, Dharwad",
-        year: "Completed 2021",
-        score: "96.0%",
-        icon: School,
-    },
-    {
-        title: "10th Grade (SSLC)",
-        institution: "Rashtriya English Medium School, Belagavi",
-        year: "Completed",
-        score: "93.44%",
-        icon: Award,
-    },
-];
 
 export function Hero({
     onTerminalOpen,
@@ -73,7 +49,6 @@ export function Hero({
 }) {
     const { resolvedTheme } = useTheme();
     const mounted = useSyncExternalStore(subscribeNoop, () => true, () => false);
-    const [mediaMode, setMediaMode] = useState<"portrait" | "twin">("portrait");
     const [isWisdomOpen, setIsWisdomOpen] = useState(false);
     const [isResumeModalOpen, setIsResumeModalOpen] = useState(false);
     const [currentQuoteIndex, setCurrentQuoteIndex] = useState(0);
@@ -87,7 +62,7 @@ export function Hero({
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
                     track: trackName || "Official Resume",
-                    source: source || "About Me Landing Page",
+                    source: source || "Hero Section",
                 }),
                 keepalive: true,
             })
@@ -109,115 +84,98 @@ export function Hero({
 
     return (
         <section
-            id="about"
-            className="relative min-h-[100svh] flex flex-col justify-between pt-24 sm:pt-28 pb-10 px-4 sm:px-8 lg:px-14 scroll-mt-24"
+            id="hero"
+            className="relative min-h-[100svh] flex flex-col justify-between pt-24 sm:pt-28 pb-10 px-4 sm:px-8 lg:px-14 overflow-x-clip"
         >
-            <span id="hero" className="sr-only" aria-hidden="true" />
+            {/* Ambient studio edge vignette */}
+            <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 top-0 h-[78vh] bg-[radial-gradient(ellipse_65%_55%_at_72%_42%,color-mix(in_srgb,var(--primary)_14%,transparent),transparent_70%)]"
+            />
 
-            <div className="max-w-[1440px] w-full mx-auto flex-1 space-y-6 relative z-10">
-                {/* Main Apple Liquid Glass Split: About Me + Portrait/3D Twin */}
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-                    {/* Left 7 Cols: About Me Hero Glass Card */}
-                    <motion.div
-                        initial={{ opacity: 0, y: 18 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-                        className="lg:col-span-7 studio-panel rounded-[32px] p-7 sm:p-10 flex flex-col justify-between gap-7"
-                    >
-                        <div className="space-y-5">
-                            <div className="flex flex-wrap items-center justify-between gap-3">
-                                <span className="eyebrow-rule">
-                                    About Me · 2026 Graduate
-                                </span>
-                                <VisitorCounter />
+            <div className="max-w-[1440px] w-full mx-auto flex-1 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center relative z-10">
+                {/* Left Editorial Identity Column */}
+                <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+                    className="lg:col-span-6 space-y-7"
+                >
+                    <div className="flex flex-wrap items-center gap-4">
+                        <span className="eyebrow-rule">
+                            B.E. Industrial Engineering · 2026 Graduate
+                        </span>
+                        <VisitorCounter />
+                    </div>
+
+                    <div className="space-y-4">
+                        <h1 className="font-headline text-[clamp(3.1rem,7.2vw,6.4rem)] font-semibold tracking-[-0.04em] leading-[0.93] text-foreground">
+                            Siddharth
+                            <br />
+                            <span className="text-foreground/72">Kaulagi</span>
+                        </h1>
+                        <p className="font-headline text-xl sm:text-2xl font-medium tracking-[-0.015em] text-[var(--primary)]">
+                            Systems, Supply Chains &amp; Intelligent Engineering.
+                        </p>
+                        <p className="font-body text-base sm:text-[1.0625rem] text-muted-foreground leading-relaxed max-w-xl">
+                            2026 <strong className="text-foreground font-semibold">B.E. Industrial Engineering &amp; Management</strong> graduate from B.M.S. College of Engineering, Bengaluru (CGPA 8.18). Building interactive digital twins, ABC/XYZ/FSN inventory models, procurement workflows, and AI-assisted decision platforms.
+                        </p>
+                    </div>
+
+                    {/* Primary Action Row */}
+                    <div className="flex flex-wrap items-center gap-3 pt-1">
+                        <a
+                            href="#simulations"
+                            className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-mono text-[11px] font-semibold uppercase tracking-[0.14em] hover:opacity-92 transition-opacity shadow-lg"
+                        >
+                            <Sliders size={15} />
+                            Explore 3D Lab
+                        </a>
+                        <a
+                            href="#projects"
+                            className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-[var(--border-strong)] bg-[var(--surface)] text-foreground font-mono text-[11px] font-semibold uppercase tracking-[0.14em] hover:border-[var(--primary)] transition-colors"
+                        >
+                            View Projects
+                            <ArrowUpRight size={15} />
+                        </a>
+                        <button
+                            type="button"
+                            onClick={() => setIsResumeModalOpen(true)}
+                            className="inline-flex items-center gap-2 px-4 py-3 rounded-xl border border-[var(--border)] bg-transparent text-[var(--accent)] font-mono text-[11px] font-semibold uppercase tracking-[0.14em] hover:bg-[var(--surface)] transition-colors cursor-pointer"
+                        >
+                            <FileText size={15} />
+                            Resume (4 Tracks)
+                        </button>
+                    </div>
+
+                    {/* Utility Links & Portrait Chip */}
+                    <div className="flex flex-wrap items-center gap-5 pt-5 border-t border-[var(--border)]">
+                        <div className="flex items-center gap-3">
+                            <div className="relative w-12 h-12 rounded-xl overflow-hidden border border-[var(--border-strong)] shrink-0">
+                                <Image
+                                    src="/hero2.jpg"
+                                    alt="Siddharth R Kaulagi portrait"
+                                    fill
+                                    sizes="48px"
+                                    className="object-cover object-top"
+                                    priority
+                                />
                             </div>
-
-                            <div className="space-y-3">
-                                <h1 className="font-headline text-[clamp(2.75rem,5.6vw,5.1rem)] font-semibold tracking-[-0.04em] leading-[0.95] text-foreground">
-                                    Siddharth R Kaulagi
-                                </h1>
-                                <p className="font-headline text-lg sm:text-xl font-medium text-[var(--primary)] tracking-[-0.01em]">
-                                    B.E. Industrial Engineering &amp; Management · Bengaluru
-                                </p>
-                            </div>
-
-                            <div className="space-y-3 font-body text-sm sm:text-[1.03rem] text-muted-foreground leading-relaxed max-w-2xl">
-                                <p>
-                                    I am a 2026{" "}
-                                    <strong className="text-foreground font-semibold">
-                                        B.E. Industrial Engineering &amp; Management
-                                    </strong>{" "}
-                                    graduate from{" "}
-                                    <strong className="text-foreground font-semibold">
-                                        B.M.S. College of Engineering, Bengaluru
-                                    </strong>{" "}
-                                    (CGPA 8.18) focused on optimizing physical supply chains through digital intelligence.
-                                </p>
-                                <p>
-                                    My work spans{" "}
-                                    <span className="text-foreground font-medium">supply chain orchestration</span>,{" "}
-                                    <span className="text-[var(--primary)] font-medium">inventory optimization (ABC/XYZ/FSN &amp; PFEP)</span>,{" "}
-                                    <span className="text-foreground font-medium">Lean Six Sigma</span>,{" "}
-                                    <span className="text-foreground font-medium">procurement operations</span>, and{" "}
-                                    <span className="text-[var(--primary)] font-medium">AI-assisted decision systems</span>.
-                                </p>
-                            </div>
-
-                            {/* Leadership, Athletics, Creative & Languages */}
-                            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4 border-t border-[var(--border)] text-xs text-muted-foreground">
-                                <div className="flex items-start gap-2">
-                                    <Users size={15} className="text-[var(--primary)] shrink-0 mt-0.5" />
-                                    <span>
-                                        <strong className="text-foreground block">TOPS Convention &apos;24</strong>
-                                        Volunteer Coordinator, ISQ BMSCE
-                                    </span>
+                            <div className="leading-tight">
+                                <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--brass)] font-semibold">
+                                    Open for Roles
                                 </div>
-                                <div className="flex items-start gap-2">
-                                    <Medal size={15} className="text-[var(--primary)] shrink-0 mt-0.5" />
-                                    <span>
-                                        <strong className="text-foreground block">Athletics</strong>
-                                        State-level Karate &amp; Badminton
-                                    </span>
-                                </div>
-                                <div className="flex items-start gap-2">
-                                    <PenTool size={15} className="text-[var(--primary)] shrink-0 mt-0.5" />
-                                    <span>
-                                        <strong className="text-foreground block">Creative &amp; Lang</strong>
-                                        Writing, Sketching · EN / KN / HI
-                                    </span>
+                                <div className="font-body text-xs text-muted-foreground mt-0.5">
+                                    SCM · Operations · Procurement · Analyst
                                 </div>
                             </div>
                         </div>
 
-                        {/* Glass Action Pills */}
-                        <div className="flex flex-wrap items-center gap-2.5 pt-4 border-t border-[var(--border)]">
-                            <a
-                                href="#simulations"
-                                className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] font-mono text-[11px] font-semibold uppercase tracking-[0.14em] shadow-[0_8px_24px_-8px_color-mix(in_srgb,var(--primary)_70%,transparent)] hover:opacity-92 transition-opacity"
-                            >
-                                <Sliders size={14} />
-                                Launch 3D Labs ↓
-                            </a>
-                            <button
-                                type="button"
-                                onClick={() => setIsResumeModalOpen(true)}
-                                className="inline-flex items-center gap-2 px-4 py-3 rounded-full bg-[var(--foreground)] text-[var(--background)] font-mono text-[11px] font-semibold uppercase tracking-[0.14em] hover:opacity-88 transition-opacity cursor-pointer"
-                            >
-                                <FileText size={14} />
-                                Resume (4 Tracks)
-                            </button>
-                            <a
-                                href="#contact"
-                                className="inline-flex items-center gap-2 px-4 py-3 rounded-full border border-[var(--border-strong)] bg-[var(--surface)] text-foreground font-mono text-[11px] font-semibold uppercase tracking-[0.14em] hover:border-[var(--primary)] hover:text-[var(--primary)] transition-colors"
-                            >
-                                <Mail size={14} />
-                                Contact
-                            </a>
+                        <div className="flex items-center gap-2 ml-auto">
                             <button
                                 type="button"
                                 onClick={onTerminalOpen}
-                                className="inline-flex items-center gap-1.5 px-3.5 py-3 rounded-full border border-[var(--border)] bg-[var(--surface)] font-mono text-[10px] uppercase tracking-[0.12em] text-foreground hover:border-[var(--primary)] transition-colors cursor-pointer"
-                                title="Open SID_OS Terminal"
+                                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] font-mono text-[10px] uppercase tracking-[0.12em] text-foreground hover:border-[var(--primary)] transition-colors cursor-pointer"
                             >
                                 <Terminal size={13} className="text-[var(--primary)]" />
                                 SID_OS
@@ -230,140 +188,80 @@ export function Hero({
                                     );
                                     setIsWisdomOpen(true);
                                 }}
-                                className="inline-flex items-center gap-1.5 px-3.5 py-3 rounded-full border border-[var(--border)] bg-[var(--surface)] font-mono text-[10px] uppercase tracking-[0.12em] text-foreground hover:border-[var(--primary)] transition-colors cursor-pointer"
-                                title="Motivation quotes"
+                                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] font-mono text-[10px] uppercase tracking-[0.12em] text-foreground hover:border-[var(--brass)] transition-colors cursor-pointer"
+                                title="One Piece motivation quotes"
                             >
-                                <Quote size={13} className="text-[var(--primary)]" />
+                                <Quote size={13} className="text-[var(--brass)]" />
                                 Inspire
                             </button>
+                            <a
+                                href="https://github.com/siddharthkaulagi"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label="GitHub"
+                                className="p-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] text-foreground hover:border-[var(--primary)] transition-colors lg:hidden"
+                            >
+                                <Github size={14} />
+                            </a>
+                            <a
+                                href="https://www.linkedin.com/in/siddharth-kaulagi-041ba4220/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label="LinkedIn"
+                                className="p-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] text-foreground hover:border-[var(--primary)] transition-colors lg:hidden"
+                            >
+                                <Linkedin size={14} />
+                            </a>
                         </div>
-                    </motion.div>
+                    </div>
+                </motion.div>
 
-                    {/* Right 5 Cols: Portrait ↔ Live Sky-Blue 3D Twin Glass Card */}
-                    <motion.div
-                        initial={{ opacity: 0, y: 18, scale: 0.98 }}
-                        animate={{ opacity: 1, y: 0, scale: 1 }}
-                        transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-                        className="lg:col-span-5 studio-panel rounded-[32px] p-4 sm:p-5 flex flex-col gap-3"
-                    >
-                        {/* Toggle Switcher: Portrait vs 3D Twin */}
-                        <div className="flex items-center justify-between gap-3">
-                            <div className="inline-flex p-1 rounded-full bg-[var(--muted)] border border-[var(--border)]">
-                                <button
-                                    type="button"
-                                    onClick={() => setMediaMode("portrait")}
-                                    className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-mono text-[10px] uppercase tracking-[0.12em] font-semibold transition-all cursor-pointer ${
-                                        mediaMode === "portrait"
-                                            ? "bg-[var(--primary)] text-[var(--primary-foreground)] shadow-sm"
-                                            : "text-muted-foreground hover:text-foreground"
-                                    }`}
-                                >
-                                    <User size={12} /> Portrait
-                                </button>
-                                <button
-                                    type="button"
-                                    onClick={() => setMediaMode("twin")}
-                                    className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-mono text-[10px] uppercase tracking-[0.12em] font-semibold transition-all cursor-pointer ${
-                                        mediaMode === "twin"
-                                            ? "bg-[var(--primary)] text-[var(--primary-foreground)] shadow-sm"
-                                            : "text-muted-foreground hover:text-foreground"
-                                    }`}
-                                >
-                                    <Box size={12} /> Live 3D Twin
-                                </button>
-                            </div>
+                {/* Right Real-Time Interactive 3D Digital Twin Stage */}
+                <motion.div
+                    initial={{ opacity: 0, scale: 0.96 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.9, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+                    className="lg:col-span-6 relative"
+                >
+                    <div className="relative studio-panel rounded-[28px] overflow-hidden aspect-[4/3] sm:aspect-[16/11] lg:aspect-[6/5] bg-[radial-gradient(ellipse_at_50%_45%,color-mix(in_srgb,var(--primary)_11%,var(--surface)),var(--surface)_72%)]">
+                        {/* Real-Time Interactive 3D WebGL Sculpture */}
+                        <HeroNetworkScene isDark={isDark} paused={motionPaused} />
 
-                            <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--primary)] font-semibold hidden sm:inline">
-                                Open for Roles
+                        {/* Corner Spec Callouts */}
+                        <div className="pointer-events-none absolute top-4 left-4 right-4 flex items-center justify-between gap-3">
+                            <span className="px-3 py-1.5 rounded-lg bg-[color-mix(in_srgb,var(--background)_75%,transparent)] backdrop-blur-md border border-[var(--border)] font-mono text-[10px] uppercase tracking-[0.18em] text-foreground">
+                                Digital Twin · 8-Node Topology
+                            </span>
+                            <span className="hidden sm:inline-block px-3 py-1.5 rounded-lg bg-[color-mix(in_srgb,var(--background)_75%,transparent)] backdrop-blur-md border border-[var(--border)] font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--primary)]">
+                                {motionPaused ? "Paused" : "Live WebGL"}
                             </span>
                         </div>
 
-                        {/* Glass Media Stage */}
-                        <div className="relative flex-1 min-h-[340px] sm:min-h-[400px] rounded-[24px] overflow-hidden border border-[var(--border)] bg-[radial-gradient(ellipse_at_50%_40%,color-mix(in_srgb,var(--primary)_14%,transparent),transparent_72%)]">
-                            {mediaMode === "portrait" ? (
-                                <>
-                                    <Image
-                                        src="/hero2.jpg"
-                                        alt="Siddharth R Kaulagi"
-                                        fill
-                                        sizes="(max-width: 1024px) 100vw, 40vw"
-                                        quality={95}
-                                        className="object-cover object-top"
-                                        priority
-                                    />
-                                    <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/65 via-black/20 to-transparent" />
-                                    <div className="absolute bottom-3.5 left-3.5 right-3.5 flex items-end justify-between gap-2">
-                                        <div className="px-3.5 py-2 rounded-2xl bg-black/50 backdrop-blur-xl border border-white/15 text-white">
-                                            <div className="font-mono text-[9px] uppercase tracking-[0.2em] text-sky-300">
-                                                SCM · Ops · Procurement · Analyst
-                                            </div>
-                                            <div className="font-mono text-xs font-semibold tabular-nums mt-0.5">
-                                                BMSCE &apos;26 · CGPA 8.18
-                                            </div>
-                                        </div>
-                                        <button
-                                            type="button"
-                                            onClick={() => setMediaMode("twin")}
-                                            className="px-3 py-2 rounded-2xl bg-white/15 hover:bg-[var(--primary)] backdrop-blur-xl border border-white/25 text-white font-mono text-[10px] uppercase tracking-[0.12em] font-semibold transition-colors cursor-pointer"
-                                        >
-                                            View 3D →
-                                        </button>
-                                    </div>
-                                </>
-                            ) : (
-                                <>
-                                    <HeroNetworkScene isDark={isDark} paused={motionPaused} />
-                                    <div className="pointer-events-none absolute bottom-3.5 left-3.5 right-3.5 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
-                                        <span className="px-3 py-1 rounded-full bg-[color-mix(in_srgb,var(--background)_75%,transparent)] backdrop-blur-md border border-[var(--border)]">
-                                            8-Node Supply Twin
-                                        </span>
-                                        <span className="px-3 py-1 rounded-full bg-[color-mix(in_srgb,var(--background)_75%,transparent)] backdrop-blur-md border border-[var(--border)] text-[var(--primary)]">
-                                            {motionPaused ? "Paused" : "Move Cursor to Tilt"}
-                                        </span>
-                                    </div>
-                                </>
-                            )}
-                        </div>
-                    </motion.div>
-                </div>
-
-                {/* Education Glass Strip Right on the Landing Page */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
-                    {educationData.map((edu) => (
-                        <div
-                            key={edu.title}
-                            className="studio-panel rounded-[24px] p-5 sm:p-6 flex items-start gap-4 hover:border-[var(--border-strong)] transition-colors"
-                        >
-                            <div className="p-2.5 rounded-2xl bg-[var(--secondary)] text-[var(--primary)] shrink-0">
-                                <edu.icon size={18} />
-                            </div>
-                            <div className="flex-1 min-w-0">
-                                <h2 className="font-headline text-base sm:text-lg font-semibold leading-snug text-foreground">
-                                    {edu.title}
-                                </h2>
-                                <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-muted-foreground mt-1">
-                                    {edu.institution}
-                                </p>
-                                <div className="flex items-center justify-between gap-2 mt-3 pt-2.5 border-t border-[var(--border)] tabular-nums">
-                                    <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
-                                        {edu.year}
-                                    </span>
-                                    <span className="font-mono text-xs font-semibold text-[var(--primary)]">
-                                        {edu.score}
-                                    </span>
+                        {/* Floating Studio Portrait / Identity Strip */}
+                        <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3 pointer-events-none">
+                            <div className="px-3.5 py-2.5 rounded-xl bg-[color-mix(in_srgb,var(--background)_80%,transparent)] backdrop-blur-md border border-[var(--border)]">
+                                <div className="font-mono text-[9px] uppercase tracking-[0.2em] text-muted-foreground">
+                                    Base · Alma Mater
+                                </div>
+                                <div className="font-mono text-xs font-semibold text-foreground tabular-nums mt-0.5">
+                                    Bengaluru · BMSCE &apos;26 (8.18)
                                 </div>
                             </div>
+                            <a
+                                href="#simulations"
+                                className="pointer-events-auto px-3.5 py-2.5 rounded-xl bg-[color-mix(in_srgb,var(--background)_82%,transparent)] backdrop-blur-md border border-[var(--border-strong)] font-mono text-[10px] uppercase tracking-[0.16em] text-foreground hover:border-[var(--primary)] hover:text-[var(--primary)] transition-colors"
+                            >
+                                Launch Simulators ↓
+                            </a>
                         </div>
-                    ))}
-                </div>
+                    </div>
+                </motion.div>
             </div>
 
-            {/* Bottom Hint Row */}
-            <div className="max-w-[1440px] w-full mx-auto pt-7 mt-7 pr-16 sm:pr-20 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground relative z-10">
-                <span>Animated SCM Blueprint Behind Glass · Click Eye Icon in Navbar to Inspect Full Flow</span>
-                <a href="#simulations" className="text-[var(--primary)] font-semibold hover:underline">
-                    Next: 3D Engineering Labs ↓
-                </a>
+            {/* Bottom Baseline Rule */}
+            <div className="max-w-[1440px] w-full mx-auto pt-8 mt-8 pr-16 sm:pr-20 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-4 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground relative z-10">
+                <span>Supply Chain · Inventory Optimization · Lean Six Sigma · AI Systems</span>
+                <span className="tabular-nums">Interactive 3D · Move cursor to tilt</span>
             </div>
 
             {/* Native Dialog: 4 Specialized Resume Tracks */}
@@ -413,7 +311,7 @@ export function Hero({
                                 "Specialized 4-Tracks Modal"
                             )
                         }
-                        className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] font-mono text-[11px] font-semibold uppercase tracking-[0.14em]"
+                        className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-mono text-[11px] font-semibold uppercase tracking-[0.14em]"
                     >
                         Open Primary Resume on Drive
                         <ArrowUpRight size={14} />
@@ -438,7 +336,7 @@ export function Hero({
                         &ldquo;{ONE_PIECE_QUOTES[currentQuoteIndex].text}&rdquo;
                     </blockquote>
                     <div className="flex items-center justify-between pt-5 border-t border-[var(--border)]">
-                        <span className="font-mono text-xs uppercase tracking-[0.18em] text-[var(--primary)] font-semibold">
+                        <span className="font-mono text-xs uppercase tracking-[0.18em] text-[var(--accent)] font-semibold">
                             — {ONE_PIECE_QUOTES[currentQuoteIndex].author}
                         </span>
                         <button
@@ -446,7 +344,7 @@ export function Hero({
                             onClick={() =>
                                 setCurrentQuoteIndex((prev) => (prev + 1) % ONE_PIECE_QUOTES.length)
                             }
-                            className="px-4 py-2 rounded-full bg-[var(--surface)] border border-[var(--border-strong)] font-mono text-[11px] font-semibold uppercase tracking-[0.14em] hover:border-[var(--primary)] cursor-pointer"
+                            className="px-4 py-2 rounded-xl bg-[var(--surface)] border border-[var(--border-strong)] font-mono text-[11px] font-semibold uppercase tracking-[0.14em] hover:border-[var(--primary)] cursor-pointer"
                         >
                             Next Quote →
                         </button>

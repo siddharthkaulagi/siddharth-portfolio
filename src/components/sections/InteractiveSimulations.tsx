@@ -348,7 +348,7 @@ export function InteractiveSimulations({
                                 />
 
                                 <div className="pointer-events-none absolute top-3.5 left-4 font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
-                                    Monochrome = Demand · Sky Blue = Supply Plan · Rear Skyline = M1–M12
+                                    Copper = Demand · Sage = Supply Plan · Rear Skyline = M1–M12
                                 </div>
                             </div>
 
@@ -852,9 +852,9 @@ export function InteractiveSimulations({
                                     </span>
                                     {[
                                         { part: "01 · Fork End (Clevis)", mat: "Brushed Titanium" },
-                                        { part: "02 · Eye End (Threaded)", mat: "Anodized Sky Blue" },
-                                        { part: "03 · Knuckle Pin", mat: "Mirror Chrome" },
-                                        { part: "04 · Retaining Collar", mat: "Obsidian Alloy" },
+                                        { part: "02 · Eye End (Threaded)", mat: "Anodized Copper" },
+                                        { part: "03 · Knuckle Pin", mat: "Stainless Steel" },
+                                        { part: "04 · Retaining Collar", mat: "Brushed Brass" },
                                         { part: "05 · Taper Lock Pin", mat: "Hardened Steel" },
                                     ].map((item) => (
                                         <div

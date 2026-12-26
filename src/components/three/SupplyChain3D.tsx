@@ -75,11 +75,11 @@ function LogisticsTable({
         }
     });
 
-    const plinthColor = isDark ? "#0E131D" : "#E5ECF6";
-    const plinthRim = isDark ? "#232D3F" : "#C4D1E3";
-    const sageColor = isDark ? "#38BDF8" : "#0071E3";
-    const copperColor = isDark ? "#F8FAFC" : "#0F172A";
-    const brassColor = isDark ? "#7DD3FC" : "#0EA5E9";
+    const plinthColor = isDark ? "#171B19" : "#DCD7CC";
+    const plinthRim = isDark ? "#29302C" : "#C4BEB0";
+    const sageColor = isDark ? "#6BD4A2" : "#1F5B42";
+    const copperColor = isDark ? "#E27A54" : "#B84C27";
+    const brassColor = isDark ? "#DFBB74" : "#9C7632";
 
     const hubHeight = THREE.MathUtils.clamp(0.75 + reorderPointUnits / 360, 0.75, 1.9);
 
@@ -268,20 +268,20 @@ export function SupplyChain3D(props: SupplyChain3DProps) {
                         castShadow
                         shadow-mapSize={[512, 512]}
                     />
-                    <directionalLight position={[-6, 4, -6]} intensity={1.4} color="#38BDF8" />
+                    <directionalLight position={[-6, 4, -6]} intensity={1.2} color="#6BD4A2" />
 
                     <Environment resolution={256} frames={1}>
                         <Lightformer
                             form="rect"
-                            intensity={2.5}
-                            color="#FFFFFF"
+                            intensity={2.4}
+                            color="#FFF6E5"
                             position={[0, 8, 2]}
                             rotation={[Math.PI / 2, 0, 0]}
                             scale={[18, 18, 1]}
                         />
                         <Lightformer
                             form="rect"
-                            intensity={2.1}
+                            intensity={2.0}
                             color="#FFFFFF"
                             position={[0, 2, 10]}
                             rotation={[0, Math.PI, 0]}
@@ -289,16 +289,16 @@ export function SupplyChain3D(props: SupplyChain3DProps) {
                         />
                         <Lightformer
                             form="rect"
-                            intensity={2.0}
-                            color="#7DD3FC"
+                            intensity={1.8}
+                            color="#9FE2C0"
                             position={[-8, 3, 0]}
                             rotation={[0, Math.PI / 2, 0]}
                             scale={[12, 6, 1]}
                         />
                         <Lightformer
                             form="rect"
-                            intensity={1.8}
-                            color="#E2E8F0"
+                            intensity={1.6}
+                            color="#F2B496"
                             position={[8, 2, 0]}
                             rotation={[0, -Math.PI / 2, 0]}
                             scale={[12, 6, 1]}

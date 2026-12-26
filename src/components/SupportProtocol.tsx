@@ -19,7 +19,7 @@ export function SupportProtocol() {
                 whileTap={{ scale: 0.94 }}
                 onClick={() => setIsOpen(true)}
                 aria-label="Open mental support protocol"
-                className="fixed bottom-6 right-6 z-[80] w-12 h-12 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] border border-white/25 shadow-[0_10px_30px_-8px_color-mix(in_srgb,var(--primary)_70%,transparent)] backdrop-blur-xl flex items-center justify-center group cursor-pointer"
+                className="fixed bottom-6 right-6 z-[80] w-12 h-12 rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] border border-[var(--border-strong)] shadow-xl flex items-center justify-center group cursor-pointer"
             >
                 <Heart size={19} className="group-hover:fill-current transition-all" />
             </motion.button>
