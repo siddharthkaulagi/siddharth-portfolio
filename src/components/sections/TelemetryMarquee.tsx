@@ -2,23 +2,24 @@
 
 import React from "react";
 
-const METRICS = [
-    { value: "8", label: "Supplier Nodes Modeled" },
-    { value: "320+", label: "Orders Evaluated" },
-    { value: "96.7%", label: "Order Fill Rate" },
-    { value: "94.1%", label: "On-Time Delivery" },
-    { value: "23.47x", label: "Inventory Turnover" },
-    { value: "+35%", label: "Solar Capture Gain" },
-    { value: "8.18", label: "B.E. IEM CGPA ('26)" },
+const PROFILE_HIGHLIGHTS = [
+    { value: "05", label: "Projects Built" },
+    { value: "01", label: "AI Learning Internship" },
+    { value: "02", label: "Industry Job Simulations" },
     { value: "06", label: "Verified Credentials" },
+    { value: "8.18", label: "B.E. IEM CGPA ('26)" },
+    { value: "96.0%", label: "PUC / Class XII" },
+    { value: "93.44%", label: "SSLC / 10th Grade" },
+    { value: "SCM · Ops", label: "Procurement · Lean · PM" },
+    { value: "04", label: "Core Skill Domains" },
 ];
 
 export function TelemetryMarquee({ paused }: { paused: boolean }) {
-    const items = [...METRICS, ...METRICS];
+    const items = [...PROFILE_HIGHLIGHTS, ...PROFILE_HIGHLIGHTS];
 
     return (
         <div
-            aria-label="Key engineering metrics"
+            aria-label="Profile highlights marquee"
             className="relative overflow-hidden border-y border-[var(--border)] bg-[var(--card)] py-5"
         >
             <div
