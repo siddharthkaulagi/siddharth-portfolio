@@ -57,12 +57,12 @@ export function TheOptimizationReality() {
         >
             <div className="max-w-4xl mx-auto">
                 <div className="space-y-4 mb-12">
-                    <span className="eyebrow-rule">Field Notes · Unfiltered</span>
-                    <h2 className="font-headline text-4xl sm:text-5xl font-semibold tracking-[-0.03em] leading-[1] text-foreground">
-                        The Optimization Reality.
+                    <span className="eyebrow-rule">06 · Field Notes · Unfiltered</span>
+                    <h2 className="font-headline text-4xl sm:text-5xl font-bold tracking-[-0.035em] leading-[1] text-foreground">
+                        The Real Hiring Log.
                     </h2>
                     <p className="font-body text-base text-muted-foreground max-w-xl leading-relaxed">
-                        A raw, unfiltered look into the life of an Industrial Engineer navigating the modern hiring pipeline. Sarcastic? Maybe. Realistic? 100%.
+                        Industrial engineering teaches you to debug systems calmly — which helps when navigating the modern job pipeline. Honest notes below, zero corporate filter.
                     </p>
                 </div>
 

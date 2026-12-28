@@ -118,10 +118,10 @@ function KnuckleAssembly({ explode, angleDeg, wireframe, isDark }: KnuckleJoint3
         }
     });
 
-    const titaniumColor = isDark ? "#B8C0BC" : "#8E9792";
-    const copperColor = isDark ? "#BA6E50" : "#9E5136";
-    const steelColor = isDark ? "#DFE4E2" : "#C5CBC8";
-    const collarColor = isDark ? "#DFBB74" : "#A68239";
+    const titaniumColor = isDark ? "#D4D4D8" : "#A1A1AA";
+    const copperColor = isDark ? "#1A73E8" : "#1A73E8";
+    const steelColor = isDark ? "#FAFAFA" : "#E4E4E7";
+    const collarColor = isDark ? "#27272A" : "#18181B";
 
     return (
         <group rotation={[0.18, -0.35, 0]} position={[0, 0.05, 0]}>
@@ -295,11 +295,10 @@ function KnuckleAssembly({ explode, angleDeg, wireframe, isDark }: KnuckleJoint3
                 />
             </mesh>
 
-            {/* Subtle CAD Axial Datum Line when exploded */}
             {explode > 0.05 && (
                 <mesh position={[0, 0.05, 0]}>
                     <cylinderGeometry args={[0.008, 0.008, 4.4, 8]} />
-                    <meshBasicMaterial color="#6BD4A2" transparent opacity={0.45} />
+                    <meshBasicMaterial color="#8AB4F8" transparent opacity={0.55} />
                 </mesh>
             )}
         </group>
@@ -319,45 +318,17 @@ export function KnuckleJoint3D(props: KnuckleJoint3DProps) {
                     camera={{ position: [0.4, 2.5, 6.8], fov: 35 }}
                     gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
                 >
-                    <ambientLight intensity={props.isDark ? 0.58 : 0.85} />
-                    <hemisphereLight args={["#F5F7F5", "#242A27", 0.85]} />
-                    <directionalLight position={[6, 8, 5]} intensity={2.5} color="#FFF4DF" castShadow shadow-mapSize={[512, 512]} />
-                    <directionalLight position={[-6, 3, -5]} intensity={1.3} color="#6BD4A2" />
-                    <pointLight position={[0, -3, 4]} intensity={1.0} color="#E27A54" />
+                    <ambientLight intensity={props.isDark ? 0.62 : 0.88} />
+                    <hemisphereLight args={["#FFFFFF", "#27272A", 0.92]} />
+                    <directionalLight position={[6, 8, 5]} intensity={2.6} color="#FFFFFF" castShadow shadow-mapSize={[512, 512]} />
+                    <directionalLight position={[-6, 3, -5]} intensity={1.35} color="#8AB4F8" />
+                    <pointLight position={[0, -3, 4]} intensity={0.95} color="#E4E4E7" />
 
                     <Environment resolution={256} frames={1}>
-                        <Lightformer
-                            form="ring"
-                            intensity={2.6}
-                            color="#FFFFFF"
-                            position={[0, 8, 2]}
-                            rotation={[Math.PI / 2, 0, 0]}
-                            scale={16}
-                        />
-                        <Lightformer
-                            form="rect"
-                            intensity={2.2}
-                            color="#FFFFFF"
-                            position={[0, 2, 10]}
-                            rotation={[0, Math.PI, 0]}
-                            scale={[18, 10, 1]}
-                        />
-                        <Lightformer
-                            form="rect"
-                            intensity={1.8}
-                            color="#F4B293"
-                            position={[8, 1, 2]}
-                            rotation={[0, -Math.PI / 2, 0]}
-                            scale={[12, 6, 1]}
-                        />
-                        <Lightformer
-                            form="rect"
-                            intensity={1.8}
-                            color="#9FE2C0"
-                            position={[-8, 2, -2]}
-                            rotation={[0, Math.PI / 2, 0]}
-                            scale={[12, 6, 1]}
-                        />
+                        <Lightformer form="ring" intensity={2.8} color="#FFFFFF" position={[0, 8, 2]} rotation={[Math.PI / 2, 0, 0]} scale={16} />
+                        <Lightformer form="rect" intensity={2.3} color="#FFFFFF" position={[0, 2, 10]} rotation={[0, Math.PI, 0]} scale={[18, 10, 1]} />
+                        <Lightformer form="rect" intensity={2.0} color="#E4E4E7" position={[8, 1, 2]} rotation={[0, -Math.PI / 2, 0]} scale={[12, 6, 1]} />
+                        <Lightformer form="rect" intensity={2.0} color="#D2E3FC" position={[-8, 2, -2]} rotation={[0, Math.PI / 2, 0]} scale={[12, 6, 1]} />
                     </Environment>
 
                     <KnuckleAssembly {...props} />

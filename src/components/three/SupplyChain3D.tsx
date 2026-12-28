@@ -75,11 +75,11 @@ function LogisticsTable({
         }
     });
 
-    const plinthColor = isDark ? "#171B19" : "#DCD7CC";
-    const plinthRim = isDark ? "#29302C" : "#C4BEB0";
-    const sageColor = isDark ? "#6BD4A2" : "#1F5B42";
-    const copperColor = isDark ? "#E27A54" : "#B84C27";
-    const brassColor = isDark ? "#DFBB74" : "#9C7632";
+    const plinthColor = isDark ? "#121215" : "#ECEEF0";
+    const plinthRim = isDark ? "#27272A" : "#D4D4D8";
+    const sageColor = isDark ? "#8AB4F8" : "#1A73E8";
+    const copperColor = isDark ? "#FAFAFA" : "#09090B";
+    const brassColor = isDark ? "#A1A1AA" : "#52525B";
 
     const hubHeight = THREE.MathUtils.clamp(0.75 + reorderPointUnits / 360, 0.75, 1.9);
 
@@ -268,41 +268,13 @@ export function SupplyChain3D(props: SupplyChain3DProps) {
                         castShadow
                         shadow-mapSize={[512, 512]}
                     />
-                    <directionalLight position={[-6, 4, -6]} intensity={1.2} color="#6BD4A2" />
+                    <directionalLight position={[-6, 4, -6]} intensity={1.25} color="#8AB4F8" />
 
                     <Environment resolution={256} frames={1}>
-                        <Lightformer
-                            form="rect"
-                            intensity={2.4}
-                            color="#FFF6E5"
-                            position={[0, 8, 2]}
-                            rotation={[Math.PI / 2, 0, 0]}
-                            scale={[18, 18, 1]}
-                        />
-                        <Lightformer
-                            form="rect"
-                            intensity={2.0}
-                            color="#FFFFFF"
-                            position={[0, 2, 10]}
-                            rotation={[0, Math.PI, 0]}
-                            scale={[18, 10, 1]}
-                        />
-                        <Lightformer
-                            form="rect"
-                            intensity={1.8}
-                            color="#9FE2C0"
-                            position={[-8, 3, 0]}
-                            rotation={[0, Math.PI / 2, 0]}
-                            scale={[12, 6, 1]}
-                        />
-                        <Lightformer
-                            form="rect"
-                            intensity={1.6}
-                            color="#F2B496"
-                            position={[8, 2, 0]}
-                            rotation={[0, -Math.PI / 2, 0]}
-                            scale={[12, 6, 1]}
-                        />
+                        <Lightformer form="rect" intensity={2.5} color="#FFFFFF" position={[0, 8, 2]} rotation={[Math.PI / 2, 0, 0]} scale={[18, 18, 1]} />
+                        <Lightformer form="rect" intensity={2.2} color="#FFFFFF" position={[0, 2, 10]} rotation={[0, Math.PI, 0]} scale={[18, 10, 1]} />
+                        <Lightformer form="rect" intensity={1.9} color="#E4E4E7" position={[-8, 3, 0]} rotation={[0, Math.PI / 2, 0]} scale={[12, 6, 1]} />
+                        <Lightformer form="rect" intensity={1.8} color="#D2E3FC" position={[8, 2, 0]} rotation={[0, -Math.PI / 2, 0]} scale={[12, 6, 1]} />
                     </Environment>
 
                     <LogisticsTable {...props} />

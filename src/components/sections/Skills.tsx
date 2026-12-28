@@ -88,13 +88,16 @@ export function Skills() {
             <div className="max-w-[1440px] mx-auto">
                 <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12">
                     <div className="space-y-4">
-                        <span className="eyebrow-rule">Core Capabilities</span>
-                        <h2 className="font-headline text-4xl sm:text-6xl font-semibold tracking-[-0.03em] leading-[0.98] text-foreground">
-                            Technical Matrix.
+                        <span className="eyebrow-rule">04 · Capabilities</span>
+                        <h2 className="font-headline text-4xl sm:text-6xl font-bold tracking-[-0.035em] leading-[0.98] text-foreground">
+                            Tools &amp; Disciplines.
                         </h2>
+                        <p className="font-body text-base text-muted-foreground max-w-xl leading-relaxed">
+                            Organized across four practical tracks — from shop-floor lean methods to BI dashboards, vendor procurement, and AI-assisted systems.
+                        </p>
                     </div>
 
-                    <div className="inline-flex flex-wrap gap-1.5 p-1.5 rounded-2xl studio-panel self-start lg:self-auto">
+                    <div className="inline-flex flex-wrap gap-1 p-1.5 rounded-full studio-panel self-start lg:self-auto">
                         {[
                             { id: "all", label: "All Domains" },
                             { id: "scm", label: "SCM & IE" },
@@ -108,16 +111,16 @@ export function Skills() {
                                     key={tab.id}
                                     type="button"
                                     onClick={() => setActiveCategory(tab.id)}
-                                    className={`relative px-3.5 py-2 rounded-xl font-mono text-[10px] uppercase tracking-[0.14em] font-semibold cursor-pointer transition-colors ${
+                                    className={`relative px-3.5 py-2 rounded-full font-mono text-[10px] uppercase tracking-[0.14em] font-semibold cursor-pointer transition-colors ${
                                         active
-                                            ? "text-[var(--primary-foreground)]"
+                                            ? "text-[var(--background)]"
                                             : "text-muted-foreground hover:text-foreground"
                                     }`}
                                 >
                                     {active && (
                                         <motion.span
                                             layoutId="skillFilterPill"
-                                            className="absolute inset-0 rounded-xl bg-[var(--primary)]"
+                                            className="absolute inset-0 rounded-full bg-[var(--foreground)]"
                                             transition={{ type: "spring", stiffness: 380, damping: 32 }}
                                         />
                                     )}

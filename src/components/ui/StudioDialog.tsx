@@ -102,12 +102,12 @@ export function StudioDialog({
                             {eyebrow && (
                                 <span className="eyebrow-rule mb-2.5">{eyebrow}</span>
                             )}
-                            <h1
+                            <h2
                                 id={titleId}
                                 className="font-headline text-2xl sm:text-3xl font-bold tracking-tight text-foreground"
                             >
                                 {title}
-                            </h1>
+                            </h2>
                             {subtitle && (
                                 <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground mt-1.5">
                                     {subtitle}

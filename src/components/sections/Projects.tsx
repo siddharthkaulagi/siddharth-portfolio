@@ -201,13 +201,13 @@ export function Projects({
             <div className="max-w-[1440px] mx-auto">
                 <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
                     <div className="space-y-4">
-                        <span className="eyebrow-rule">Selected Engineering Works</span>
-                        <h2 className="font-headline text-4xl sm:text-6xl font-semibold tracking-[-0.03em] leading-[0.98] text-foreground">
-                            Built for Physical Scale.
+                        <span className="eyebrow-rule">02 · Selected Work</span>
+                        <h2 className="font-headline text-4xl sm:text-6xl font-bold tracking-[-0.035em] leading-[0.98] text-foreground">
+                            Systems Shipped to Scale.
                         </h2>
                     </div>
-                    <p className="font-body text-sm sm:text-base text-muted-foreground max-w-md">
-                        Photorealistic studio renders paired with every original dashboard, hardware build, and CAD model — click any project to compare both.
+                    <p className="font-body text-sm sm:text-base text-muted-foreground max-w-md leading-relaxed">
+                        Studio visual renders paired alongside the real Excel models, Power BI suites, live web apps, hardware builds, and CAD assemblies. Click any card to compare both.
                     </p>
                 </div>
 
@@ -244,12 +244,12 @@ export function Projects({
                                         quality={95}
                                         className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                                     />
-                                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/15" />
-                                    <span className="absolute top-3.5 left-3.5 font-mono text-[10px] uppercase tracking-[0.2em] text-white/90 bg-black/55 backdrop-blur-md px-2.5 py-1 rounded-md">
+                                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/15" />
+                                    <span className="absolute top-3.5 left-3.5 font-mono text-[10px] uppercase tracking-[0.2em] text-white/95 bg-black/65 backdrop-blur-sm px-2.5 py-1 rounded-full">
                                         {project.id} / 05
                                     </span>
-                                    <span className="absolute bottom-3.5 right-3.5 inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-white bg-black/60 backdrop-blur-md px-3 py-1.5 rounded-lg border border-white/15 group-hover:bg-[var(--primary)] group-hover:text-[var(--primary-foreground)] transition-colors">
-                                        Compare Original Build
+                                    <span className="absolute bottom-3.5 right-3.5 inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-white bg-black/70 backdrop-blur-sm px-3.5 py-1.5 rounded-full border border-white/20 group-hover:bg-white group-hover:text-black transition-colors">
+                                        Compare Build
                                         <ArrowUpRight size={13} />
                                     </span>
                                 </button>
@@ -326,13 +326,13 @@ export function Projects({
                 {selectedProject && (
                     <div className="space-y-6">
                         <div className="flex flex-wrap items-center justify-between gap-3">
-                            <div className="inline-flex p-1 rounded-xl bg-[var(--surface)] border border-[var(--border)]">
+                            <div className="inline-flex p-1 rounded-full bg-[var(--surface)] border border-[var(--border)]">
                                 <button
                                     type="button"
                                     onClick={() => setViewMode("studio")}
-                                    className={`px-3.5 py-1.5 rounded-lg font-mono text-[10px] uppercase tracking-[0.14em] font-semibold transition-colors cursor-pointer ${
+                                    className={`px-3.5 py-1.5 rounded-full font-mono text-[10px] uppercase tracking-[0.14em] font-semibold transition-colors cursor-pointer ${
                                         viewMode === "studio"
-                                            ? "bg-[var(--primary)] text-[var(--primary-foreground)]"
+                                            ? "bg-[var(--foreground)] text-[var(--background)]"
                                             : "text-muted-foreground hover:text-foreground"
                                     }`}
                                 >
@@ -341,13 +341,13 @@ export function Projects({
                                 <button
                                     type="button"
                                     onClick={() => setViewMode("original")}
-                                    className={`px-3.5 py-1.5 rounded-lg font-mono text-[10px] uppercase tracking-[0.14em] font-semibold transition-colors cursor-pointer ${
+                                    className={`px-3.5 py-1.5 rounded-full font-mono text-[10px] uppercase tracking-[0.14em] font-semibold transition-colors cursor-pointer ${
                                         viewMode === "original"
-                                            ? "bg-[var(--primary)] text-[var(--primary-foreground)]"
+                                            ? "bg-[var(--foreground)] text-[var(--background)]"
                                             : "text-muted-foreground hover:text-foreground"
                                     }`}
                                 >
-                                    Original Dashboard / Hardware
+                                    Original Build
                                 </button>
                             </div>
 
@@ -358,7 +358,7 @@ export function Projects({
                                         onOpenSimulation?.(selectedProject.simTab!);
                                         setSelectedProject(null);
                                     }}
-                                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[var(--secondary)] text-[var(--secondary-foreground)] font-mono text-[10px] font-semibold uppercase tracking-[0.14em] hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)] transition-colors"
+                                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] font-mono text-[10px] font-semibold uppercase tracking-[0.14em] hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)] transition-colors"
                                 >
                                     <Sliders size={13} />
                                     {selectedProject.simLabel}
@@ -381,7 +381,7 @@ export function Projects({
                                 fill
                                 sizes="(max-width: 1024px) 100vw, 820px"
                                 quality={95}
-                                className={viewMode === "studio" ? "object-cover" : "object-contain p-2 bg-[#0D100F]"}
+                                className={viewMode === "studio" ? "object-cover" : "object-contain p-2 bg-[#09090B]"}
                             />
                         </div>
 
@@ -405,7 +405,7 @@ export function Projects({
                                     href={btn.url}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-mono text-[11px] font-semibold uppercase tracking-[0.14em]"
+                                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[var(--foreground)] text-[var(--background)] font-mono text-[11px] font-semibold uppercase tracking-[0.14em] hover:opacity-86 transition-opacity"
                                 >
                                     <btn.icon size={14} />
                                     {btn.label}

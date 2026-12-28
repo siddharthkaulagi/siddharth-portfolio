@@ -157,9 +157,9 @@ function SolarRig({
         );
     });
 
-    const aluColor = isDark ? "#C4C9C5" : "#9FA7A2";
-    const brassColor = isDark ? "#DFBB74" : "#B0893D";
-    const plinthColor = isDark ? "#171B19" : "#DCD7CC";
+    const aluColor = isDark ? "#E4E4E7" : "#D4D4D8";
+    const brassColor = isDark ? "#8AB4F8" : "#1A73E8";
+    const plinthColor = isDark ? "#121215" : "#ECEEF0";
 
     // Arc geometry for sun trajectory
     const arcGeo = useMemo(() => {
@@ -184,7 +184,7 @@ function SolarRig({
 
             {/* Sun Trajectory Arc */}
             <mesh geometry={arcGeo}>
-                <meshStandardMaterial color="#E27A54" transparent opacity={0.4} roughness={0.5} />
+                <meshStandardMaterial color="#8AB4F8" transparent opacity={0.5} roughness={0.4} />
             </mesh>
 
             {/* Sun Sphere */}
@@ -214,21 +214,21 @@ function SolarRig({
             <group position={[-1.05, 0.02, 0.85]}>
                 <mesh castShadow receiveShadow>
                     <boxGeometry args={[1.18, 0.08, 0.84]} />
-                    <meshStandardMaterial color="#184734" roughness={0.42} metalness={0.3} />
+                    <meshStandardMaterial color="#18181B" roughness={0.38} metalness={0.42} />
                 </mesh>
                 <mesh position={[-0.15, 0.07, 0]}>
                     <boxGeometry args={[0.36, 0.06, 0.24]} />
-                    <meshStandardMaterial color="#1A1D1B" roughness={0.35} metalness={0.6} />
+                    <meshStandardMaterial color="#09090B" roughness={0.35} metalness={0.6} />
                 </mesh>
                 <mesh position={[0.46, 0.1, -0.18]}>
                     <boxGeometry args={[0.22, 0.14, 0.26]} />
-                    <meshStandardMaterial color="#C5CBD0" metalness={0.9} roughness={0.22} />
+                    <meshStandardMaterial color="#E4E4E7" metalness={0.9} roughness={0.2} />
                 </mesh>
                 <mesh position={[0.32, 0.07, 0.2]}>
                     <cylinderGeometry args={[0.04, 0.04, 0.06, 12]} />
                     <meshStandardMaterial
-                        color={pumpActive ? "#E27A54" : "#6BD4A2"}
-                        emissive={pumpActive ? "#E27A54" : "#6BD4A2"}
+                        color={pumpActive ? "#8AB4F8" : "#FAFAFA"}
+                        emissive={pumpActive ? "#1A73E8" : "#D4D4D8"}
                         emissiveIntensity={1.6}
                     />
                 </mesh>
@@ -239,41 +239,38 @@ function SolarRig({
                 {/* Base Flange */}
                 <mesh position={[0, 0.08, 0]} castShadow receiveShadow>
                     <cylinderGeometry args={[0.72, 0.78, 0.16, 32]} />
-                    <meshStandardMaterial color={aluColor} metalness={0.88} roughness={0.28} />
+                    <meshStandardMaterial color={aluColor} metalness={0.84} roughness={0.26} />
                 </mesh>
                 {/* Upright Column */}
                 <mesh position={[0, 0.65, 0]} castShadow receiveShadow>
                     <cylinderGeometry args={[0.2, 0.26, 1.05, 24]} />
-                    <meshStandardMaterial color={aluColor} metalness={0.88} roughness={0.26} />
+                    <meshStandardMaterial color={aluColor} metalness={0.84} roughness={0.25} />
                 </mesh>
-                {/* Brass Servo Gear Housing */}
+                {/* Cobalt Servo Gear Housing */}
                 <mesh position={[0, 1.18, 0.22]} rotation={[Math.PI / 2, 0, 0]} castShadow>
                     <cylinderGeometry args={[0.24, 0.24, 0.28, 24]} />
-                    <meshStandardMaterial color={brassColor} metalness={0.92} roughness={0.24} />
+                    <meshStandardMaterial color={brassColor} metalness={0.78} roughness={0.24} />
                 </mesh>
                 <mesh position={[0, 1.18, -0.15]} rotation={[Math.PI / 2, 0, 0]} castShadow>
                     <boxGeometry args={[0.36, 0.36, 0.42]} />
-                    <meshStandardMaterial color="#232825" metalness={0.7} roughness={0.32} />
+                    <meshStandardMaterial color="#18181B" metalness={0.7} roughness={0.32} />
                 </mesh>
 
                 {/* Pivoting Solar Panel Assembly */}
                 <group ref={panelPivotRef} position={[0, 1.32, 0]}>
-                    {/* Anodized Aluminum Frame */}
                     <mesh position={[0, 0.12, 0]} castShadow receiveShadow>
                         <boxGeometry args={[2.35, 0.09, 1.56]} />
-                        <meshStandardMaterial color={aluColor} metalness={0.9} roughness={0.25} />
+                        <meshStandardMaterial color={aluColor} metalness={0.88} roughness={0.22} />
                     </mesh>
-                    {/* Monocrystalline Silicon Cell Surface */}
                     <mesh position={[0, 0.172, 0]} rotation={[-Math.PI / 2, 0, 0]}>
                         <planeGeometry args={[2.22, 1.44]} />
                         <meshStandardMaterial
                             map={solarTex ?? undefined}
-                            color={solarTex ? "#FFFFFF" : "#152B4A"}
+                            color={solarTex ? "#FFFFFF" : "#18181B"}
                             metalness={0.55}
                             roughness={0.18}
                         />
                     </mesh>
-                    {/* East & West LDR Light Sensor Pods */}
                     <mesh position={[-1.18, 0.18, 0]}>
                         <cylinderGeometry args={[0.06, 0.07, 0.12, 16]} />
                         <meshStandardMaterial color={brassColor} metalness={0.8} roughness={0.25} />
@@ -289,34 +286,31 @@ function SolarRig({
             <group position={[2.25, 0, 0]}>
                 <mesh position={[0, 0.16, 0]} castShadow receiveShadow>
                     <boxGeometry args={[2.1, 0.34, 2.2]} />
-                    <meshStandardMaterial color="#252A27" roughness={0.55} metalness={0.35} />
+                    <meshStandardMaterial color="#18181B" roughness={0.55} metalness={0.35} />
                 </mesh>
                 <mesh position={[0, 0.34, 0]} receiveShadow>
                     <boxGeometry args={[1.92, 0.08, 2.02]} />
                     <meshStandardMaterial color={soilColor} roughness={0.95} metalness={0.0} />
                 </mesh>
-                {/* Row Sprout Indicators */}
                 {[-0.55, 0, 0.55].map((z) => (
                     <group key={z}>
                         {[-0.5, 0, 0.5].map((x) => (
                             <mesh key={x} position={[x, 0.45, z]} castShadow>
                                 <coneGeometry args={[0.09, 0.22, 6]} />
                                 <meshStandardMaterial
-                                    color={soilMoisture < 38 ? "#B38A42" : "#4EA875"}
-                                    roughness={0.7}
+                                    color={soilMoisture < 38 ? "#71717A" : "#8AB4F8"}
+                                    roughness={0.55}
                                 />
                             </mesh>
                         ))}
                     </group>
                 ))}
-                {/* Copper Irrigation Manifold Pipe */}
                 <mesh position={[-0.95, 0.62, 0]} rotation={[Math.PI / 2, 0, 0]} castShadow>
                     <cylinderGeometry args={[0.045, 0.045, 1.9, 16]} />
-                    <meshStandardMaterial color="#C87551" metalness={0.88} roughness={0.26} />
+                    <meshStandardMaterial color="#E4E4E7" metalness={0.9} roughness={0.22} />
                 </mesh>
             </group>
 
-            {/* Animated Drip Spray Particles */}
             <IrrigationDrops active={pumpActive} />
         </group>
     );
@@ -335,34 +329,13 @@ export function SolarTracker3D(props: SolarTracker3DProps) {
                     camera={{ position: [1.4, 3.4, 7.2], fov: 37 }}
                     gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
                 >
-                    <ambientLight intensity={props.isDark ? 0.55 : 0.8} />
-                    <hemisphereLight args={["#EEF3F6", "#2E2720", 0.85]} />
+                    <ambientLight intensity={props.isDark ? 0.6 : 0.85} />
+                    <hemisphereLight args={["#FFFFFF", "#27272A", 0.9]} />
 
                     <Environment resolution={256} frames={1}>
-                        <Lightformer
-                            form="rect"
-                            intensity={2.2}
-                            color="#FFF6E5"
-                            position={[0, 8, 2]}
-                            rotation={[Math.PI / 2, 0, 0]}
-                            scale={[18, 18, 1]}
-                        />
-                        <Lightformer
-                            form="rect"
-                            intensity={1.9}
-                            color="#FFFFFF"
-                            position={[0, 2, 10]}
-                            rotation={[0, Math.PI, 0]}
-                            scale={[18, 10, 1]}
-                        />
-                        <Lightformer
-                            form="rect"
-                            intensity={1.5}
-                            color="#9FE2C0"
-                            position={[-8, 2, 0]}
-                            rotation={[0, Math.PI / 2, 0]}
-                            scale={[12, 6, 1]}
-                        />
+                        <Lightformer form="rect" intensity={2.5} color="#FFFFFF" position={[0, 8, 2]} rotation={[Math.PI / 2, 0, 0]} scale={[18, 18, 1]} />
+                        <Lightformer form="rect" intensity={2.2} color="#FFFFFF" position={[0, 2, 10]} rotation={[0, Math.PI, 0]} scale={[18, 10, 1]} />
+                        <Lightformer form="rect" intensity={1.8} color="#D2E3FC" position={[-8, 2, 0]} rotation={[0, Math.PI / 2, 0]} scale={[12, 6, 1]} />
                     </Environment>
 
                     <SolarRig {...props} />

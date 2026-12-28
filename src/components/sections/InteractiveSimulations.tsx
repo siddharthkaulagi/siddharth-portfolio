@@ -248,20 +248,20 @@ export function InteractiveSimulations({
                 <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12">
                     <div className="space-y-4">
                         <span className="eyebrow-rule">
-                            Interactive 3D Engineering Lab
+                            01 · Interactive 3D Labs
                         </span>
-                        <h2 className="font-headline text-4xl sm:text-6xl font-semibold tracking-[-0.03em] leading-[0.98] text-foreground">
-                            Live Digital Twins.
+                        <h2 className="font-headline text-4xl sm:text-6xl font-bold tracking-[-0.035em] leading-[0.98] text-foreground">
+                            Test the Models Live.
                         </h2>
                         <p className="font-body text-base text-muted-foreground max-w-2xl leading-relaxed">
-                            Drag to orbit in 3D, click vendor towers, slide the sun across the sky, or explode the machined knuckle joint along its SolidWorks assembly axes.
+                            Stress-test supply chain parameters across 8 vendor nodes, move the sun over the dual-axis solar rig, or explode the SolidWorks knuckle joint assembly right in the browser.
                         </p>
                     </div>
 
                     <div
                         role="tablist"
                         aria-label="3D simulation selector"
-                        className="inline-flex flex-wrap lg:flex-nowrap shrink-0 gap-1.5 p-1.5 rounded-2xl studio-panel self-start lg:self-auto"
+                        className="inline-flex flex-wrap lg:flex-nowrap shrink-0 gap-1 p-1.5 rounded-full studio-panel self-start lg:self-auto"
                     >
                         {tabs.map((tab) => {
                             const Icon = tab.icon;
@@ -273,22 +273,22 @@ export function InteractiveSimulations({
                                     type="button"
                                     aria-selected={active}
                                     onClick={() => handleTabChange(tab.id)}
-                                    className={`relative px-4 py-2.5 rounded-xl font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.12em] font-semibold flex items-center gap-2 whitespace-nowrap transition-colors cursor-pointer ${
+                                    className={`relative px-4 py-2.5 rounded-full font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.12em] font-semibold flex items-center gap-2 whitespace-nowrap transition-colors cursor-pointer ${
                                         active
-                                            ? "text-[var(--primary-foreground)]"
+                                            ? "text-[var(--background)]"
                                             : "text-muted-foreground hover:text-foreground"
                                     }`}
                                 >
                                     {active && (
                                         <motion.span
                                             layoutId="simActiveTab"
-                                            className="absolute inset-0 rounded-xl bg-[var(--primary)]"
+                                            className="absolute inset-0 rounded-full bg-[var(--foreground)]"
                                             transition={{ type: "spring", stiffness: 380, damping: 32 }}
                                         />
                                     )}
                                     <span className="relative z-10 flex items-center gap-2">
                                         <Icon size={14} />
-                                        <span className="opacity-70">{tab.index}</span>
+                                        <span className="opacity-65">{tab.index}</span>
                                         <span>{tab.label}</span>
                                     </span>
                                 </button>
@@ -348,7 +348,7 @@ export function InteractiveSimulations({
                                 />
 
                                 <div className="pointer-events-none absolute top-3.5 left-4 font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
-                                    Copper = Demand · Sage = Supply Plan · Rear Skyline = M1–M12
+                                    Monochrome = Demand · Cobalt = Supply Plan · Rear Skyline = M1–M12
                                 </div>
                             </div>
 
@@ -852,9 +852,9 @@ export function InteractiveSimulations({
                                     </span>
                                     {[
                                         { part: "01 · Fork End (Clevis)", mat: "Brushed Titanium" },
-                                        { part: "02 · Eye End (Threaded)", mat: "Anodized Copper" },
-                                        { part: "03 · Knuckle Pin", mat: "Stainless Steel" },
-                                        { part: "04 · Retaining Collar", mat: "Brushed Brass" },
+                                        { part: "02 · Eye End (Threaded)", mat: "Anodized Cobalt" },
+                                        { part: "03 · Knuckle Pin", mat: "Mirror Chrome" },
+                                        { part: "04 · Retaining Collar", mat: "Obsidian Alloy" },
                                         { part: "05 · Taper Lock Pin", mat: "Hardened Steel" },
                                     ].map((item) => (
                                         <div

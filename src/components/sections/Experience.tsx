@@ -64,10 +64,13 @@ export function Experience() {
             <div className="max-w-[1440px] mx-auto">
                 <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12">
                     <div className="space-y-4">
-                        <span className="eyebrow-rule">Field Experience &amp; Simulations</span>
-                        <h2 className="font-headline text-4xl sm:text-6xl font-semibold tracking-[-0.03em] leading-[0.98] text-foreground">
-                            Applied Track Record.
+                        <span className="eyebrow-rule">03 · Experience &amp; Simulations</span>
+                        <h2 className="font-headline text-4xl sm:text-6xl font-bold tracking-[-0.035em] leading-[0.98] text-foreground">
+                            Hands-On Track Record.
                         </h2>
+                        <p className="font-body text-base text-muted-foreground max-w-xl leading-relaxed">
+                            Virtual industry simulations and an AI engineering internship covering aerospace BOMs, enterprise operations, and modern Python/LLM pipelines.
+                        </p>
                     </div>
 
                     <a
@@ -75,10 +78,10 @@ export function Experience() {
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={handleResumeClick}
-                        className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[var(--foreground)] text-[var(--background)] font-mono text-[11px] font-semibold uppercase tracking-[0.14em] hover:opacity-88 transition-opacity self-start lg:self-auto"
+                        className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[var(--foreground)] text-[var(--background)] font-mono text-[11px] font-semibold uppercase tracking-[0.14em] hover:opacity-86 transition-opacity self-start lg:self-auto"
                     >
                         <FileText size={15} />
-                        Download Official Resume
+                        Download Resume
                     </a>
                 </div>
 
@@ -94,7 +97,7 @@ export function Experience() {
                             key={stat.label}
                             className="studio-panel rounded-2xl px-6 py-5 flex flex-col gap-1"
                         >
-                            <span className="font-headline text-3xl sm:text-4xl font-semibold text-foreground tracking-tight">
+                            <span className="font-headline text-3xl sm:text-4xl font-bold text-foreground tracking-tight">
                                 {stat.value}
                             </span>
                             <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
@@ -105,7 +108,7 @@ export function Experience() {
                 </div>
 
                 {/* Animated Filter Tabs */}
-                <div className="inline-flex flex-wrap gap-1.5 p-1.5 rounded-2xl studio-panel mb-10">
+                <div className="inline-flex flex-wrap gap-1 p-1.5 rounded-full studio-panel mb-10">
                     {filters.map((f) => {
                         const active = filter === f.key;
                         return (
@@ -113,14 +116,14 @@ export function Experience() {
                                 key={f.key}
                                 type="button"
                                 onClick={() => setFilter(f.key)}
-                                className={`relative px-4 py-2 rounded-xl font-mono text-[11px] uppercase tracking-[0.12em] font-semibold cursor-pointer transition-colors ${
-                                    active ? "text-[var(--primary-foreground)]" : "text-muted-foreground hover:text-foreground"
+                                className={`relative px-4 py-2 rounded-full font-mono text-[11px] uppercase tracking-[0.12em] font-semibold cursor-pointer transition-colors ${
+                                    active ? "text-[var(--background)]" : "text-muted-foreground hover:text-foreground"
                                 }`}
                             >
                                 {active && (
                                     <motion.span
                                         layoutId="expFilterPill"
-                                        className="absolute inset-0 rounded-xl bg-[var(--primary)]"
+                                        className="absolute inset-0 rounded-full bg-[var(--foreground)]"
                                         transition={{ type: "spring", stiffness: 380, damping: 32 }}
                                     />
                                 )}

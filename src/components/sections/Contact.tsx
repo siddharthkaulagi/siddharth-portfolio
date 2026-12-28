@@ -69,10 +69,13 @@ export function Contact() {
         >
             <div className="max-w-[1440px] mx-auto">
                 <div className="space-y-4 mb-14">
-                    <span className="eyebrow-rule">Direct Uplink · Resend Powered</span>
-                    <h2 className="font-headline text-4xl sm:text-6xl font-semibold tracking-[-0.03em] leading-[0.98] text-foreground">
-                        Let&apos;s Engineer Something Useful.
+                    <span className="eyebrow-rule">07 · Contact · Resend Powered</span>
+                    <h2 className="font-headline text-4xl sm:text-6xl font-bold tracking-[-0.035em] leading-[0.98] text-foreground">
+                        Start a Conversation.
                     </h2>
+                    <p className="font-body text-base text-muted-foreground max-w-xl leading-relaxed">
+                        Hiring for Supply Chain, Operations, Procurement, or Analytics roles — or want to compare notes on a build? Send a message directly to my inbox.
+                    </p>
                 </div>
 
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
@@ -216,7 +219,7 @@ export function Contact() {
                             <button
                                 type="submit"
                                 disabled={loading}
-                                className="w-full py-4 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-mono text-xs font-semibold uppercase tracking-[0.18em] hover:opacity-92 transition-opacity flex items-center justify-center gap-2.5 disabled:opacity-50 cursor-pointer"
+                                className="w-full py-4 rounded-full bg-[var(--foreground)] text-[var(--background)] font-mono text-xs font-semibold uppercase tracking-[0.18em] hover:opacity-86 transition-opacity flex items-center justify-center gap-2.5 disabled:opacity-50 cursor-pointer"
                             >
                                 {loading ? "Transmitting via Resend..." : "Send Message"}
                                 <Send size={15} />
@@ -228,7 +231,7 @@ export function Contact() {
                                         initial={{ opacity: 0, y: 6 }}
                                         animate={{ opacity: 1, y: 0 }}
                                         exit={{ opacity: 0 }}
-                                        className="p-4 rounded-xl bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--primary)]/30 font-mono text-[11px] uppercase tracking-[0.14em] font-semibold flex items-center justify-center gap-2"
+                                        className="p-4 rounded-2xl bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--primary)]/30 font-mono text-[11px] uppercase tracking-[0.14em] font-semibold flex items-center justify-center gap-2"
                                     >
                                         <CheckCircle2 size={15} />
                                         Message sent successfully via Resend
@@ -239,7 +242,7 @@ export function Contact() {
                                         initial={{ opacity: 0, y: 6 }}
                                         animate={{ opacity: 1, y: 0 }}
                                         exit={{ opacity: 0 }}
-                                        className="p-4 rounded-xl bg-[var(--accent)]/15 text-[var(--accent)] border border-[var(--accent)]/30 font-mono text-[11px] tracking-[0.04em] font-semibold flex items-center justify-center gap-2 text-center"
+                                        className="p-4 rounded-2xl bg-red-500/10 text-red-700 dark:text-red-400 border border-red-500/30 font-mono text-[11px] tracking-[0.04em] font-semibold flex items-center justify-center gap-2 text-center"
                                     >
                                         <XCircle size={15} className="shrink-0" />
                                         <span>{errorMessage}</span>

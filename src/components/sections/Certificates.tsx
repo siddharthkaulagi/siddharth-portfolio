@@ -78,19 +78,22 @@ export function Certificates() {
             <div className="max-w-[1440px] mx-auto">
                 <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
                     <div className="space-y-4">
-                        <span className="eyebrow-rule">Verified Accreditations · 06 Total</span>
-                        <h2 className="font-headline text-4xl sm:text-6xl font-semibold tracking-[-0.03em] leading-[0.98] text-foreground">
-                            Credentials Archive.
+                        <span className="eyebrow-rule">05 · Credentials · 06 Verified</span>
+                        <h2 className="font-headline text-4xl sm:text-6xl font-bold tracking-[-0.035em] leading-[0.98] text-foreground">
+                            Proof on File.
                         </h2>
+                        <p className="font-body text-base text-muted-foreground max-w-xl leading-relaxed">
+                            Every certificate links directly to the verified source PDF in Google Drive — spanning Lean Six Sigma, SAP S/4HANA, GE Aerospace, Goldman Sachs, Tata, and Innomatics.
+                        </p>
                     </div>
 
                     <a
                         href={MASTER_CERTIFICATES_FOLDER}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[var(--surface)] border border-[var(--border-strong)] font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-foreground hover:border-[var(--primary)] transition-colors self-start md:self-auto"
+                        className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[var(--foreground)] text-[var(--background)] font-mono text-[11px] font-semibold uppercase tracking-[0.14em] hover:opacity-86 transition-opacity self-start md:self-auto"
                     >
-                        <FolderOpen size={15} className="text-[var(--primary)]" />
+                        <FolderOpen size={15} />
                         Open Drive Folder
                         <ArrowUpRight size={13} />
                     </a>

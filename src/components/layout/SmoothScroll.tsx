@@ -30,6 +30,14 @@ export function SmoothScroll() {
       if (!section) return;
 
       e.preventDefault();
+      if (href === "#about" || href === "#hero") {
+        lenis.scrollTo(0, {
+          duration: 1.1,
+          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        });
+        return;
+      }
+
       lenis.scrollTo(section, {
         offset: ANCHOR_OFFSET,
         duration: 1.4,

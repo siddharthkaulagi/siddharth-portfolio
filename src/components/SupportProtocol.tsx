@@ -18,18 +18,18 @@ export function SupportProtocol() {
                 whileHover={{ scale: 1.06 }}
                 whileTap={{ scale: 0.94 }}
                 onClick={() => setIsOpen(true)}
-                aria-label="Open mental support protocol"
-                className="fixed bottom-6 right-6 z-[80] w-12 h-12 rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] border border-[var(--border-strong)] shadow-xl flex items-center justify-center group cursor-pointer"
+                aria-label="Open motivation & reset card"
+                className="fixed bottom-6 right-6 z-[80] w-12 h-12 rounded-full bg-[var(--foreground)] text-[var(--background)] border border-[var(--border-strong)] shadow-xl flex items-center justify-center group cursor-pointer"
             >
-                <Heart size={19} className="group-hover:fill-current transition-all" />
+                <Heart size={18} className="group-hover:fill-current transition-all" />
             </motion.button>
 
             <StudioDialog
                 open={isOpen}
                 onClose={() => setIsOpen(false)}
                 titleId="support-dialog-title"
-                eyebrow="Mental Support Protocol"
-                title="Take a deep breath, Siddharth."
+                eyebrow="Pause & Reset"
+                title="Keep building, Siddharth."
                 maxWidthClass="max-w-xl"
             >
                 <div className="space-y-5">
@@ -43,22 +43,22 @@ export function SupportProtocol() {
                             className="object-cover"
                         />
                     </div>
-                    <p className="font-body text-base text-muted-foreground leading-relaxed italic flex items-start gap-2.5">
+                    <p className="font-body text-base text-muted-foreground leading-relaxed flex items-start gap-2.5">
                         <Sparkles size={18} className="text-[var(--primary)] shrink-0 mt-1" />
                         <span>
-                            &ldquo;Sometimes the system needs to reset. It&apos;s not a bug, it&apos;s a feature. Keep your spirits up as you optimize the world.&rdquo;
+                            Every strong system hits bottlenecks before it scales. Step back, breathe, iterate, and keep shipping.
                         </span>
                     </p>
                     <div className="pt-4 border-t border-[var(--border)] flex items-center justify-between">
                         <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--primary)] font-semibold">
-                            Happiness Level: Optimal
+                            Status: Ready to Iterate
                         </span>
                         <button
                             type="button"
                             onClick={() => setIsOpen(false)}
-                            className="px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-mono text-[11px] font-semibold uppercase tracking-[0.14em] cursor-pointer"
+                            className="px-4 py-2 rounded-full bg-[var(--foreground)] text-[var(--background)] font-mono text-[11px] font-semibold uppercase tracking-[0.14em] cursor-pointer"
                         >
-                            I&apos;m Refueled
+                            Back to Portfolio
                         </button>
                     </div>
                 </div>

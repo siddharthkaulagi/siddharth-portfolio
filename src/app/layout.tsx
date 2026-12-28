@@ -1,14 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
+import { Plus_Jakarta_Sans, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { SupportProtocol } from "@/components/SupportProtocol";
 
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
+const plusJakarta = Plus_Jakarta_Sans({
+  variable: "--font-display",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700", "800"],
 });
 
 const inter = Inter({
@@ -24,15 +24,15 @@ const jetbrainsMono = JetBrains_Mono({
 export const viewport: Viewport = {
   colorScheme: "dark light",
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#0B0D0C" },
-    { media: "(prefers-color-scheme: light)", color: "#F2EFE8" },
+    { media: "(prefers-color-scheme: dark)", color: "#09090B" },
+    { media: "(prefers-color-scheme: light)", color: "#FAFAFA" },
   ],
 };
 
 export const metadata: Metadata = {
-  title: "Siddharth R Kaulagi | Industrial Engineering & 3D Supply Chain Systems",
+  title: "Siddharth R Kaulagi — Industrial Engineering & Supply Chain Systems",
   description:
-    "Portfolio of Siddharth R Kaulagi — 2026 B.E. Industrial Engineering & Management Graduate from BMSCE Bengaluru. Interactive 3D digital twins, supply chain analytics, procurement, Lean Six Sigma, and AI-assisted platforms.",
+    "Siddharth R Kaulagi is a 2026 B.E. Industrial Engineering & Management graduate from BMSCE Bengaluru specializing in supply chain analytics, inventory optimization, procurement, Lean Six Sigma, and interactive 3D digital twins.",
 };
 
 export default function RootLayout({
@@ -46,7 +46,7 @@ export default function RootLayout({
         <meta name="color-scheme" content="dark light" />
       </head>
       <body
-        className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} antialiased`}
+        className={`${plusJakarta.variable} ${inter.variable} ${jetbrainsMono.variable} antialiased`}
       >
         <ThemeProvider
           attribute="class"

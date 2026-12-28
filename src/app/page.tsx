@@ -3,11 +3,10 @@
 import React, { useState, useSyncExternalStore } from "react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Hero } from "@/components/sections/Hero";
-import { TelemetryMarquee } from "@/components/sections/TelemetryMarquee";
 import { InteractiveSimulations, type SimTab } from "@/components/sections/InteractiveSimulations";
+import { TelemetryMarquee } from "@/components/sections/TelemetryMarquee";
 import { Projects } from "@/components/sections/Projects";
 import { Experience } from "@/components/sections/Experience";
-import { About } from "@/components/sections/About";
 import { Skills } from "@/components/sections/Skills";
 import { Certificates } from "@/components/sections/Certificates";
 import { TheOptimizationReality } from "@/components/sections/TheOptimizationReality";
@@ -47,40 +46,44 @@ export default function Home() {
             />
 
             <main>
+                {/* About Me Landing Page */}
                 <Hero
                     onTerminalOpen={() => setIsTerminalOpen(true)}
                     motionPaused={motionPaused}
                 />
-                <TelemetryMarquee paused={motionPaused} />
+
+                {/* 3D Engineering Labs directly below About */}
                 <InteractiveSimulations
                     activeSimTab={activeSimTab}
                     setActiveSimTab={setActiveSimTab}
                     motionPaused={motionPaused}
                 />
+
+                <TelemetryMarquee paused={motionPaused} />
+
                 <Projects
                     onOpenSimulation={(tab) => {
                         setActiveSimTab(tab);
                     }}
                 />
                 <Experience />
-                <About />
                 <Skills />
                 <Certificates />
                 <TheOptimizationReality />
                 <Contact />
             </main>
 
-            <footer className="border-t border-[var(--border)] bg-[var(--surface)] px-4 sm:px-8 lg:px-14 pt-10 pb-20 sm:pr-24">
+            <footer className="border-t border-[var(--border)] bg-[var(--card)] px-4 sm:px-8 lg:px-14 pt-10 pb-20 sm:pr-24">
                 <div className="max-w-[1440px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
                     <span>© 2026 Siddharth R Kaulagi · B.E. Industrial Engineering &amp; Management</span>
                     <div className="flex items-center gap-6">
-                        <a href="#hero" className="hover:text-[var(--primary)] transition-colors">
+                        <a href="#about" className="hover:text-foreground transition-colors">
                             Back to Top ↑
                         </a>
                         <button
                             type="button"
                             onClick={() => setIsTerminalOpen(true)}
-                            className="hover:text-[var(--primary)] transition-colors uppercase cursor-pointer"
+                            className="hover:text-foreground transition-colors uppercase cursor-pointer"
                         >
                             SID_OS Terminal
                         </button>
