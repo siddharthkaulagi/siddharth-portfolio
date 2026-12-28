@@ -92,7 +92,7 @@ export function About() {
                             <p className="font-body text-base sm:text-lg text-muted-foreground leading-relaxed">
                                 Focused on{" "}
                                 <span className="text-[var(--primary)] font-medium">supply chain orchestration</span>,{" "}
-                                <span className="text-[var(--accent)] font-medium">inventory optimization (ABC/XYZ/FSN &amp; PFEP)</span>,{" "}
+                                <span className="text-[var(--accent)] font-medium">inventory optimization (ABC/XYZ/FSN)</span>,{" "}
                                 <strong className="text-foreground font-medium">Lean Six Sigma</strong>,{" "}
                                 <strong className="text-foreground font-medium">Project Management</strong>, and{" "}
                                 <span className="text-[var(--primary)] font-medium">AI-Assisted Decision Systems</span>.

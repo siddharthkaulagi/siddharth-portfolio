@@ -25,7 +25,7 @@ function getReducedMotionSnapshot() {
 
 export default function Home() {
     const [isTerminalOpen, setIsTerminalOpen] = useState(false);
-    const [activeSimTab, setActiveSimTab] = useState<SimTab>("scm");
+    const [activeSimTab, setActiveSimTab] = useState<SimTab>("iot");
     const prefersReducedMotion = useSyncExternalStore(
         subscribeReducedMotion,
         getReducedMotionSnapshot,

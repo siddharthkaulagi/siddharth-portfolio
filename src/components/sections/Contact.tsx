@@ -73,8 +73,8 @@ export function Contact() {
                     <h2 className="font-headline text-4xl sm:text-6xl font-bold tracking-[-0.035em] leading-[0.98] text-foreground">
                         Start a Conversation.
                     </h2>
-                    <p className="font-body text-base text-muted-foreground max-w-xl leading-relaxed">
-                        Hiring for Supply Chain, Operations, Procurement, or Analytics roles — or want to compare notes on a build? Send a message directly to my inbox.
+                    <p className="font-body text-base text-muted-foreground max-w-2xl leading-relaxed">
+                        Open to roles in Supply Chain, Operations, Procurement, Analytics, Industrial Engineering, Lean Manufacturing, and Project &amp; Program Management — send a message straight to my inbox.
                     </p>
                 </div>
 

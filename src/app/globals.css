@@ -184,6 +184,94 @@ h1, h2, h3, h4, h5, h6 {
   transition: border-color 0.25s ease, background-color 0.3s ease, box-shadow 0.25s ease;
 }
 
+/* Apple Dynamic Island–style Opaque Smoked-Glass Floating Bar + Slow White Edge Beam */
+@keyframes island-beam-sweep {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.dynamic-island-nav {
+  position: relative;
+  overflow: hidden;
+  /* Opaque smoked surface so dotted grid background does NOT bleed through */
+  background: linear-gradient(180deg, #FBFBFD 0%, #F1F3F6 100%);
+  border: 1px solid rgba(9, 9, 11, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(9, 9, 11, 0.06),
+    0 14px 40px -16px rgba(9, 9, 11, 0.22);
+}
+
+.dark .dynamic-island-nav {
+  background: linear-gradient(180deg, #16161A 0%, #09090C 100%);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.04),
+    0 20px 54px -20px rgba(0, 0, 0, 0.88);
+}
+
+/* Fine edge-to-edge moving white light beam along top & bottom hairlines */
+.dynamic-island-nav::before,
+.dynamic-island-nav::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 45%;
+  height: 1px;
+  pointer-events: none;
+  z-index: 20;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.15) 25%,
+    rgba(255, 255, 255, 0.95) 50%,
+    rgba(255, 255, 255, 0.15) 75%,
+    transparent 100%
+  );
+  transform: translateX(-120%);
+}
+
+:root:not(.dark) .dynamic-island-nav::before,
+:root:not(.dark) .dynamic-island-nav::after {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(9, 9, 11, 0.08) 25%,
+    rgba(9, 9, 11, 0.55) 50%,
+    rgba(255, 255, 255, 0.95) 52%,
+    rgba(9, 9, 11, 0.08) 78%,
+    transparent 100%
+  );
+}
+
+.dynamic-island-nav::before {
+  top: 0;
+}
+
+.dynamic-island-nav::after {
+  bottom: 0;
+  opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dynamic-island-nav::before {
+    animation: island-beam-sweep 6.8s ease-in-out infinite;
+  }
+  .dynamic-island-nav::after {
+    animation: island-beam-sweep 6.8s ease-in-out 3.4s infinite;
+  }
+}
+
+[data-motion="paused"] .dynamic-island-nav::before,
+[data-motion="paused"] .dynamic-island-nav::after {
+  animation-play-state: paused !important;
+}
+
 /* Clean Google-style Monospaced Eyebrow with Dot Indicator */
 .eyebrow-rule {
   display: inline-flex;

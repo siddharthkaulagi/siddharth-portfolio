@@ -95,7 +95,7 @@ export function InteractiveSimulations({
 }) {
     const { resolvedTheme } = useTheme();
     const mounted = useSyncExternalStore(subscribeNoop, () => true, () => false);
-    const [internalTab, setInternalTab] = useState<SimTab>("scm");
+    const [internalTab, setInternalTab] = useState<SimTab>("iot");
     const currentTab = activeSimTab ?? internalTab;
     const handleTabChange = (t: SimTab) => {
         setInternalTab(t);
@@ -186,6 +186,18 @@ export function InteractiveSimulations({
     const [cloudCover, setCloudCover] = useState<number>(12);
     const [soilMoisture, setSoilMoisture] = useState<number>(32);
     const [ambientTemp, setAmbientTemp] = useState<number>(31);
+    const [solarExplode, setSolarExplode] = useState<number>(0);
+    const [solarAutoCycle, setSolarAutoCycle] = useState<boolean>(false);
+
+    useEffect(() => {
+        if (!solarAutoCycle || motionPaused || currentTab !== "iot") return;
+        let t = 0;
+        const timer = setInterval(() => {
+            t += 0.08;
+            setSolarExplode(+(0.5 - 0.5 * Math.cos(t)).toFixed(2));
+        }, 60);
+        return () => clearInterval(timer);
+    }, [solarAutoCycle, motionPaused, currentTab]);
 
     useEffect(() => {
         if (!autoOrbit || motionPaused || currentTab !== "iot") return;
@@ -231,11 +243,23 @@ export function InteractiveSimulations({
     const [cadExplode, setCadExplode] = useState<number>(0.35);
     const [cadAngle, setCadAngle] = useState<number>(0);
     const [cadWireframe, setCadWireframe] = useState<boolean>(false);
+    const [cadAutoCycle, setCadAutoCycle] = useState<boolean>(false);
+
+    useEffect(() => {
+        if (!cadAutoCycle || motionPaused || currentTab !== "cad") return;
+        let t = 0;
+        const timer = setInterval(() => {
+            t += 0.075;
+            setCadExplode(+(0.5 - 0.5 * Math.cos(t)).toFixed(2));
+            setCadAngle(Math.round(Math.sin(t * 0.7) * 24));
+        }, 60);
+        return () => clearInterval(timer);
+    }, [cadAutoCycle, motionPaused, currentTab]);
 
     const tabs: { id: SimTab; index: string; label: string; icon: React.ComponentType<{ size?: number }> }[] = [
-        { id: "scm", index: "01", label: "Supply Chain", icon: Truck },
-        { id: "iot", index: "02", label: "Solar & Ag", icon: Sun },
-        { id: "cad", index: "03", label: "CAD Joint", icon: Box },
+        { id: "iot", index: "01", label: "Solar & Ag", icon: Sun },
+        { id: "cad", index: "02", label: "CAD Joint", icon: Box },
+        { id: "scm", index: "03", label: "Supply Chain", icon: Truck },
     ];
 
     return (
@@ -254,7 +278,7 @@ export function InteractiveSimulations({
                             Test the Models Live.
                         </h2>
                         <p className="font-body text-base text-muted-foreground max-w-2xl leading-relaxed">
-                            Stress-test supply chain parameters across 8 vendor nodes, move the sun over the dual-axis solar rig, or explode the SolidWorks knuckle joint assembly right in the browser.
+                            Track live solar power across the farm field and irrigation rig, run an exploded CAD render cycle on the machined knuckle joint, or stress-test an 8-vendor supply network.
                         </p>
                     </div>
 
@@ -559,38 +583,87 @@ export function InteractiveSimulations({
                         <div className="lg:col-span-8 studio-panel rounded-[28px] overflow-hidden flex flex-col">
                             <div className="flex flex-wrap items-center justify-between gap-3 px-6 py-4 border-b border-[var(--border)]">
                                 <span className="font-mono text-[11px] uppercase tracking-[0.14em] font-semibold">
-                                    Arduino Uno + LDR + Servo + MPPT + NodeMCU (ESP8266)
+                                    Smart Solar Farm · Tracker + LiFePO4 Storage + Drip Irrigation
                                 </span>
-                                <div className="flex items-center gap-2">
+                                <div className="flex flex-wrap items-center gap-1.5">
                                     <button
                                         type="button"
                                         onClick={() => setAutoOrbit((prev) => !prev)}
-                                        className="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-mono text-[10px] font-semibold uppercase inline-flex items-center gap-1.5 cursor-pointer"
+                                        className="px-3 py-1.5 rounded-full bg-[var(--foreground)] text-[var(--background)] font-mono text-[10px] font-semibold uppercase inline-flex items-center gap-1.5 cursor-pointer"
                                     >
-                                        {autoOrbit ? <Pause size={12} /> : <Play size={12} />}
-                                        {autoOrbit ? "Pause Sun Cycle" : "Auto-Orbit Sun"}
+                                        {autoOrbit ? <Pause size={11} /> : <Play size={11} />}
+                                        {autoOrbit ? "Pause Sun" : "Orbit Sun"}
                                     </button>
-                                    <span className="px-2.5 py-1.5 rounded-lg bg-[var(--surface)] border border-[var(--border)] font-mono text-[10px] font-semibold tabular-nums">
+                                    <button
+                                        type="button"
+                                        onClick={() => {
+                                            setSolarAutoCycle(false);
+                                            setSolarExplode(0);
+                                        }}
+                                        className={`px-2.5 py-1.5 rounded-full border font-mono text-[10px] font-semibold uppercase cursor-pointer ${
+                                            solarExplode < 0.1 && !solarAutoCycle
+                                                ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent"
+                                                : "bg-[var(--surface)] border-[var(--border)] text-foreground"
+                                        }`}
+                                    >
+                                        Assemble
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={() => {
+                                            setSolarAutoCycle(false);
+                                            setSolarExplode(1);
+                                        }}
+                                        className={`px-2.5 py-1.5 rounded-full border font-mono text-[10px] font-semibold uppercase cursor-pointer ${
+                                            solarExplode > 0.9 && !solarAutoCycle
+                                                ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent"
+                                                : "bg-[var(--surface)] border-[var(--border)] text-foreground"
+                                        }`}
+                                    >
+                                        Explode
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={() => setSolarAutoCycle((prev) => !prev)}
+                                        className={`px-2.5 py-1.5 rounded-full border font-mono text-[10px] font-semibold uppercase inline-flex items-center gap-1 cursor-pointer ${
+                                            solarAutoCycle
+                                                ? "bg-[#FF7D1F] text-white border-transparent"
+                                                : "bg-[var(--surface)] border-[var(--border)] text-foreground"
+                                        }`}
+                                    >
+                                        {solarAutoCycle ? <Pause size={10} /> : <Play size={10} />}
+                                        Cycle
+                                    </button>
+                                    <span className="px-2.5 py-1.5 rounded-full bg-[var(--surface)] border border-[var(--border)] font-mono text-[10px] font-semibold tabular-nums">
                                         {timeFormatted} IST
                                     </span>
                                 </div>
                             </div>
 
-                            <div className="relative h-[420px] sm:h-[470px] w-full">
+                            <div className="relative h-[430px] sm:h-[490px] w-full">
                                 <SolarTracker3D
                                     sunAngle={sunAngle}
                                     cloudCover={cloudCover}
                                     soilMoisture={soilMoisture}
                                     pumpActive={pumpActive}
                                     servoTiltDeg={servoTiltDeg}
+                                    trackedWatts={trackedWatts}
+                                    explode={solarExplode}
                                     isDark={isDark}
+                                    paused={motionPaused}
                                 />
-                                <div className="pointer-events-none absolute top-3.5 left-4 flex flex-wrap gap-2 font-mono text-[10px] tabular-nums">
-                                    <span className="px-2.5 py-1 rounded-lg bg-[color-mix(in_srgb,var(--background)_78%,transparent)] backdrop-blur-md border border-[var(--border)]">
-                                        LDR E: {ldrEastLux} lx · W: {ldrWestLux} lx
+                                <div className="pointer-events-none absolute top-3.5 left-4 right-4 flex flex-wrap gap-2 font-mono text-[10px] tabular-nums">
+                                    <span className="px-2.5 py-1 rounded-full bg-[color-mix(in_srgb,var(--background)_88%,transparent)] border border-[var(--border)]">
+                                        Sun: <strong className="text-[#FF7D1F]">{Math.round(sunAngle)}°</strong>
                                     </span>
-                                    <span className="px-2.5 py-1 rounded-lg bg-[color-mix(in_srgb,var(--background)_78%,transparent)] backdrop-blur-md border border-[var(--border)] text-[var(--primary)]">
-                                        Servo θ: {servoTiltDeg > 0 ? `+${servoTiltDeg}°` : `${servoTiltDeg}°`}
+                                    <span className="px-2.5 py-1 rounded-full bg-[color-mix(in_srgb,var(--background)_88%,transparent)] border border-[var(--border)]">
+                                        Panel Tilt: <strong className="text-[var(--primary)]">{servoTiltDeg > 0 ? `+${servoTiltDeg}°` : `${servoTiltDeg}°`}</strong>
+                                    </span>
+                                    <span className="px-2.5 py-1 rounded-full bg-[color-mix(in_srgb,var(--background)_88%,transparent)] border border-[var(--border)]">
+                                        Output: <strong>{trackedWatts} W</strong> (Fixed {fixedWatts} W)
+                                    </span>
+                                    <span className="hidden sm:inline-flex px-2.5 py-1 rounded-full bg-[color-mix(in_srgb,var(--background)_88%,transparent)] border border-[var(--border)]">
+                                        LDR E: {ldrEastLux} · W: {ldrWestLux} lx
                                     </span>
                                 </div>
                             </div>
@@ -713,6 +786,62 @@ export function InteractiveSimulations({
                                 </div>
                             </div>
 
+                            {/* Live Angle -> Electricity Generation Curve */}
+                            <div className="p-3.5 rounded-2xl bg-[var(--surface)] border border-[var(--border)] space-y-2">
+                                <div className="flex items-center justify-between font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground">
+                                    <span>Generation Curve (15°–165°)</span>
+                                    <span className="text-[#FF7D1F] font-semibold">Live {trackedWatts}W</span>
+                                </div>
+                                <svg viewBox="0 0 240 62" className="w-full h-[54px] overflow-visible" role="img" aria-label="Solar generation by sun angle">
+                                    <line x1="0" y1="54" x2="240" y2="54" stroke="currentColor" strokeOpacity="0.18" strokeWidth="1" />
+                                    {/* Fixed panel sine curve */}
+                                    <path
+                                        d={Array.from({ length: 16 }, (_, i) => {
+                                            const a = 15 + i * 10;
+                                            const c = Math.max(0.28, Math.sin((a * Math.PI) / 180));
+                                            const w = 18.5 * c * cloudAttenuation;
+                                            const x = (i / 15) * 240;
+                                            const y = 52 - (w / 26) * 46;
+                                            return `${i === 0 ? "M" : "L"}${x.toFixed(1)},${y.toFixed(1)}`;
+                                        }).join(" ")}
+                                        fill="none"
+                                        stroke="currentColor"
+                                        strokeOpacity="0.38"
+                                        strokeDasharray="3 3"
+                                        strokeWidth="1.5"
+                                    />
+                                    {/* Tracked panel output curve */}
+                                    <path
+                                        d={Array.from({ length: 16 }, (_, i) => {
+                                            const a = 15 + i * 10;
+                                            const c = Math.max(0.28, Math.sin((a * Math.PI) / 180));
+                                            const fw = 18.5 * c * cloudAttenuation;
+                                            const tw = Math.min(24.8, fw * (1.28 + (1 - c) * 0.22));
+                                            const x = (i / 15) * 240;
+                                            const y = 52 - (tw / 26) * 46;
+                                            return `${i === 0 ? "M" : "L"}${x.toFixed(1)},${y.toFixed(1)}`;
+                                        }).join(" ")}
+                                        fill="none"
+                                        stroke="#FF7D1F"
+                                        strokeWidth="2.2"
+                                    />
+                                    {/* Active live angle dot */}
+                                    <circle
+                                        cx={((sunAngle - 15) / 150) * 240}
+                                        cy={52 - (trackedWatts / 26) * 46}
+                                        r="4.2"
+                                        fill="#FF7D1F"
+                                        stroke="var(--background)"
+                                        strokeWidth="1.5"
+                                    />
+                                </svg>
+                                <div className="flex justify-between font-mono text-[9px] text-muted-foreground tabular-nums">
+                                    <span>15° Dawn</span>
+                                    <span>90° Peak ({Math.round(mpptVoltage)}V · {mpptCurrent}A)</span>
+                                    <span>165° Dusk</span>
+                                </div>
+                            </div>
+
                             <div className="grid grid-cols-2 gap-3 pt-4 border-t border-[var(--border)] tabular-nums">
                                 <div className="p-3.5 rounded-2xl bg-[var(--surface)] border border-[var(--border)]">
                                     <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted-foreground block">
@@ -757,25 +886,69 @@ export function InteractiveSimulations({
                                 <span className="font-mono text-[11px] uppercase tracking-[0.14em] font-semibold">
                                     SolidWorks CAD Assembly · Mechanical Knuckle Joint · 5 Parts
                                 </span>
-                                <button
-                                    type="button"
-                                    onClick={() => setCadWireframe((prev) => !prev)}
-                                    className={`px-3 py-1.5 rounded-lg font-mono text-[10px] font-semibold uppercase inline-flex items-center gap-1.5 border cursor-pointer transition-colors ${
-                                        cadWireframe
-                                            ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent"
-                                            : "bg-[var(--surface)] border-[var(--border)] text-foreground"
-                                    }`}
-                                >
-                                    <Layers size={12} />
-                                    {cadWireframe ? "Wireframe On" : "PBR Shaded"}
-                                </button>
+                                <div className="flex flex-wrap items-center gap-1.5">
+                                    <button
+                                        type="button"
+                                        onClick={() => {
+                                            setCadAutoCycle(false);
+                                            setCadExplode(0);
+                                            setCadAngle(0);
+                                        }}
+                                        className={`px-3 py-1.5 rounded-full font-mono text-[10px] font-semibold uppercase border cursor-pointer transition-colors ${
+                                            cadExplode < 0.05 && !cadAutoCycle
+                                                ? "bg-[var(--foreground)] text-[var(--background)] border-transparent"
+                                                : "bg-[var(--surface)] border-[var(--border)] text-foreground"
+                                        }`}
+                                    >
+                                        Assemble
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={() => {
+                                            setCadAutoCycle(false);
+                                            setCadExplode(1);
+                                        }}
+                                        className={`px-3 py-1.5 rounded-full font-mono text-[10px] font-semibold uppercase border cursor-pointer transition-colors ${
+                                            cadExplode > 0.95 && !cadAutoCycle
+                                                ? "bg-[var(--foreground)] text-[var(--background)] border-transparent"
+                                                : "bg-[var(--surface)] border-[var(--border)] text-foreground"
+                                        }`}
+                                    >
+                                        Disassemble
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={() => setCadAutoCycle((prev) => !prev)}
+                                        className={`px-3 py-1.5 rounded-full font-mono text-[10px] font-semibold uppercase inline-flex items-center gap-1 border cursor-pointer transition-colors ${
+                                            cadAutoCycle
+                                                ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent"
+                                                : "bg-[var(--surface)] border-[var(--border)] text-foreground"
+                                        }`}
+                                    >
+                                        {cadAutoCycle ? <Pause size={11} /> : <Play size={11} />}
+                                        {cadAutoCycle ? "Stop Cycle" : "Render Cycle"}
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={() => setCadWireframe((prev) => !prev)}
+                                        className={`px-3 py-1.5 rounded-full font-mono text-[10px] font-semibold uppercase inline-flex items-center gap-1.5 border cursor-pointer transition-colors ${
+                                            cadWireframe
+                                                ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent"
+                                                : "bg-[var(--surface)] border-[var(--border)] text-foreground"
+                                        }`}
+                                    >
+                                        <Layers size={12} />
+                                        {cadWireframe ? "Wireframe On" : "Wireframe Mesh"}
+                                    </button>
+                                </div>
                             </div>
 
-                            <div className="relative h-[420px] sm:h-[470px] w-full">
+                            <div className="relative h-[430px] sm:h-[490px] w-full">
                                 <KnuckleJoint3D
                                     explode={cadExplode}
                                     angleDeg={cadAngle}
                                     wireframe={cadWireframe}
+                                    autoCycle={cadAutoCycle && !motionPaused}
                                     isDark={isDark}
                                 />
                                 <div className="pointer-events-none absolute top-3.5 left-4 font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
@@ -798,6 +971,7 @@ export function InteractiveSimulations({
                                     <button
                                         type="button"
                                         onClick={() => {
+                                            setCadAutoCycle(false);
                                             setCadExplode(0);
                                             setCadAngle(0);
                                             setCadWireframe(false);

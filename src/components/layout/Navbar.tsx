@@ -53,10 +53,8 @@ export function Navbar({
 
             <header className="fixed top-0 left-0 right-0 z-50 px-4 sm:px-6 pt-3 sm:pt-4 pointer-events-none">
                 <div
-                    className={`pointer-events-auto max-w-[1440px] mx-auto flex items-center justify-between gap-3 rounded-full border transition-all duration-300 ${
-                        isScrolled
-                            ? "bg-[color-mix(in_srgb,var(--background)_92%,transparent)] backdrop-blur-md border-[var(--border-strong)] px-4 sm:px-5 py-2 shadow-[0_12px_36px_-18px_rgba(0,0,0,0.35)]"
-                            : "bg-[color-mix(in_srgb,var(--background)_82%,transparent)] backdrop-blur-sm border-[var(--border)] px-4 sm:px-5 py-2"
+                    className={`pointer-events-auto dynamic-island-nav max-w-[1440px] mx-auto flex items-center justify-between gap-3 rounded-full px-4 sm:px-5 transition-all duration-300 ${
+                        isScrolled ? "py-1.5" : "py-2"
                     }`}
                 >
                     {/* Brand Monogram */}

@@ -1,23 +1,19 @@
 "use client";
 
-import React, { useState, useSyncExternalStore } from "react";
-import dynamic from "next/dynamic";
+import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { useTheme } from "next-themes";
 import {
     ArrowDown,
     ArrowUpRight,
     FileText,
     Terminal,
-    Quote,
+    Sparkles,
     GraduationCap,
     School,
     Award,
     Users,
     Medal,
     PenTool,
-    Box,
-    User,
     Mail,
 } from "lucide-react";
 import Image from "next/image";
@@ -25,26 +21,6 @@ import { ONE_PIECE_QUOTES } from "@/components/Terminal";
 import { VisitorCounter } from "@/components/VisitorCounter";
 import { StudioDialog } from "@/components/ui/StudioDialog";
 import { RESUME_URL, specializedResumes } from "@/lib/portfolio-data";
-
-const subscribeNoop = () => () => {};
-
-const HeroNetworkScene = dynamic(
-    () => import("@/components/three/HeroNetworkScene").then((m) => m.HeroNetworkScene),
-    {
-        ssr: false,
-        loading: () => (
-            <div className="relative w-full h-full overflow-hidden bg-[var(--surface)]">
-                <Image
-                    src="/redesign/hero-supply-twin.jpg"
-                    alt="3D supply chain network model"
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 44vw"
-                    className="object-cover"
-                />
-            </div>
-        ),
-    }
-);
 
 const EDUCATION = [
     {
@@ -75,19 +51,13 @@ const EDUCATION = [
 
 export function Hero({
     onTerminalOpen,
-    motionPaused,
 }: {
     onTerminalOpen: () => void;
-    motionPaused: boolean;
+    motionPaused?: boolean;
 }) {
-    const { resolvedTheme } = useTheme();
-    const mounted = useSyncExternalStore(subscribeNoop, () => true, () => false);
-    const [stageView, setStageView] = useState<"portrait" | "3d">("portrait");
     const [isWisdomOpen, setIsWisdomOpen] = useState(false);
     const [isResumeModalOpen, setIsResumeModalOpen] = useState(false);
     const [currentQuoteIndex, setCurrentQuoteIndex] = useState(0);
-
-    const isDark = !mounted || resolvedTheme !== "light";
 
     function notifyResumeDownload(trackName?: string, source?: string) {
         try {
@@ -146,11 +116,14 @@ export function Hero({
                                 Siddharth R Kaulagi
                             </h1>
                             <p className="font-headline text-xl sm:text-2xl font-medium tracking-[-0.02em] text-muted-foreground max-w-2xl leading-snug">
-                                Industrial engineer turning{" "}
+                                Industrial engineer building{" "}
                                 <span className="text-foreground font-semibold">
-                                    messy operations
-                                </span>{" "}
-                                into measurable systems, accurate forecasts, and live 3D models.
+                                    resilient supply chains
+                                </span>
+                                , disciplined operations, and{" "}
+                                <span className="text-foreground font-semibold">
+                                    programs that deliver on time.
+                                </span>
                             </p>
                         </div>
 
@@ -168,11 +141,12 @@ export function Hero({
                                 (CGPA <span className="tabular-nums font-semibold text-foreground">8.18</span>). My work sits where physical operations meet structured decision-making — from multi-node supply chains to hardware prototypes.
                             </p>
                             <p>
-                                Day to day, I build around{" "}
+                                I focus on{" "}
                                 <strong className="text-foreground font-medium">supply chain orchestration</strong>,{" "}
-                                <strong className="text-foreground font-medium">ABC/XYZ/FSN &amp; PFEP inventory design</strong>,{" "}
+                                <strong className="text-foreground font-medium">ABC/XYZ/FSN inventory optimization</strong>,{" "}
                                 <strong className="text-foreground font-medium">Lean Six Sigma</strong>,{" "}
-                                <strong className="text-foreground font-medium">procurement &amp; vendor analysis</strong>, and{" "}
+                                <strong className="text-foreground font-medium">procurement &amp; vendor analysis</strong>,{" "}
+                                <strong className="text-foreground font-medium">project &amp; program management</strong>, and{" "}
                                 <strong className="text-foreground font-medium">AI-assisted analytics workflows</strong>.
                             </p>
                         </div>
@@ -243,111 +217,53 @@ export function Hero({
                                     setIsWisdomOpen(true);
                                 }}
                                 className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-full border border-[var(--border)] bg-[var(--surface)] text-muted-foreground hover:text-foreground hover:border-[var(--border-strong)] font-mono text-[10px] font-semibold uppercase tracking-[0.13em] transition-colors cursor-pointer whitespace-nowrap"
-                                title="Motivation quotes"
+                                title="What inspires me"
                             >
-                                <Quote size={12} />
-                                Quotes
+                                <Sparkles size={12} />
+                                What Inspires Me
                             </button>
                         </div>
 
-                        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
-                            <span>Open for: SCM · Operations · Procurement · Analyst</span>
-                            <span className="hidden sm:inline opacity-40">/</span>
+                        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 font-mono text-[10px] uppercase tracking-[0.15em] text-muted-foreground">
+                            <span>Open for: SCM · Procurement · Industrial Eng · Lean Mfg · Analytics · Project &amp; Program Management</span>
+                            <span className="hidden 2xl:inline opacity-40">/</span>
                             <span>Languages: English · Kannada · Hindi</span>
                         </div>
                     </motion.div>
 
-                    {/* Right Column: Portrait ↔ Live 3D Stage */}
+                    {/* Right Column: Clean Portrait Showcase (Profile Picture Only) */}
                     <motion.div
                         initial={{ opacity: 0, scale: 0.97 }}
                         animate={{ opacity: 1, scale: 1 }}
                         transition={{ duration: 0.75, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
                         className="lg:col-span-5"
                     >
-                        <div className="studio-panel rounded-[28px] p-3.5 sm:p-4 space-y-3.5">
-                            {/* Segmented Toggle inside Card */}
-                            <div className="flex items-center justify-between gap-2 px-1">
-                                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
-                                    {stageView === "portrait" ? "Profile Frame" : "8-Node Topology"}
-                                </span>
-                                <div
-                                    role="tablist"
-                                    aria-label="Profile visual mode"
-                                    className="inline-flex p-1 rounded-full bg-[var(--surface)] border border-[var(--border)]"
-                                >
-                                    <button
-                                        type="button"
-                                        role="tab"
-                                        aria-selected={stageView === "portrait"}
-                                        onClick={() => setStageView("portrait")}
-                                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full font-mono text-[10px] font-semibold uppercase tracking-[0.12em] transition-colors cursor-pointer ${
-                                            stageView === "portrait"
-                                                ? "bg-[var(--foreground)] text-[var(--background)]"
-                                                : "text-muted-foreground hover:text-foreground"
-                                        }`}
-                                    >
-                                        <User size={11} />
-                                        Portrait
-                                    </button>
-                                    <button
-                                        type="button"
-                                        role="tab"
-                                        aria-selected={stageView === "3d"}
-                                        onClick={() => setStageView("3d")}
-                                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full font-mono text-[10px] font-semibold uppercase tracking-[0.12em] transition-colors cursor-pointer ${
-                                            stageView === "3d"
-                                                ? "bg-[var(--foreground)] text-[var(--background)]"
-                                                : "text-muted-foreground hover:text-foreground"
-                                        }`}
-                                    >
-                                        <Box size={11} />
-                                        3D Model
-                                    </button>
-                                </div>
-                            </div>
-
-                            {/* Visual Viewport */}
+                        <div className="studio-panel rounded-[28px] p-3.5 sm:p-4">
                             <div className="relative aspect-[4/4.35] sm:aspect-[4/4.2] w-full rounded-[20px] overflow-hidden border border-[var(--border)] bg-[var(--surface)]">
-                                {stageView === "portrait" ? (
-                                    <>
-                                        <Image
-                                            src="/hero2.jpg"
-                                            alt="Siddharth R Kaulagi portrait"
-                                            fill
-                                            sizes="(max-width: 1024px) 100vw, 42vw"
-                                            quality={95}
-                                            priority
-                                            className="object-cover object-top"
-                                        />
-                                        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/70 via-black/25 to-transparent" />
-                                        <div className="absolute bottom-3.5 left-3.5 right-3.5 flex items-end justify-between gap-3">
-                                            <div>
-                                                <div className="font-headline text-lg font-semibold text-white leading-tight">
-                                                    Siddharth R Kaulagi
-                                                </div>
-                                                <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/80">
-                                                    BMSCE Class of &apos;26 · Bengaluru
-                                                </div>
-                                            </div>
-                                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-sm border border-white/15 font-mono text-[10px] uppercase tracking-[0.12em] text-white shrink-0">
-                                                <span className="w-1.5 h-1.5 rounded-full bg-[var(--primary)]" />
-                                                Open
-                                            </span>
+                                <Image
+                                    src="/hero2.jpg"
+                                    alt="Siddharth R Kaulagi portrait"
+                                    fill
+                                    sizes="(max-width: 1024px) 100vw, 42vw"
+                                    quality={95}
+                                    priority
+                                    className="object-cover object-top"
+                                />
+                                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/75 via-black/30 to-transparent" />
+                                <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3">
+                                    <div>
+                                        <div className="font-headline text-lg font-semibold text-white leading-tight">
+                                            Siddharth R Kaulagi
                                         </div>
-                                    </>
-                                ) : (
-                                    <>
-                                        <HeroNetworkScene isDark={isDark} paused={motionPaused} />
-                                        <div className="pointer-events-none absolute bottom-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
-                                            <span className="px-3 py-1.5 rounded-full bg-[color-mix(in_srgb,var(--background)_88%,transparent)] border border-[var(--border)] font-mono text-[10px] uppercase tracking-[0.14em] text-foreground">
-                                                Move cursor to tilt
-                                            </span>
-                                            <span className="px-3 py-1.5 rounded-full bg-[color-mix(in_srgb,var(--background)_88%,transparent)] border border-[var(--border)] font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--primary)]">
-                                                {motionPaused ? "Paused" : "Live WebGL"}
-                                            </span>
+                                        <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/85">
+                                            BMSCE Class of &apos;26 · Bengaluru
                                         </div>
-                                    </>
-                                )}
+                                    </div>
+                                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/65 backdrop-blur-sm border border-white/15 font-mono text-[10px] uppercase tracking-[0.12em] text-white shrink-0">
+                                        <span className="w-1.5 h-1.5 rounded-full bg-[var(--primary)]" />
+                                        Open
+                                    </span>
+                                </div>
                             </div>
                         </div>
                     </motion.div>
@@ -389,7 +305,7 @@ export function Hero({
 
             {/* Bottom Baseline */}
             <div className="max-w-[1440px] w-full mx-auto pt-8 mt-8 pr-16 sm:pr-20 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-4 font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground relative z-10">
-                <span>Supply Chain · Inventory Design · Lean Six Sigma · AI Systems</span>
+                <span>Supply Chain · Operations · Lean Six Sigma · Project &amp; Program Management</span>
                 <a href="#simulations" className="hover:text-foreground transition-colors">
                     Scroll to 3D Labs ↓
                 </a>
@@ -453,12 +369,12 @@ export function Hero({
                 </div>
             </StudioDialog>
 
-            {/* Native Dialog: Quotes */}
+            {/* Native Dialog: What Inspires Me */}
             <StudioDialog
                 open={isWisdomOpen}
                 onClose={() => setIsWisdomOpen(false)}
                 titleId="wisdom-dialog-title"
-                eyebrow="Perspective"
+                eyebrow="What Inspires Me"
                 title="Lines I Come Back To"
                 maxWidthClass="max-w-xl"
             >

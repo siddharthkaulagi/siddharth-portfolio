@@ -13,7 +13,7 @@ const skillCategories = [
             "Demand & Supply Planning",
             "Inventory Optimization",
             "ABC / XYZ / FSN Classification",
-            "Plan for Every Part (PFEP)",
+            "Project & Program Planning",
             "Lean Mfg (5S & Kaizen)",
             "Six Sigma White Belt",
             "Root Cause Analysis (RCA)",

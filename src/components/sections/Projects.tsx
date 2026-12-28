@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import { motion } from "framer-motion";
 import {
     Github,
@@ -13,6 +13,7 @@ import {
     Sliders,
     FolderOpen,
     ArrowUpRight,
+    Play,
 } from "lucide-react";
 import Image from "next/image";
 import { StudioDialog } from "@/components/ui/StudioDialog";
@@ -30,6 +31,7 @@ interface ProjectItem {
     simLabel?: string;
     studioImage: string;
     origImage: string;
+    trailerVideo: string;
     metrics: string[];
     buttons: {
         label: string;
@@ -44,17 +46,18 @@ const projects: ProjectItem[] = [
         title: "Supply Chain & Distribution Analytics System",
         subtitle: "10-Module Excel Planning & What-If Simulator · 8 Vendor Nodes · 320+ Orders",
         description:
-            "Built a 10-module supply chain analytics system in Excel analyzing demand and supply plans across 8 vendor nodes and 320+ orders; investigated abnormal demand and inventory signals using moving average and exponential smoothing forecasting with MAPE tracking.",
+            "Built a 10-module supply chain analytics system in Excel analyzing demand and supply plans across 8 vendor nodes and 320+ orders; automated refreshes and city reports with VBA macros and tracked moving average & exponential smoothing forecasts with MAPE.",
         bullets: [
             "Developed KPI dashboards tracking on-time delivery (94.1%), inventory turnover (7.2x), fill rate (96.7%), and forecast accuracy; interpreted KPI gaps to identify root causes.",
             "Built a what-if scenario simulator to model inventory optimization trade-offs and supply plan adjustments under changing demand, lead time, and safety stock assumptions.",
         ],
-        tags: ["Advanced Excel", "Demand Forecasting", "MAPE Tracking", "ABC Classification", "What-If Simulator"],
+        tags: ["Advanced Excel", "VBA Macros", "Demand Forecasting", "ABC Classification", "What-If Simulator"],
         icon: FileSpreadsheet,
         simTab: "scm",
         simLabel: "Launch 3D Twin",
         studioImage: "/redesign/scm-network-studio.jpg",
         origImage: "/projects/supply-chain-analytics.png",
+        trailerVideo: "/projects/trailers/scm-analytics.mp4",
         metrics: ["10 Modules", "8 Vendor Nodes", "320+ Orders", "96.7% Fill Rate"],
         buttons: [
             {
@@ -74,16 +77,17 @@ const projects: ProjectItem[] = [
         title: "Unified Retail Intelligence Platform (URIP)",
         subtitle: "AI-Assisted End-to-End Retail & Supply Chain Decision Platform",
         description:
-            "Designed and deployed an end-to-end supply chain & retail analytics platform covering ML demand forecasting (Prophet/XGBoost), ABC/XYZ/FSN inventory classification, replenishment planning, geospatial store location analysis (GIS), and Activity Relationship Chart (ARC) facility layout planning.",
+            "Designed and deployed a 3-tier retail analytics platform (Python + Streamlit Community Cloud + SQLite) covering ML demand forecasting (Prophet/XGBoost/LSTM, MAPE < 10%), ABC/XYZ/FSN inventory classification, GIS store location analysis (~85% accuracy), RFM customer churn, and ARC facility layout planning.",
         bullets: [
-            "Integrated demand signals, inventory data, and supplier inputs into a unified planning dashboard with natural-language querying and automated repeatable reporting.",
+            "Integrated demand signals, inventory data, and supplier inputs into a unified planning dashboard with natural-language querying via Google Generative AI.",
             "Built independently using Claude, Antigravity, Gemini, and Kimi K2 as primary build tools.",
         ],
-        tags: ["Python", "Streamlit", "ML Forecasting", "ABC/XYZ/FSN", "GIS Mapping", "Claude & Gemini"],
+        tags: ["Python", "Streamlit", "ML Forecasting", "ABC/XYZ/FSN", "GIS Mapping", "Google GenAI"],
         icon: Activity,
         studioImage: "/redesign/urip-engine-studio.jpg",
         origImage: "/projects/urip-dashboard.png",
-        metrics: ["Prophet & XGBoost", "ABC/XYZ/FSN", "GIS Store Mapping", "ARC Layout"],
+        trailerVideo: "/projects/trailers/urip-platform.mp4",
+        metrics: ["Prophet & XGBoost", "MAPE < 10%", "GIS Store Mapping", "3-Tier Cloud"],
         buttons: [
             {
                 label: "Launch Live App",
@@ -102,7 +106,7 @@ const projects: ProjectItem[] = [
         title: "Global Supplier Transition & Inventory BI",
         subtitle: "Power BI & DAX Supply Chain Performance Suite · 8 Nodes",
         description:
-            "Analyzed supply chain performance data across 8 nodes using Power BI dashboards with custom DAX measures; interpreted KPIs covering inventory turnover (23.47), Days Sales of Inventory (15.56), warehouse utilization (34.08%), on-time delivery, and cost variance.",
+            "Analyzed supply chain performance data across 8 nodes using Power BI dashboards with custom DAX measures; interpreted KPIs covering inventory turnover (23.47x), Days Sales of Inventory (15.56), warehouse utilization (34.08%), on-time delivery, and cost variance.",
         bullets: [
             "Applied ABC-XYZ inventory classification to optimize planning parameters and refine safety stock levels; documented analytical findings for stakeholder review.",
         ],
@@ -110,6 +114,7 @@ const projects: ProjectItem[] = [
         icon: BarChart3,
         studioImage: "/redesign/inventory-bi-studio.jpg",
         origImage: "/projects/inventory-supply-chain.png",
+        trailerVideo: "/projects/trailers/inventory-bi.mp4",
         metrics: ["23.47x Turnover", "15.56 DSI", "34.08% Utilization", "8 Nodes"],
         buttons: [
             {
@@ -124,17 +129,18 @@ const projects: ProjectItem[] = [
         title: "IoT Solar Energy & Ag-Tech System",
         subtitle: "IoT-Enabled Solar Energy Optimization System for Agricultural Use",
         description:
-            "Built a single/dual-axis solar tracker using Arduino Uno, Light Dependent Resistor (LDR) sensors, servo motor, Maximum Power Point Tracking (MPPT) module, and NodeMCU (ESP8266) for automated sun tracking and wireless telemetry to Blynk IoT platform.",
+            "Built an automated solar tracker using Arduino Uno, Light Dependent Resistor (LDR) sensors, servo motor, Maximum Power Point Tracking (MPPT) module, battery storage, and NodeMCU (ESP8266) for sun tracking and wireless telemetry to Blynk IoT platform.",
         bullets: [
-            "Integrated soil moisture, temperature, and humidity sensors for real-time agricultural monitoring, enabling +35% higher energy capture and reduced water consumption through precision irrigation control.",
+            "Integrated soil moisture, temperature, and humidity sensors for real-time agricultural monitoring, enabling +35% higher energy capture and reduced water consumption through precision drip irrigation control.",
         ],
         tags: ["IoT", "Arduino Uno", "NodeMCU ESP8266", "MPPT", "Blynk IoT", "Precision Ag"],
         icon: Cpu,
         simTab: "iot",
-        simLabel: "Launch 3D Solar Rig",
+        simLabel: "Launch 3D Solar Farm",
         studioImage: "/redesign/solar-rig-studio.jpg",
         origImage: "/projects/iot-solar-tracker.jpg",
-        metrics: ["+35% Capture", "Arduino + ESP8266", "MPPT Algorithm", "Blynk Cloud"],
+        trailerVideo: "/projects/trailers/solar-iot.mp4",
+        metrics: ["+35% Capture", "Arduino + ESP8266", "MPPT Storage", "Drip Irrigation"],
         buttons: [
             {
                 label: "Project Drive",
@@ -153,16 +159,17 @@ const projects: ProjectItem[] = [
         title: "3D Printed Mechanical Knuckle Joint",
         subtitle: "SolidWorks CAD Modeling, Tolerance Analysis & PLA Additive Mfg",
         description:
-            "Designed and manufactured a functional mechanical knuckle joint assembly using SolidWorks 3D CAD and PLA additive manufacturing technology, performing geometric tolerance and fit verification.",
+            "Designed and manufactured a functional 5-part mechanical knuckle joint assembly using SolidWorks 3D CAD and PLA additive manufacturing technology, performing geometric tolerance and fit verification.",
         bullets: [
             "Validated pin-collar articulation, GD&T clearances, and structural load distribution under physical PLA prototyping.",
         ],
         tags: ["SolidWorks", "3D Printing", "CAD", "GD&T Tolerance"],
         icon: Box,
         simTab: "cad",
-        simLabel: "Inspect 3D CAD Model",
+        simLabel: "Inspect 3D CAD Cycle",
         studioImage: "/redesign/knuckle-joint-studio.jpg",
         origImage: "/projects/3d-knuckle-joint.png",
+        trailerVideo: "/projects/trailers/knuckle-joint.mp4",
         metrics: ["SolidWorks CAD", "GD&T Tolerances", "PLA Prototyping", "5-Part Assembly"],
         buttons: [
             {
@@ -180,16 +187,117 @@ function handleSpotlightMove(e: React.MouseEvent<HTMLElement>) {
     e.currentTarget.style.setProperty("--spot-y", `${e.clientY - rect.top}px`);
 }
 
+function ProjectCardVisual({
+    project,
+    isFlagship,
+    onOpen,
+}: {
+    project: ProjectItem;
+    isFlagship: boolean;
+    onOpen: () => void;
+}) {
+    const videoRef = useRef<HTMLVideoElement>(null);
+    const [playing, setPlaying] = useState(false);
+
+    const startPreview = () => {
+        if (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            return;
+        }
+        setPlaying(true);
+        const v = videoRef.current;
+        if (v) {
+            v.currentTime = 0;
+            v.play().catch(() => {
+                // Fallback gracefully if autoplay blocked
+            });
+        }
+    };
+
+    const stopPreview = () => {
+        setPlaying(false);
+        const v = videoRef.current;
+        if (v) {
+            v.pause();
+        }
+    };
+
+    return (
+        <button
+            type="button"
+            onClick={onOpen}
+            onMouseEnter={startPreview}
+            onMouseLeave={stopPreview}
+            onFocus={startPreview}
+            onBlur={stopPreview}
+            className={`relative block w-full overflow-hidden rounded-[20px] border border-[var(--border)] bg-[#09090B] aspect-[16/10] cursor-pointer text-left ${
+                isFlagship ? "lg:col-span-7 mb-6 lg:mb-0" : "mb-6"
+            }`}
+            aria-label={`Inspect ${project.title} and watch launch trailer`}
+        >
+            {/* Base Photorealistic Render */}
+            <Image
+                src={project.studioImage}
+                alt={`${project.title} photorealistic render`}
+                fill
+                sizes={isFlagship ? "(max-width: 1024px) 100vw, 58vw" : "(max-width: 1024px) 100vw, 48vw"}
+                quality={95}
+                className={`object-cover transition-all duration-700 ease-out ${
+                    playing ? "scale-[1.04] opacity-0" : "opacity-100 group-hover:scale-[1.03]"
+                }`}
+            />
+
+            {/* Hover Product-Launch Motion Graphics Trailer */}
+            <video
+                ref={videoRef}
+                src={project.trailerVideo}
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                aria-hidden="true"
+                className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-300 ${
+                    playing ? "opacity-100" : "opacity-0"
+                }`}
+            />
+
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-black/15" />
+
+            <span className="absolute top-3.5 left-3.5 font-mono text-[10px] uppercase tracking-[0.2em] text-white/95 bg-black/70 backdrop-blur-sm px-2.5 py-1 rounded-full">
+                {project.id} / 05
+            </span>
+
+            <span className="absolute top-3.5 right-3.5 inline-flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.14em] text-white bg-black/70 backdrop-blur-sm px-2.5 py-1 rounded-full border border-white/15">
+                {playing ? (
+                    <>
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#FF7D1F] animate-pulse" />
+                        Trailer Playing
+                    </>
+                ) : (
+                    <>
+                        <Play size={10} className="fill-current" />
+                        Hover for Trailer
+                    </>
+                )}
+            </span>
+
+            <span className="absolute bottom-3.5 right-3.5 inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-white bg-black/70 backdrop-blur-sm px-3.5 py-1.5 rounded-full border border-white/20 group-hover:bg-white group-hover:text-black transition-colors">
+                Inspect Build
+                <ArrowUpRight size={13} />
+            </span>
+        </button>
+    );
+}
+
 export function Projects({
     onOpenSimulation,
 }: {
     onOpenSimulation?: (tab: SimTab) => void;
 }) {
     const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
-    const [viewMode, setViewMode] = useState<"studio" | "original">("studio");
+    const [viewMode, setViewMode] = useState<"trailer" | "studio" | "original">("trailer");
 
     const openInspector = (project: ProjectItem) => {
-        setViewMode("studio");
+        setViewMode("trailer");
         setSelectedProject(project);
     };
 
@@ -207,7 +315,7 @@ export function Projects({
                         </h2>
                     </div>
                     <p className="font-body text-sm sm:text-base text-muted-foreground max-w-md leading-relaxed">
-                        Studio visual renders paired alongside the real Excel models, Power BI suites, live web apps, hardware builds, and CAD assemblies. Click any card to compare both.
+                        Hover any project card to play its product-launch motion trailer built from repository data, or click to compare the studio render, real build, and video.
                     </p>
                 </div>
 
@@ -227,32 +335,11 @@ export function Projects({
                                     isFlagship ? "lg:col-span-2 lg:grid lg:grid-cols-12 lg:gap-8 lg:items-center" : ""
                                 }`}
                             >
-                                {/* Visual Stage */}
-                                <button
-                                    type="button"
-                                    onClick={() => openInspector(project)}
-                                    className={`relative block w-full overflow-hidden rounded-[20px] border border-[var(--border)] bg-[var(--surface)] aspect-[16/10] cursor-pointer text-left ${
-                                        isFlagship ? "lg:col-span-7 mb-6 lg:mb-0" : "mb-6"
-                                    }`}
-                                    aria-label={`Inspect ${project.title}`}
-                                >
-                                    <Image
-                                        src={project.studioImage}
-                                        alt={`${project.title} photorealistic render`}
-                                        fill
-                                        sizes={isFlagship ? "(max-width: 1024px) 100vw, 58vw" : "(max-width: 1024px) 100vw, 48vw"}
-                                        quality={95}
-                                        className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-                                    />
-                                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/15" />
-                                    <span className="absolute top-3.5 left-3.5 font-mono text-[10px] uppercase tracking-[0.2em] text-white/95 bg-black/65 backdrop-blur-sm px-2.5 py-1 rounded-full">
-                                        {project.id} / 05
-                                    </span>
-                                    <span className="absolute bottom-3.5 right-3.5 inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-white bg-black/70 backdrop-blur-sm px-3.5 py-1.5 rounded-full border border-white/20 group-hover:bg-white group-hover:text-black transition-colors">
-                                        Compare Build
-                                        <ArrowUpRight size={13} />
-                                    </span>
-                                </button>
+                                <ProjectCardVisual
+                                    project={project}
+                                    isFlagship={isFlagship}
+                                    onOpen={() => openInspector(project)}
+                                />
 
                                 {/* Editorial Content */}
                                 <div className={`${isFlagship ? "lg:col-span-5" : ""} flex flex-col justify-between gap-5`}>
@@ -288,7 +375,7 @@ export function Projects({
                                                 href={btn.url}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
-                                                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[var(--foreground)] text-[var(--background)] font-mono text-[10px] font-semibold uppercase tracking-[0.14em] hover:opacity-88 transition-opacity"
+                                                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[var(--foreground)] text-[var(--background)] font-mono text-[10px] font-semibold uppercase tracking-[0.14em] hover:opacity-86 transition-opacity"
                                             >
                                                 <btn.icon size={13} />
                                                 {btn.label}
@@ -299,7 +386,7 @@ export function Projects({
                                             <a
                                                 href="#simulations"
                                                 onClick={() => onOpenSimulation?.(project.simTab!)}
-                                                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] font-mono text-[10px] font-semibold uppercase tracking-[0.14em] hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)] transition-colors"
+                                                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] font-mono text-[10px] font-semibold uppercase tracking-[0.14em] hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)] transition-colors"
                                             >
                                                 <Sliders size={13} />
                                                 {project.simLabel}
@@ -313,7 +400,7 @@ export function Projects({
                 </div>
             </div>
 
-            {/* Native Dialog: Project Studio vs Original Build Inspector */}
+            {/* Native Dialog: Trailer + Studio Render + Original Build Inspector */}
             <StudioDialog
                 open={Boolean(selectedProject)}
                 onClose={() => setSelectedProject(null)}
@@ -326,7 +413,18 @@ export function Projects({
                 {selectedProject && (
                     <div className="space-y-6">
                         <div className="flex flex-wrap items-center justify-between gap-3">
-                            <div className="inline-flex p-1 rounded-full bg-[var(--surface)] border border-[var(--border)]">
+                            <div className="inline-flex flex-wrap p-1 rounded-full bg-[var(--surface)] border border-[var(--border)]">
+                                <button
+                                    type="button"
+                                    onClick={() => setViewMode("trailer")}
+                                    className={`px-3.5 py-1.5 rounded-full font-mono text-[10px] uppercase tracking-[0.14em] font-semibold transition-colors cursor-pointer ${
+                                        viewMode === "trailer"
+                                            ? "bg-[var(--foreground)] text-[var(--background)]"
+                                            : "text-muted-foreground hover:text-foreground"
+                                    }`}
+                                >
+                                    Launch Trailer
+                                </button>
                                 <button
                                     type="button"
                                     onClick={() => setViewMode("studio")}
@@ -336,7 +434,7 @@ export function Projects({
                                             : "text-muted-foreground hover:text-foreground"
                                     }`}
                                 >
-                                    Studio 3D Render
+                                    Studio Render
                                 </button>
                                 <button
                                     type="button"
@@ -366,23 +464,36 @@ export function Projects({
                             )}
                         </div>
 
-                        <div className="relative aspect-[16/9] w-full rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--surface)]">
-                            <Image
-                                src={
-                                    viewMode === "studio"
-                                        ? selectedProject.studioImage
-                                        : selectedProject.origImage
-                                }
-                                alt={
-                                    viewMode === "studio"
-                                        ? `${selectedProject.title} studio render`
-                                        : `${selectedProject.title} original build`
-                                }
-                                fill
-                                sizes="(max-width: 1024px) 100vw, 820px"
-                                quality={95}
-                                className={viewMode === "studio" ? "object-cover" : "object-contain p-2 bg-[#09090B]"}
-                            />
+                        <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden border border-[var(--border)] bg-[#09090B]">
+                            {viewMode === "trailer" ? (
+                                <video
+                                    key={selectedProject.trailerVideo}
+                                    src={selectedProject.trailerVideo}
+                                    controls
+                                    autoPlay
+                                    muted
+                                    loop
+                                    playsInline
+                                    className="w-full h-full object-cover"
+                                />
+                            ) : (
+                                <Image
+                                    src={
+                                        viewMode === "studio"
+                                            ? selectedProject.studioImage
+                                            : selectedProject.origImage
+                                    }
+                                    alt={
+                                        viewMode === "studio"
+                                            ? `${selectedProject.title} studio render`
+                                            : `${selectedProject.title} original build`
+                                    }
+                                    fill
+                                    sizes="(max-width: 1024px) 100vw, 820px"
+                                    quality={95}
+                                    className={viewMode === "studio" ? "object-cover" : "object-contain p-2 bg-[#09090B]"}
+                                />
+                            )}
                         </div>
 
                         <p className="font-body text-sm sm:text-base text-muted-foreground leading-relaxed">

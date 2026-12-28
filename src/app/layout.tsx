@@ -30,9 +30,9 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "Siddharth R Kaulagi — Industrial Engineering & Supply Chain Systems",
+  title: "Siddharth R Kaulagi — Industrial Engineering, Supply Chain & Project Management",
   description:
-    "Siddharth R Kaulagi is a 2026 B.E. Industrial Engineering & Management graduate from BMSCE Bengaluru specializing in supply chain analytics, inventory optimization, procurement, Lean Six Sigma, and interactive 3D digital twins.",
+    "Siddharth R Kaulagi is a 2026 B.E. Industrial Engineering & Management graduate from BMSCE Bengaluru specializing in supply chain management, procurement, operations analytics, Lean Six Sigma, and project & program management.",
 };
 
 export default function RootLayout({
