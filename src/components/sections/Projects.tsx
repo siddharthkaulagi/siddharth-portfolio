@@ -14,6 +14,8 @@ import {
     FolderOpen,
     ArrowUpRight,
     Play,
+    Volume2,
+    VolumeX,
 } from "lucide-react";
 import Image from "next/image";
 import { StudioDialog } from "@/components/ui/StudioDialog";
@@ -190,10 +192,14 @@ function handleSpotlightMove(e: React.MouseEvent<HTMLElement>) {
 function ProjectCardVisual({
     project,
     isFlagship,
+    soundEnabled,
+    onToggleSound,
     onOpen,
 }: {
     project: ProjectItem;
     isFlagship: boolean;
+    soundEnabled: boolean;
+    onToggleSound: () => void;
     onOpen: () => void;
 }) {
     const videoRef = useRef<HTMLVideoElement>(null);
@@ -207,8 +213,11 @@ function ProjectCardVisual({
         const v = videoRef.current;
         if (v) {
             v.currentTime = 0;
+            v.muted = !soundEnabled;
             v.play().catch(() => {
-                // Fallback gracefully if autoplay blocked
+                // If unmuted autoplay is blocked prior to user gesture, fall back seamlessly to muted
+                v.muted = true;
+                v.play().catch(() => {});
             });
         }
     };
@@ -222,69 +231,95 @@ function ProjectCardVisual({
     };
 
     return (
-        <button
-            type="button"
-            onClick={onOpen}
+        <div
             onMouseEnter={startPreview}
             onMouseLeave={stopPreview}
-            onFocus={startPreview}
-            onBlur={stopPreview}
-            className={`relative block w-full overflow-hidden rounded-[20px] border border-[var(--border)] bg-[#09090B] aspect-[16/10] cursor-pointer text-left ${
+            className={`relative block w-full overflow-hidden rounded-[20px] border border-[var(--border)] bg-[#09090B] aspect-[16/10] ${
                 isFlagship ? "lg:col-span-7 mb-6 lg:mb-0" : "mb-6"
             }`}
-            aria-label={`Inspect ${project.title} and watch launch trailer`}
         >
-            {/* Base Photorealistic Render */}
-            <Image
-                src={project.studioImage}
-                alt={`${project.title} photorealistic render`}
-                fill
-                sizes={isFlagship ? "(max-width: 1024px) 100vw, 58vw" : "(max-width: 1024px) 100vw, 48vw"}
-                quality={95}
-                className={`object-cover transition-all duration-700 ease-out ${
-                    playing ? "scale-[1.04] opacity-0" : "opacity-100 group-hover:scale-[1.03]"
-                }`}
-            />
+            <button
+                type="button"
+                onClick={onOpen}
+                onFocus={startPreview}
+                onBlur={stopPreview}
+                className="relative block w-full h-full cursor-pointer text-left"
+                aria-label={`Inspect ${project.title} and watch launch trailer`}
+            >
+                {/* Base Photorealistic Render */}
+                <Image
+                    src={project.studioImage}
+                    alt={`${project.title} photorealistic render`}
+                    fill
+                    sizes={isFlagship ? "(max-width: 1024px) 100vw, 58vw" : "(max-width: 1024px) 100vw, 48vw"}
+                    quality={95}
+                    className={`object-cover transition-all duration-700 ease-out ${
+                        playing ? "scale-[1.04] opacity-0" : "opacity-100 group-hover:scale-[1.03]"
+                    }`}
+                />
 
-            {/* Hover Product-Launch Motion Graphics Trailer */}
-            <video
-                ref={videoRef}
-                src={project.trailerVideo}
-                muted
-                loop
-                playsInline
-                preload="metadata"
-                aria-hidden="true"
-                className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-300 ${
-                    playing ? "opacity-100" : "opacity-0"
-                }`}
-            />
+                {/* Hover Product-Launch Motion Graphics Trailer with Stereo SFX */}
+                <video
+                    ref={videoRef}
+                    src={project.trailerVideo}
+                    muted={!soundEnabled}
+                    loop
+                    playsInline
+                    preload="metadata"
+                    aria-hidden="true"
+                    className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-300 ${
+                        playing ? "opacity-100" : "opacity-0"
+                    }`}
+                />
 
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-black/15" />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-black/15" />
 
-            <span className="absolute top-3.5 left-3.5 font-mono text-[10px] uppercase tracking-[0.2em] text-white/95 bg-black/70 backdrop-blur-sm px-2.5 py-1 rounded-full">
-                {project.id} / 05
-            </span>
+                <span className="absolute top-3.5 left-3.5 font-mono text-[10px] uppercase tracking-[0.2em] text-white/95 bg-black/70 backdrop-blur-sm px-2.5 py-1 rounded-full">
+                    {project.id} / 05
+                </span>
 
-            <span className="absolute top-3.5 right-3.5 inline-flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.14em] text-white bg-black/70 backdrop-blur-sm px-2.5 py-1 rounded-full border border-white/15">
-                {playing ? (
-                    <>
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#FF7D1F] animate-pulse" />
-                        Trailer Playing
-                    </>
-                ) : (
-                    <>
-                        <Play size={10} className="fill-current" />
-                        Hover for Trailer
-                    </>
-                )}
-            </span>
+                <span className="absolute top-3.5 right-3.5 inline-flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.14em] text-white bg-black/70 backdrop-blur-sm px-2.5 py-1 rounded-full border border-white/15">
+                    {playing ? (
+                        <>
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#FF7D1F] animate-pulse" />
+                            Trailer Playing
+                        </>
+                    ) : (
+                        <>
+                            <Play size={10} className="fill-current" />
+                            Hover for Trailer
+                        </>
+                    )}
+                </span>
 
-            <span className="absolute bottom-3.5 right-3.5 inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-white bg-black/70 backdrop-blur-sm px-3.5 py-1.5 rounded-full border border-white/20 group-hover:bg-white group-hover:text-black transition-colors">
-                Inspect Build
-                <ArrowUpRight size={13} />
-            </span>
-        </button>
+                <span className="absolute bottom-3.5 right-3.5 inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-white bg-black/70 backdrop-blur-sm px-3.5 py-1.5 rounded-full border border-white/20 group-hover:bg-white group-hover:text-black transition-colors">
+                    Inspect Build
+                    <ArrowUpRight size={13} />
+                </span>
+            </button>
+
+            {/* Independent audio toggle button (valid non-nested HTML) */}
+            <button
+                type="button"
+                onClick={() => {
+                    const next = !soundEnabled;
+                    onToggleSound();
+                    const v = videoRef.current;
+                    if (v) {
+                        v.muted = !next;
+                        if (playing && next) {
+                            v.play().catch(() => {});
+                        }
+                    }
+                }}
+                aria-label={soundEnabled ? "Mute trailer sound effects" : "Unmute trailer sound effects"}
+                title={soundEnabled ? "Mute SFX" : "Enable SFX"}
+                className="absolute bottom-3.5 left-3.5 z-10 inline-flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.14em] text-white bg-black/70 hover:bg-black/90 backdrop-blur-sm px-2.5 py-1.5 rounded-full border border-white/20 transition-colors cursor-pointer"
+            >
+                {soundEnabled ? <Volume2 size={12} className="text-[#8AB4F8]" /> : <VolumeX size={12} className="text-white/70" />}
+                <span>{soundEnabled ? "SFX On" : "Muted"}</span>
+            </button>
+        </div>
     );
 }
 
@@ -295,6 +330,7 @@ export function Projects({
 }) {
     const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
     const [viewMode, setViewMode] = useState<"trailer" | "studio" | "original">("trailer");
+    const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
 
     const openInspector = (project: ProjectItem) => {
         setViewMode("trailer");
@@ -314,9 +350,19 @@ export function Projects({
                             Systems Shipped to Scale.
                         </h2>
                     </div>
-                    <p className="font-body text-sm sm:text-base text-muted-foreground max-w-md leading-relaxed">
-                        Hover any project card to play its product-launch motion trailer built from repository data, or click to compare the studio render, real build, and video.
-                    </p>
+                    <div className="flex flex-col items-start md:items-end gap-3">
+                        <p className="font-body text-sm sm:text-base text-muted-foreground max-w-md leading-relaxed md:text-right">
+                            Hover any project card for its motion trailer with custom SFX, or click to open the full trailer with audio controls, studio render, and original build.
+                        </p>
+                        <button
+                            type="button"
+                            onClick={() => setSoundEnabled((prev) => !prev)}
+                            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full border border-[var(--border-strong)] bg-[var(--surface)] font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-foreground hover:border-[var(--primary)] transition-colors cursor-pointer"
+                        >
+                            {soundEnabled ? <Volume2 size={13} className="text-[var(--primary)]" /> : <VolumeX size={13} className="text-muted-foreground" />}
+                            <span>{soundEnabled ? "Trailer Audio: On" : "Trailer Audio: Muted"}</span>
+                        </button>
+                    </div>
                 </div>
 
                 {/* Editorial Gallery: Flagship 01 Full-Width + 02–05 Balanced Grid */}
@@ -338,6 +384,8 @@ export function Projects({
                                 <ProjectCardVisual
                                     project={project}
                                     isFlagship={isFlagship}
+                                    soundEnabled={soundEnabled}
+                                    onToggleSound={() => setSoundEnabled((prev) => !prev)}
                                     onOpen={() => openInspector(project)}
                                 />
 
@@ -471,7 +519,7 @@ export function Projects({
                                     src={selectedProject.trailerVideo}
                                     controls
                                     autoPlay
-                                    muted
+                                    muted={!soundEnabled}
                                     loop
                                     playsInline
                                     className="w-full h-full object-cover"
